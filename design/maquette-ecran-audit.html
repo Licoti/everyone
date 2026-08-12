@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<meta name="design_doc_mode" content="canvas">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body { background: #ececef; font-family: 'Poppins', Arial, sans-serif; color: #15151b; -webkit-font-smoothing: antialiased; }
+  a { color: #24226a; }
+  a:hover { color: #f55b41; }
+  .gl { border-bottom: 1px dotted #3d51a3; color: #24226a; cursor: help; }
+  button { font-family: inherit; }
+</style>
+</helmet>
+<div style="padding: 48px; display: flex; flex-direction: column; gap: 64px; width: max-content;">
+
+  <!-- DOC HEADER -->
+  <header style="width: 900px;">
+    <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 20px;">
+      <div style="width: 12px; height: 12px; border-radius: 3px; background: #24226a;"></div>
+      <div style="width: 12px; height: 12px; border-radius: 3px; background: #f55b41;"></div>
+      <span style="font-size: 12px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: #6e6e74;">Wireframes · Lot 1 — Écran d'audit</span>
+    </div>
+    <h1 style="font-size: 34px; line-height: 40px; font-weight: 700; color: #24226a; margin: 0 0 12px; letter-spacing: -0.01em;">L'écran d'audit — celui qui fait ou défait le produit</h1>
+    <p style="font-size: 16px; line-height: 25px; color: #4e4e54; margin: 0 0 16px;">Quatre planches : l'écran complet en contexte, l'épreuve d'amplitude (1.3 vs 2.1 côte à côte), le formulaire de motif de non-applicabilité, le formulaire de constat. Contenu réel du référentiel, pas de remplissage.</p>
+    <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+      <span style="font-size: 12px; font-weight: 500; color: #036524; background: #e5ffed; border: 1px solid #d5fadf; border-radius: 999px; padding: 6px 13px;">✓ Progression = évaluations (106 × pages)</span>
+      <span style="font-size: 12px; font-weight: 500; color: #036524; background: #e5ffed; border: 1px solid #d5fadf; border-radius: 999px; padding: 6px 13px;">✓ Axes = 2 projections, bascule sans perte</span>
+      <span style="font-size: 12px; font-weight: 500; color: #24226a; background: #f5f9ff; border: 1px solid #d4def2; border-radius: 999px; padding: 6px 13px;">Épreuve : 1.3 (9 tests) ⟷ 2.1 (1 test)</span>
+    </div>
+  </header>
+
+  <!-- ============================================================ -->
+  <!-- PLANCHE 1 — ÉCRAN COMPLET EN CONTEXTE                         -->
+  <!-- ============================================================ -->
+  <section>
+    <div style="display: flex; align-items: baseline; gap: 14px; margin-bottom: 16px;">
+      <span style="font-size: 12px; font-weight: 700; color: #fff; background: #24226a; border-radius: 6px; padding: 4px 10px;">Planche 1</span>
+      <h2 style="font-size: 22px; font-weight: 700; color: #24226a; margin: 0;">Écran d'audit — parcours par critère (défaut)</h2>
+    </div>
+
+    <div style="width: 1440px; background: #ffffff; border: 1px solid #d0d0d6; border-radius: 16px; overflow: hidden; box-shadow: 0 20px 50px rgba(20,19,59,0.10);">
+
+      <!-- BANDEAU PERMANENT -->
+      <div style="background: #ffffff; border-bottom: 1px solid #e4e4ea; padding: 14px 24px; display: flex; align-items: center; gap: 22px;">
+        <div style="display: flex; align-items: center; gap: 12px;">
+          <div style="display:flex; gap:4px;"><span style="width:11px;height:11px;border-radius:3px;background:#24226a;"></span><span style="width:11px;height:11px;border-radius:3px;background:#f55b41;"></span></div>
+          <div>
+            <div style="font-size: 15px; font-weight: 700; color: #15151b; line-height: 18px;">Audit Ville de Roubaix</div>
+            <div style="font-size: 12px; color: #6e6e74;">ville-roubaix.fr · <span style="color:#4e4e54;">RGAA 4.1.2</span> <span style="font-size:10px; background:#f7f7f8; border:1px solid #e4e4ea; border-radius:4px; padding:1px 5px; color:#6e6e74;">figé</span></div>
+          </div>
+        </div>
+        <div style="width: 1px; height: 40px; background: #e4e4ea;"></div>
+        <!-- PROGRESSION (neutre) -->
+        <div style="min-width: 320px;">
+          <div style="font-size: 10px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.07em; color: #6e6e74; margin-bottom: 5px;">Progression</div>
+          <div style="display: flex; align-items: center; gap: 10px;">
+            <div style="flex:1; height: 8px; border-radius: 999px; background: #ebebf0; overflow: hidden;"><div style="width: 44.6%; height: 100%; background: #acacb2;"></div></div>
+          </div>
+          <div style="font-size: 12px; color: #4e4e54; margin-top: 4px;"><strong style="color:#15151b;">142 / 318</strong> évaluations <span style="color:#6e6e74;">(106 critères × 3 pages)</span></div>
+        </div>
+        <div style="width: 1px; height: 40px; background: #e4e4ea;"></div>
+        <!-- CONFORMITÉ (midnight) -->
+        <div style="min-width: 250px;">
+          <div style="font-size: 10px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.07em; color: #24226a; margin-bottom: 3px;">Conformité <span style="font-weight:400; text-transform:none; letter-spacing:0; color:#6e6e74;">— provisoire</span></div>
+          <div style="font-size: 18px; font-weight: 700; color: #24226a; line-height: 20px;">entre 41,2&nbsp;% et 68,4&nbsp;%</div>
+          <div style="font-size: 11px; color: #6e6e74;">38 critères restent à tester</div>
+        </div>
+        <div style="margin-left: auto; display: flex; align-items: center; gap: 8px; color: #6e6e74;">
+          <span style="width: 8px; height: 8px; border-radius: 999px; background: #13873a;"></span>
+          <span style="font-size: 11px; line-height: 14px;">Enregistré localement<br>il y a 12&nbsp;s</span>
+        </div>
+      </div>
+
+      <!-- CORPS : 3 colonnes -->
+      <div style="display: grid; grid-template-columns: 268px 1fr 300px;">
+
+        <!-- COLONNE GAUCHE — NAV -->
+        <aside style="border-right: 1px solid #e4e4ea; padding: 20px 18px; background: #fbfbfc;">
+          <!-- Axe de parcours -->
+          <div style="font-size: 10px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.07em; color: #6e6e74; margin-bottom: 8px;">Axe de parcours</div>
+          <div role="radiogroup" aria-label="Axe de parcours" style="display: flex; border: 1px solid #d4def2; border-radius: 8px; overflow: hidden; margin-bottom: 6px;">
+            <button aria-pressed="true" style="flex:1; border:none; background: #24226a; color:#fff; font-size: 13px; font-weight: 600; padding: 9px 0; cursor: pointer;">Par critère</button>
+            <button aria-pressed="false" style="flex:1; border:none; border-left:1px solid #d4def2; background: #fff; color:#24226a; font-size: 13px; font-weight: 500; padding: 9px 0; cursor: pointer;">Par page</button>
+          </div>
+          <p style="font-size: 11px; line-height: 16px; color: #6e6e74; margin: 0 0 20px;">Deux projections de la même matrice. Bascule libre, sans perte, position conservée.</p>
+
+          <!-- Filtres -->
+          <div style="font-size: 10px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.07em; color: #6e6e74; margin-bottom: 8px;">Filtrer</div>
+          <div style="display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 20px;">
+            <span style="font-size: 12px; font-weight: 600; color: #fff; background: #24226a; border-radius: 999px; padding: 5px 11px;">À traiter · 38</span>
+            <span style="font-size: 12px; color: #4e4e54; background: #fff; border: 1px solid #e4e4ea; border-radius: 999px; padding: 5px 11px;">Tous · 106</span>
+            <span style="font-size: 12px; color: #036524; background: #fff; border: 1px solid #d5fadf; border-radius: 999px; padding: 5px 11px;">C · 41</span>
+            <span style="font-size: 12px; color: #ae1d1d; background: #fff; border: 1px solid #ffdada; border-radius: 999px; padding: 5px 11px;">NC · 12</span>
+            <span style="font-size: 12px; color: #4e4e54; background: #fff; border: 1px solid #e4e4ea; border-radius: 999px; padding: 5px 11px;">NA · 15</span>
+          </div>
+
+          <!-- Thématiques -->
+          <div style="font-size: 10px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.07em; color: #6e6e74; margin-bottom: 8px;">Thématiques <span style="font-weight:400; text-transform:none; letter-spacing:0;">— traitées / total</span></div>
+          <nav style="display: flex; flex-direction: column; gap: 2px;">
+            <div style="display: flex; align-items: center; gap: 8px; padding: 8px 10px; background: #f5f9ff; border: 1px solid #d4def2; border-radius: 8px;">
+              <span style="font-size: 11px; font-weight: 700; color: #24226a; width: 16px;">1</span>
+              <span style="font-size: 13px; font-weight: 600; color: #24226a; flex: 1;">Images</span>
+              <span style="font-size: 11px; color: #6e6e74;">14/27</span>
+            </div>
+            <div style="display: flex; align-items: center; gap: 8px; padding: 8px 10px; border-radius: 8px;">
+              <span style="font-size: 11px; font-weight: 600; color: #6e6e74; width: 16px;">2</span>
+              <span style="font-size: 13px; color: #4e4e54; flex: 1;">Cadres</span>
+              <span style="font-size: 11px; color: #6e6e74;">3/6</span>
+            </div>
+            <div style="display: flex; align-items: center; gap: 8px; padding: 8px 10px; border-radius: 8px;">
+              <span style="font-size: 11px; font-weight: 600; color: #6e6e74; width: 16px;">3</span>
+              <span style="font-size: 13px; color: #4e4e54; flex: 1;">Couleurs</span>
+              <span style="font-size: 11px; color: #6e6e74;">6/9</span>
+            </div>
+            <div style="display: flex; align-items: center; gap: 8px; padding: 8px 10px; border-radius: 8px;">
+              <span style="font-size: 11px; font-weight: 600; color: #6e6e74; width: 16px;">4</span>
+              <span style="font-size: 13px; color: #4e4e54; flex: 1;">Multimédia</span>
+              <span style="font-size: 11px; color: #6e6e74;">0/39</span>
+            </div>
+            <div style="display: flex; align-items: center; gap: 8px; padding: 8px 10px; border-radius: 8px;">
+              <span style="font-size: 11px; font-weight: 600; color: #6e6e74; width: 16px;">…</span>
+              <span style="font-size: 13px; color: #acacb2; flex: 1;">9 autres thématiques</span>
+            </div>
+          </nav>
+        </aside>
+
+        <!-- COLONNE CENTRE — LE CRITÈRE 1.3 -->
+        <main style="padding: 26px 30px; min-width: 0;">
+          <!-- Fil + position -->
+          <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px;">
+            <div style="display: flex; align-items: center; gap: 8px; font-size: 12px; color: #6e6e74;">
+              <span style="background:#f5f9ff; border:1px solid #d4def2; color:#24226a; border-radius:6px; padding:3px 8px; font-weight:600;">Thématique 1 · Images</span>
+              <span>›</span><span>Critère 3 sur 106</span>
+            </div>
+            <div style="display: flex; gap: 8px;">
+              <button style="border:1px solid #e4e4ea; background:#fff; color:#4e4e54; border-radius:8px; padding:7px 12px; font-size:12px; cursor:pointer;">‹ Précédent</button>
+              <button style="border:1px solid #d4def2; background:#f5f9ff; color:#24226a; border-radius:8px; padding:7px 12px; font-size:12px; font-weight:600; cursor:pointer;">Suivant à traiter ›</button>
+            </div>
+          </div>
+
+          <!-- En-tête critère -->
+          <div style="display: flex; align-items: flex-start; gap: 14px; margin-bottom: 8px;">
+            <div style="font-size: 30px; font-weight: 700; color: #24226a; line-height: 1;">1.3</div>
+            <h3 style="font-size: 19px; line-height: 26px; font-weight: 600; color: #15151b; margin: 0;">Pour chaque <span class="gl" title="Image qui véhicule une information nécessaire à la compréhension du contenu.">image porteuse d'information</span> ayant une <span class="gl" title="« Nom accessible » restitué par les technologies d'assistance.">alternative textuelle</span>, cette alternative est-elle pertinente <em style="color:#6e6e74; font-style: normal;">(hors cas particuliers)</em>&nbsp;?</h3>
+          </div>
+          <div style="display: flex; gap: 8px; margin-bottom: 18px;">
+            <span style="font-size: 11px; color: #6e6e74; background: #f7f7f8; border-radius: 5px; padding: 3px 8px;">WCAG 1.1.1 (A)</span>
+            <span style="font-size: 11px; color: #6e6e74; background: #f7f7f8; border-radius: 5px; padding: 3px 8px;">WCAG 4.1.2 (A)</span>
+          </div>
+
+          <!-- Explication accessible -->
+          <div style="display: flex; gap: 10px; background: #f9fcff; border: 1px solid #ddf2fe; border-radius: 10px; padding: 14px 16px; margin-bottom: 16px;">
+            <span style="color: #0557ca; font-weight: 700; font-size: 14px;">ⓘ</span>
+            <p style="font-size: 13px; line-height: 20px; color: #033b88; margin: 0;">Une image utile doit avoir une alternative qui <strong>transmet la même information</strong> — pas seulement « être présente ». Ici on ne vérifie pas qu'une alternative existe (c'est le critère 1.1), mais qu'elle est <strong>pertinente</strong> : exacte, concise, au bon endroit.</p>
+          </div>
+
+          <!-- CAS PARTICULIERS — VISIBLES (non repliés) -->
+          <div style="border: 1px solid #fdccc6; background: #fff8f6; border-radius: 10px; padding: 14px 16px; margin-bottom: 16px;">
+            <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 8px;">
+              <span style="font-size: 12px; font-weight: 700; color: #c22827;">Cas particuliers (2)</span>
+              <span style="font-size: 11px; color: #c22827; background: #fff3eb; border: 1px solid #fdccc6; border-radius: 999px; padding: 2px 9px;">peuvent rendre ce critère non applicable</span>
+            </div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 13px; line-height: 20px; color: #4e4e54;">
+              <li style="margin-bottom: 4px;">Image utilisée comme <span class="gl" title="Test pour distinguer un humain d'un ordinateur, souvent à base d'images de texte déformé.">CAPTCHA</span> ou comme <span class="gl" title="Image servant dans un test, un quiz ou un jeu.">image-test</span> : donner une alternative pertinente détruirait l'objet du test → le critère est <strong>non applicable</strong>.</li>
+              <li>Note : le cas des CAPTCHA et images-test est traité spécifiquement par le critère 1.4.</li>
+            </ul>
+            <p style="font-size: 11px; color: #6e6e74; margin: 8px 0 0;">→ Un statut « Non applicable » avec le motif <em>Cas particulier</em> référencera l'un de ces cas.</p>
+          </div>
+
+          <!-- TESTS — EN RETRAIT, REPLIÉS -->
+          <div style="border-left: 3px solid #ebebf0; padding-left: 14px; margin-bottom: 8px;">
+            <button onClick="{{ toggleTests }}" aria-expanded="{{ mainTests }}" style="display: flex; align-items: center; gap: 8px; background: none; border: none; padding: 6px 0; cursor: pointer; color: #6e6e74;">
+              <sc-if value="{{ mainTests }}" hint-placeholder-val="{{ false }}"><span style="font-size: 11px;">▾</span></sc-if>
+              <sc-if value="{{ notMainTests }}" hint-placeholder-val="{{ true }}"><span style="font-size: 11px;">▸</span></sc-if>
+              <span style="font-size: 13px; font-weight: 600;">Ce que vérifie ce critère</span>
+              <span style="font-size: 11px; color: #acacb2; background: #f7f7f8; border-radius: 999px; padding: 2px 8px;">9 tests · informatif</span>
+            </button>
+            <sc-if value="{{ mainTests }}" hint-placeholder-val="{{ false }}">
+              <div style="padding: 6px 0 4px;">
+                <p style="font-size: 11px; color: #acacb2; margin: 0 0 10px;">Ce ne sont pas des cases à remplir. Ils décrivent ce que couvre le critère ; pointables uniquement si vous statuez « Non conforme ».</p>
+                <ol style="margin: 0; padding-left: 20px; font-size: 12px; line-height: 18px; color: #4e4e54; display: flex; flex-direction: column; gap: 8px;">
+                  <li><strong>1.3.1</strong> — Image (<code>&lt;img&gt;</code> / <code>role="img"</code>) : l'alternative est-elle pertinente&nbsp;?
+                    <ul style="margin: 4px 0 0; padding-left: 16px; color: #6e6e74;"><li>contenu de <code>alt</code> pertinent ; de <code>title</code> pertinent ; de <code>aria-label</code> pertinent ; passage lié par <code>aria-labelledby</code> pertinent.</li></ul>
+                  </li>
+                  <li><strong>1.3.2</strong> — Zone <code>&lt;area&gt;</code> d'image réactive : alternative pertinente&nbsp;?</li>
+                  <li><strong>1.3.3</strong> — Bouton <code>&lt;input type="image"&gt;</code> : alternative pertinente&nbsp;?</li>
+                  <li><strong>1.3.4</strong> — Image objet <code>&lt;object&gt;</code> : alternative pertinente&nbsp;?</li>
+                  <li><strong>1.3.5</strong> — Image embarquée <code>&lt;embed&gt;</code> : alternative pertinente&nbsp;?</li>
+                  <li><strong>1.3.6</strong> — Image vectorielle <code>&lt;svg&gt;</code> : alternative pertinente&nbsp;?</li>
+                  <li><strong>1.3.7</strong> — Image bitmap <code>&lt;canvas&gt;</code> : alternative pertinente&nbsp;?</li>
+                  <li><strong>1.3.8</strong> — <code>&lt;canvas&gt;</code> avec contenu alternatif : correctement restitué par les technologies d'assistance&nbsp;?</li>
+                  <li><strong>1.3.9</strong> — L'alternative est-elle <span class="gl" title="Longueur max de 80 caractères fortement recommandée.">courte et concise</span>&nbsp;?</li>
+                </ol>
+              </div>
+            </sc-if>
+          </div>
+          <div style="border-left: 3px solid #ebebf0; padding-left: 14px; margin-bottom: 22px;">
+            <button onClick="{{ toggleNotes }}" aria-expanded="{{ mainNotes }}" style="display: flex; align-items: center; gap: 8px; background: none; border: none; padding: 6px 0; cursor: pointer; color: #6e6e74;">
+              <sc-if value="{{ mainNotes }}" hint-placeholder-val="{{ false }}"><span style="font-size: 11px;">▾</span></sc-if>
+              <sc-if value="{{ notMainNotes }}" hint-placeholder-val="{{ true }}"><span style="font-size: 11px;">▸</span></sc-if>
+              <span style="font-size: 13px; font-weight: 600;">Notes techniques &amp; références</span>
+              <span style="font-size: 11px; color: #acacb2; background: #f7f7f8; border-radius: 999px; padding: 2px 8px;">consultable</span>
+            </button>
+            <sc-if value="{{ mainNotes }}" hint-placeholder-val="{{ false }}">
+              <p style="font-size: 12px; line-height: 18px; color: #6e6e74; padding: 4px 0;">Techniques WCAG associées : G94, G95, F30, F71, G196, ARIA6, ARIA9, ARIA10. L'outil renvoie vers les notes techniques du référentiel et la documentation W3C — pas de recommandation pré-rédigée.</p>
+            </sc-if>
+          </div>
+
+          <!-- STATUER PAR PAGE — SAISIE PRINCIPALE -->
+          <div style="border: 1px solid #d4def2; border-radius: 12px; overflow: hidden;">
+            <div style="background: #f5f9ff; padding: 12px 18px; display: flex; align-items: center; justify-content: space-between;">
+              <div style="font-size: 14px; font-weight: 700; color: #24226a;">Statuer sur les 3 pages</div>
+              <button style="font-size: 12px; color: #24226a; background: #fff; border: 1px solid #d4def2; border-radius: 8px; padding: 6px 12px; cursor: pointer; font-weight: 600;">↳ Reporter une décision sur d'autres pages</button>
+            </div>
+            <!-- Ligne Accueil : C -->
+            <div style="display: flex; align-items: center; gap: 16px; padding: 12px 18px;">
+              <div style="width: 210px; font-size: 14px; color: #15151b; font-weight: 500;">Accueil <span style="font-size:11px; color:#6e6e74; font-weight:400;">· ville-roubaix.fr/</span></div>
+              <div role="radiogroup" aria-label="Statut du critère 1.3 sur Accueil" style="display: inline-flex; border: 1px solid #d5fadf; border-radius: 9px; overflow: hidden;">
+                <button aria-pressed="true" style="min-width: 106px; min-height: 44px; border: none; background: #13873a; color: #fff; font-size: 13px; font-weight: 600; cursor: pointer;">Conforme</button>
+                <button aria-pressed="false" style="min-width: 128px; min-height: 44px; border: none; border-left: 1px solid #e4e4ea; background: #fff; color: #6e6e74; font-size: 13px; cursor: pointer;">Non conforme</button>
+                <button aria-pressed="false" style="min-width: 128px; min-height: 44px; border: none; border-left: 1px solid #e4e4ea; background: #fff; color: #6e6e74; font-size: 13px; cursor: pointer;">Non applicable</button>
+              </div>
+              <div style="font-size: 12px; color: #036524; font-weight: 600; margin-left: auto;">✓ Conforme</div>
+            </div>
+            <!-- Ligne Contact : NC + constat -->
+            <div style="display: flex; align-items: center; gap: 16px; padding: 12px 18px; border-top: 1px solid #f7f7f8; background: #fffbfb;">
+              <div style="width: 210px; font-size: 14px; color: #15151b; font-weight: 500;">Contact <span style="font-size:11px; color:#6e6e74; font-weight:400;">· /contact</span></div>
+              <div role="radiogroup" aria-label="Statut du critère 1.3 sur Contact" style="display: inline-flex; border: 1px solid #ffdada; border-radius: 9px; overflow: hidden;">
+                <button aria-pressed="false" style="min-width: 106px; min-height: 44px; border: none; background: #fff; color: #6e6e74; font-size: 13px; cursor: pointer;">Conforme</button>
+                <button aria-pressed="true" style="min-width: 128px; min-height: 44px; border: none; border-left: 1px solid #ffdada; background: #cc2d2d; color: #fff; font-size: 13px; font-weight: 600; cursor: pointer;">Non conforme</button>
+                <button aria-pressed="false" style="min-width: 128px; min-height: 44px; border: none; border-left: 1px solid #ffdada; background: #fff; color: #6e6e74; font-size: 13px; cursor: pointer;">Non applicable</button>
+              </div>
+              <button style="font-size: 12px; color: #ae1d1d; background: #fff; border: 1px solid #ffdada; border-radius: 8px; padding: 7px 12px; cursor: pointer; font-weight: 600; margin-left: auto;">✎ Constat rédigé — modifier</button>
+            </div>
+            <!-- Ligne Mentions : NT -->
+            <div style="display: flex; align-items: center; gap: 16px; padding: 12px 18px; border-top: 1px solid #f7f7f8;">
+              <div style="width: 210px; font-size: 14px; color: #15151b; font-weight: 500;">Mentions légales <span style="font-size:11px; color:#6e6e74; font-weight:400;">· /mentions</span></div>
+              <div role="radiogroup" aria-label="Statut du critère 1.3 sur Mentions légales" style="display: inline-flex; border: 1px dashed #acacb2; border-radius: 9px; overflow: hidden;">
+                <button aria-pressed="false" style="min-width: 106px; min-height: 44px; border: none; background: #fff; color: #4e4e54; font-size: 13px; cursor: pointer;">Conforme</button>
+                <button aria-pressed="false" style="min-width: 128px; min-height: 44px; border: none; border-left: 1px dashed #d0d0d6; background: #fff; color: #4e4e54; font-size: 13px; cursor: pointer;">Non conforme</button>
+                <button aria-pressed="false" style="min-width: 128px; min-height: 44px; border: none; border-left: 1px dashed #d0d0d6; background: #fff; color: #4e4e54; font-size: 13px; cursor: pointer;">Non applicable</button>
+              </div>
+              <div style="font-size: 12px; color: #6e6e74; margin-left: auto; display:flex; align-items:center; gap:6px;"><span style="width:7px;height:7px;border-radius:999px;border:1px dashed #acacb2;"></span> Non testé — à statuer</div>
+            </div>
+          </div>
+        </main>
+
+        <!-- COLONNE DROITE — GLOSSAIRE DU CRITÈRE -->
+        <aside style="border-left: 1px solid #e4e4ea; padding: 22px 18px; background: #fbfbfc;">
+          <div style="font-size: 10px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.07em; color: #6e6e74; margin-bottom: 10px;">Termes de ce critère (12)</div>
+          <p style="font-size: 11px; line-height: 16px; color: #acacb2; margin: 0 0 14px;">Le vocabulaire du référentiel, à portée sans quitter l'écran.</p>
+          <div style="display: flex; flex-direction: column; gap: 4px;">
+            <div style="font-size: 12px; color: #24226a; padding: 6px 8px; border-radius: 6px; background: #fff; border: 1px solid #ebebf0;">Alternative textuelle (image)</div>
+            <div style="font-size: 12px; color: #24226a; padding: 6px 8px; border-radius: 6px; background: #fff; border: 1px solid #ebebf0;">Image porteuse d'information</div>
+            <div style="font-size: 12px; color: #24226a; padding: 6px 8px; border-radius: 6px; background: #fff; border: 1px solid #ebebf0;">Alternative courte et concise</div>
+            <div style="font-size: 12px; color: #24226a; padding: 6px 8px; border-radius: 6px; background: #fff; border: 1px solid #ebebf0;">CAPTCHA</div>
+            <div style="font-size: 12px; color: #24226a; padding: 6px 8px; border-radius: 6px; background: #fff; border: 1px solid #ebebf0;">Image-test</div>
+            <div style="font-size: 12px; color: #24226a; padding: 6px 8px; border-radius: 6px; background: #fff; border: 1px solid #ebebf0;">Contenu alternatif</div>
+            <div style="font-size: 12px; color: #6e6e74; padding: 6px 8px;">+ 6 autres…</div>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================ -->
+  <!-- PLANCHE 2 — ÉPREUVE D'AMPLITUDE                               -->
+  <!-- ============================================================ -->
+  <section>
+    <div style="display: flex; align-items: baseline; gap: 14px; margin-bottom: 8px;">
+      <span style="font-size: 12px; font-weight: 700; color: #fff; background: #f55b41; border-radius: 6px; padding: 4px 10px;">Planche 2</span>
+      <h2 style="font-size: 22px; font-weight: 700; color: #24226a; margin: 0;">Épreuve d'amplitude — même composant, deux extrêmes</h2>
+    </div>
+    <p style="font-size: 14px; line-height: 21px; color: #4e4e54; max-width: 900px; margin: 0 0 20px;">Le même gabarit de carte critère, rempli avec le cas le plus lourd (1.3 : 9 tests, sous-conditions, 2 cas particuliers, 12 termes) et le plus léger (2.1 : 1 test, 0 cas particulier, 2 termes). Hiérarchie identique : explication au premier plan, cas particuliers visibles, tests en retrait.</p>
+
+    <div style="display: flex; gap: 24px; align-items: flex-start;">
+
+      <!-- CARTE 1.3 -->
+      <div style="width: 640px; background: #fff; border: 1px solid #d0d0d6; border-radius: 14px; padding: 24px 26px; box-shadow: 0 12px 30px rgba(20,19,59,0.07);">
+        <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px;">
+          <span style="background:#f5f9ff; border:1px solid #d4def2; color:#24226a; border-radius:6px; padding:3px 8px; font-weight:600; font-size:11px;">Thématique 1 · Images</span>
+          <span style="font-size: 11px; color: #c22827; font-weight: 600;">CAS LOURD</span>
+        </div>
+        <div style="display: flex; align-items: flex-start; gap: 12px; margin-bottom: 12px;">
+          <div style="font-size: 26px; font-weight: 700; color: #24226a; line-height: 1;">1.3</div>
+          <h3 style="font-size: 16px; line-height: 22px; font-weight: 600; color: #15151b; margin: 0;">Pour chaque <span class="gl">image porteuse d'information</span> ayant une <span class="gl">alternative textuelle</span>, cette alternative est-elle pertinente <em style="color:#6e6e74; font-style:normal;">(hors cas particuliers)</em>&nbsp;?</h3>
+        </div>
+        <div style="display: flex; gap: 10px; background: #f9fcff; border: 1px solid #ddf2fe; border-radius: 10px; padding: 12px 14px; margin-bottom: 14px;">
+          <span style="color: #0557ca; font-weight: 700; font-size: 13px;">ⓘ</span>
+          <p style="font-size: 12px; line-height: 18px; color: #033b88; margin: 0;">L'alternative doit transmettre la même information que l'image — exacte, concise, au bon endroit.</p>
+        </div>
+        <!-- cas particuliers visibles -->
+        <div style="border: 1px solid #fdccc6; background: #fff8f6; border-radius: 10px; padding: 12px 14px; margin-bottom: 14px;">
+          <div style="font-size: 12px; font-weight: 700; color: #c22827; margin-bottom: 6px;">Cas particuliers (2)</div>
+          <ul style="margin: 0; padding-left: 16px; font-size: 12px; line-height: 18px; color: #4e4e54;">
+            <li>Image utilisée comme <span class="gl">CAPTCHA</span> ou <span class="gl">image-test</span> → non applicable.</li>
+            <li>Traité spécifiquement par le critère 1.4.</li>
+          </ul>
+        </div>
+        <!-- tests repliés -->
+        <div style="border-left: 3px solid #ebebf0; padding-left: 12px; margin-bottom: 14px;">
+          <div style="display: flex; align-items: center; gap: 8px; color: #6e6e74; padding: 4px 0;">
+            <span style="font-size: 11px;">▾</span><span style="font-size: 12px; font-weight: 600;">Ce que vérifie ce critère</span>
+            <span style="font-size: 10px; color: #acacb2; background: #f7f7f8; border-radius: 999px; padding: 2px 7px;">9 tests</span>
+          </div>
+          <ol style="margin: 6px 0 0; padding-left: 18px; font-size: 11px; line-height: 16px; color: #4e4e54; display: flex; flex-direction: column; gap: 4px;">
+            <li><strong>1.3.1</strong> <code>&lt;img&gt;</code> — 4 sous-conditions (alt, title, aria-label, aria-labelledby)</li>
+            <li><strong>1.3.2</strong> <code>&lt;area&gt;</code> · <strong>1.3.3</strong> <code>&lt;input image&gt;</code> · <strong>1.3.4</strong> <code>&lt;object&gt;</code></li>
+            <li><strong>1.3.5</strong> <code>&lt;embed&gt;</code> · <strong>1.3.6</strong> <code>&lt;svg&gt;</code> · <strong>1.3.7</strong> <code>&lt;canvas&gt;</code></li>
+            <li><strong>1.3.8</strong> restitution du contenu alternatif · <strong>1.3.9</strong> courte et concise</li>
+          </ol>
+        </div>
+        <!-- statuer -->
+        <div style="border: 1px solid #d4def2; border-radius: 10px; overflow: hidden;">
+          <div style="background: #f5f9ff; padding: 8px 14px; font-size: 12px; font-weight: 700; color: #24226a;">Statuer · 3 pages</div>
+          <div style="display: flex; align-items: center; gap: 10px; padding: 9px 14px; font-size: 12px;"><span style="width:120px; color:#15151b; font-weight:500;">Accueil</span><span style="background:#13873a; color:#fff; border-radius:6px; padding:4px 10px; font-weight:600;">Conforme</span></div>
+          <div style="display: flex; align-items: center; gap: 10px; padding: 9px 14px; font-size: 12px; border-top:1px solid #f7f7f8;"><span style="width:120px; color:#15151b; font-weight:500;">Contact</span><span style="background:#cc2d2d; color:#fff; border-radius:6px; padding:4px 10px; font-weight:600;">Non conforme</span><span style="color:#ae1d1d;">✎ constat</span></div>
+          <div style="display: flex; align-items: center; gap: 10px; padding: 9px 14px; font-size: 12px; border-top:1px solid #f7f7f8;"><span style="width:120px; color:#15151b; font-weight:500;">Mentions</span><span style="border:1px dashed #acacb2; color:#6e6e74; border-radius:6px; padding:4px 10px;">Non testé</span></div>
+        </div>
+        <div style="font-size: 11px; color: #6e6e74; margin-top: 10px;">12 termes de glossaire liés dans le texte.</div>
+      </div>
+
+      <!-- CARTE 2.1 -->
+      <div style="width: 460px; background: #fff; border: 1px solid #d0d0d6; border-radius: 14px; padding: 24px 26px; box-shadow: 0 12px 30px rgba(20,19,59,0.07);">
+        <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px;">
+          <span style="background:#f5f9ff; border:1px solid #d4def2; color:#24226a; border-radius:6px; padding:3px 8px; font-weight:600; font-size:11px;">Thématique 2 · Cadres</span>
+          <span style="font-size: 11px; color: #036524; font-weight: 600;">CAS LÉGER</span>
+        </div>
+        <div style="display: flex; align-items: flex-start; gap: 12px; margin-bottom: 12px;">
+          <div style="font-size: 26px; font-weight: 700; color: #24226a; line-height: 1;">2.1</div>
+          <h3 style="font-size: 16px; line-height: 22px; font-weight: 600; color: #15151b; margin: 0;">Chaque <span class="gl" title="Élément iframe ou frame affichant un contenu dans la page.">cadre</span> a-t-il un <span class="gl" title="Contenu de l'attribut title du cadre, décrivant sa nature.">titre de cadre</span>&nbsp;?</h3>
+        </div>
+        <div style="display: flex; gap: 10px; background: #f9fcff; border: 1px solid #ddf2fe; border-radius: 10px; padding: 12px 14px; margin-bottom: 14px;">
+          <span style="color: #0557ca; font-weight: 700; font-size: 13px;">ⓘ</span>
+          <p style="font-size: 12px; line-height: 18px; color: #033b88; margin: 0;">Un cadre (<code>&lt;iframe&gt;</code>) doit porter un <code>title</code> décrivant son contenu, pour l'identifier sans le voir.</p>
+        </div>
+        <!-- pas de cas particulier -->
+        <div style="border: 1px dashed #e4e4ea; border-radius: 10px; padding: 10px 14px; margin-bottom: 14px;">
+          <span style="font-size: 12px; color: #acacb2;">Aucun cas particulier pour ce critère.</span>
+        </div>
+        <!-- tests repliés (1) -->
+        <div style="border-left: 3px solid #ebebf0; padding-left: 12px; margin-bottom: 14px;">
+          <div style="display: flex; align-items: center; gap: 8px; color: #6e6e74; padding: 4px 0;">
+            <span style="font-size: 11px;">▾</span><span style="font-size: 12px; font-weight: 600;">Ce que vérifie ce critère</span>
+            <span style="font-size: 10px; color: #acacb2; background: #f7f7f8; border-radius: 999px; padding: 2px 7px;">1 test</span>
+          </div>
+          <ol style="margin: 6px 0 0; padding-left: 18px; font-size: 11px; line-height: 16px; color: #4e4e54;">
+            <li><strong>2.1.1</strong> — Chaque cadre (<code>&lt;iframe&gt;</code> ou <code>&lt;frame&gt;</code>) a-t-il un attribut <code>title</code>&nbsp;?</li>
+          </ol>
+        </div>
+        <!-- statuer -->
+        <div style="border: 1px solid #d4def2; border-radius: 10px; overflow: hidden;">
+          <div style="background: #f5f9ff; padding: 8px 14px; font-size: 12px; font-weight: 700; color: #24226a;">Statuer · 3 pages</div>
+          <div style="display: flex; align-items: center; gap: 10px; padding: 9px 14px; font-size: 12px;"><span style="width:110px; color:#15151b; font-weight:500;">Accueil</span><span style="background:#13873a; color:#fff; border-radius:6px; padding:4px 10px; font-weight:600;">Conforme</span></div>
+          <div style="display: flex; align-items: center; gap: 10px; padding: 9px 14px; font-size: 12px; border-top:1px solid #f7f7f8;"><span style="width:110px; color:#15151b; font-weight:500;">Contact</span><span style="border:1px solid #e4e4ea; color:#4e4e54; border-radius:6px; padding:4px 10px;">Non applicable</span><span style="color:#6e6e74; font-size:11px;">iframe absente</span></div>
+          <div style="display: flex; align-items: center; gap: 10px; padding: 9px 14px; font-size: 12px; border-top:1px solid #f7f7f8;"><span style="width:110px; color:#15151b; font-weight:500;">Mentions</span><span style="border:1px dashed #acacb2; color:#6e6e74; border-radius:6px; padding:4px 10px;">Non testé</span></div>
+        </div>
+        <div style="font-size: 11px; color: #6e6e74; margin-top: 10px;">2 termes de glossaire liés.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================ -->
+  <!-- PLANCHE 3 & 4 — FORMULAIRES                                   -->
+  <!-- ============================================================ -->
+  <section>
+    <div style="display: flex; gap: 28px; align-items: flex-start;">
+
+      <!-- FORM NA -->
+      <div style="width: 560px;">
+        <div style="display: flex; align-items: baseline; gap: 14px; margin-bottom: 12px;">
+          <span style="font-size: 12px; font-weight: 700; color: #fff; background: #24226a; border-radius: 6px; padding: 4px 10px;">Planche 3</span>
+          <h2 style="font-size: 20px; font-weight: 700; color: #24226a; margin: 0;">Motif de non-applicabilité</h2>
+        </div>
+        <div style="background: #fff; border: 1px solid #d0d0d6; border-radius: 14px; overflow: hidden; box-shadow: 0 12px 30px rgba(20,19,59,0.07);">
+          <div style="padding: 16px 20px; border-bottom: 1px solid #e4e4ea;">
+            <div style="font-size: 15px; font-weight: 700; color: #15151b;">Marquer « Non applicable »</div>
+            <div style="font-size: 12px; color: #6e6e74; margin-top: 2px;">Critère 1.3 · page Contact — un NA sans motif est refusé.</div>
+          </div>
+          <div style="padding: 18px 20px;">
+            <div style="font-size: 12px; font-weight: 600; color: #4e4e54; margin-bottom: 10px;">Pourquoi ce critère n'a-t-il pas d'objet ici&nbsp;?</div>
+            <div style="display: flex; flex-direction: column; gap: 8px;">
+              <label style="display: flex; gap: 10px; align-items: flex-start; border: 1px solid #e4e4ea; border-radius: 9px; padding: 11px 13px; cursor: pointer;">
+                <span style="width: 16px; height: 16px; border-radius: 999px; border: 2px solid #acacb2; margin-top: 1px; flex-shrink: 0;"></span>
+                <span><strong style="font-size: 13px; color: #15151b;">Inexistant</strong><br><span style="font-size: 12px; color: #6e6e74;">Le contenu concerné est absent de la page.</span></span>
+              </label>
+              <label style="display: flex; gap: 10px; align-items: flex-start; border: 2px solid #24226a; background: #f5f9ff; border-radius: 9px; padding: 11px 13px; cursor: pointer;">
+                <span style="width: 16px; height: 16px; border-radius: 999px; border: 5px solid #24226a; margin-top: 1px; flex-shrink: 0;"></span>
+                <span style="flex:1;"><strong style="font-size: 13px; color: #24226a;">Cas particulier</strong><br><span style="font-size: 12px; color: #4e4e54;">Le référentiel prévoit un cas où le critère n'a pas d'objet.</span>
+                  <div style="margin-top: 10px;">
+                    <div style="font-size: 11px; font-weight: 600; color: #24226a; margin-bottom: 5px;">Cas invoqué (le référentiel fait foi)</div>
+                    <div style="display: flex; flex-direction: column; gap: 6px;">
+                      <div style="display:flex; gap:8px; align-items:center; background:#fff; border:1px solid #24226a; border-radius:7px; padding:8px 10px; font-size:12px; color:#24226a;"><span style="width:12px;height:12px;border-radius:999px;border:4px solid #24226a;"></span> Image utilisée comme CAPTCHA / image-test</div>
+                      <div style="background:#fff; border:1px solid #e4e4ea; border-radius:7px; padding:8px 10px; font-size:12px; color:#6e6e74;">Aucune justification libre à saisir — le cas référencé suffit.</div>
+                    </div>
+                  </div>
+                </span>
+              </label>
+              <label style="display: flex; gap: 10px; align-items: flex-start; border: 1px solid #f7ca94; border-radius: 9px; padding: 11px 13px; cursor: pointer;">
+                <span style="width: 16px; height: 16px; border-radius: 999px; border: 2px solid #f26500; margin-top: 1px; flex-shrink: 0;"></span>
+                <span><strong style="font-size: 13px; color: #b64000;">Exempté</strong> <span style="font-size:10px; background:#fdf4e5; color:#b64000; border-radius:4px; padding:1px 6px;">justification exigée</span><br><span style="font-size: 12px; color: #6e6e74;">Contenu hors du champ de l'obligation légale. Engage la responsabilité de l'organisme.</span></span>
+              </label>
+              <label style="display: flex; gap: 10px; align-items: flex-start; border: 1px solid #f7ca94; border-radius: 9px; padding: 11px 13px; cursor: pointer;">
+                <span style="width: 16px; height: 16px; border-radius: 999px; border: 2px solid #f26500; margin-top: 1px; flex-shrink: 0;"></span>
+                <span><strong style="font-size: 13px; color: #b64000;">Dérogé</strong> <span style="font-size:10px; background:#fdf4e5; color:#b64000; border-radius:4px; padding:1px 6px;">justification exigée</span><br><span style="font-size: 12px; color: #6e6e74;">Charge disproportionnée <strong>avec</strong> alternative numérique accessible. Sans alternative, le critère reste applicable.</span></span>
+              </label>
+            </div>
+            <div style="display: flex; justify-content: flex-end; gap: 10px; margin-top: 18px;">
+              <button style="border: 1px solid #e4e4ea; background: #fff; color: #4e4e54; border-radius: 8px; padding: 10px 16px; font-size: 13px; cursor: pointer;">Annuler</button>
+              <button style="border: none; background: #24226a; color: #fff; border-radius: 8px; padding: 10px 18px; font-size: 13px; font-weight: 600; cursor: pointer;">Confirmer le NA</button>
+            </div>
+            <p style="font-size: 11px; line-height: 16px; color: #6e6e74; margin: 14px 0 0; padding-top: 12px; border-top: 1px solid #f7f7f8;">Exempté et dérogé ne sont jamais suggérés par l'outil : appréciation juridique, à l'initiative de l'auditeur. Toute exclusion est datée, attribuable, visible dans le rapport.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- FORM CONSTAT -->
+      <div style="width: 620px;">
+        <div style="display: flex; align-items: baseline; gap: 14px; margin-bottom: 12px;">
+          <span style="font-size: 12px; font-weight: 700; color: #fff; background: #24226a; border-radius: 6px; padding: 4px 10px;">Planche 4</span>
+          <h2 style="font-size: 20px; font-weight: 700; color: #24226a; margin: 0;">Constat de non-conformité</h2>
+        </div>
+        <div style="background: #fff; border: 1px solid #d0d0d6; border-radius: 14px; overflow: hidden; box-shadow: 0 12px 30px rgba(20,19,59,0.07);">
+          <div style="padding: 16px 20px; border-bottom: 1px solid #e4e4ea; background: #fffbfb; display:flex; align-items:center; justify-content:space-between;">
+            <div>
+              <div style="font-size: 15px; font-weight: 700; color: #15151b;">Documenter la non-conformité</div>
+              <div style="font-size: 12px; color: #6e6e74; margin-top: 2px;">Critère 1.3 · page Contact</div>
+            </div>
+            <span style="font-size: 12px; background: #ffebeb; color: #ae1d1d; border: 1px solid #ffdada; border-radius: 999px; padding: 5px 12px; font-weight: 600;">Non conforme</span>
+          </div>
+          <div style="padding: 18px 20px;">
+            <!-- tests pointés -->
+            <div style="background: #f7f7f8; border-radius: 9px; padding: 12px 14px; margin-bottom: 16px;">
+              <div style="font-size: 11px; font-weight: 600; color: #6e6e74; margin-bottom: 8px;">Tests en échec pointés (facultatif) — peuvent pré-remplir la description</div>
+              <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+                <span style="font-size: 12px; background: #fff; border: 1px solid #d4def2; color: #24226a; border-radius: 999px; padding: 5px 11px;">✓ 1.3.1 alt non pertinent <span style="color:#f55b41; font-weight:600;">↳ insérer</span></span>
+                <span style="font-size: 12px; background: #fff; border: 1px solid #e4e4ea; color: #4e4e54; border-radius: 999px; padding: 5px 11px;">1.3.9 alt trop longue</span>
+              </div>
+            </div>
+            <!-- deux champs distincts -->
+            <div style="display: flex; flex-direction: column; gap: 16px;">
+              <div>
+                <label style="display:block; font-size: 12px; font-weight: 600; color: #15151b; margin-bottom: 6px;">Description de l'anomalie <span style="color:#6e6e74; font-weight: 400;">— factuel, ce qui a été observé</span></label>
+                <div style="border: 1px solid #d4def2; border-radius: 9px; padding: 11px 13px; font-size: 13px; line-height: 19px; color: #15151b; min-height: 76px; background:#fff;">Le logo dans l'en-tête a pour alternative « logo.png ». L'alternative ne décrit pas la destination du lien (retour à l'accueil).</div>
+              </div>
+              <div>
+                <label style="display:block; font-size: 12px; font-weight: 600; color: #15151b; margin-bottom: 6px;">Recommandation <span style="color:#6e6e74; font-weight: 400;">— peut évoluer indépendamment du constat</span></label>
+                <div style="border: 1px solid #e4e4ea; border-radius: 9px; padding: 11px 13px; font-size: 13px; line-height: 19px; color: #acacb2; min-height: 56px; background:#fff;">Renseigner une alternative décrivant la fonction du lien, p. ex. « Ville de Roubaix — accueil ».</div>
+              </div>
+              <!-- preuves -->
+              <div>
+                <label style="display:block; font-size: 12px; font-weight: 600; color: #15151b; margin-bottom: 6px;">Preuves <span style="color:#6e6e74; font-weight: 400;">— saisies manuellement</span></label>
+                <div style="display: flex; gap: 10px;">
+                  <div style="flex:1; border: 1px solid #e4e4ea; border-radius: 9px; padding: 10px 12px;"><div style="font-size:11px; color:#6e6e74; margin-bottom:5px;">Extrait de code</div><code style="font-size: 11px; color: #ae1d1d; display:block; line-height:16px;">&lt;img src="logo.png"<br>&nbsp;&nbsp;alt="logo.png"&gt;</code></div>
+                  <div style="flex:1; border: 1px solid #e4e4ea; border-radius: 9px; padding: 10px 12px;"><div style="font-size:11px; color:#6e6e74; margin-bottom:5px;">Emplacement</div><div style="font-size:12px; color:#4e4e54; line-height:16px;">En-tête, coin supérieur gauche.</div></div>
+                  <div style="width: 120px; border: 1px dashed #acacb2; border-radius: 9px; padding: 10px 12px; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; color:#6e6e74;"><span style="font-size:16px;">⤢</span><span style="font-size:11px; line-height:14px; margin-top:4px;">Déposer une capture</span></div>
+                </div>
+              </div>
+            </div>
+            <!-- report multi-pages -->
+            <div style="background: #f5f9ff; border: 1px solid #d4def2; border-radius: 9px; padding: 12px 14px; margin-top: 16px;">
+              <div style="font-size: 12px; font-weight: 600; color: #24226a; margin-bottom: 8px;">↳ Non-conformité récurrente&nbsp;? Reporter ce constat sur&nbsp;:</div>
+              <div style="display: flex; gap: 14px; align-items: center; flex-wrap: wrap;">
+                <label style="display:flex; gap:7px; align-items:center; font-size: 12px; color: #4e4e54;"><span style="width:15px; height:15px; border-radius:4px; background:#24226a; color:#fff; font-size:10px; display:flex; align-items:center; justify-content:center;">✓</span> Accueil</label>
+                <label style="display:flex; gap:7px; align-items:center; font-size: 12px; color: #4e4e54;"><span style="width:15px; height:15px; border-radius:4px; border:1px solid #acacb2;"></span> Mentions légales</label>
+                <button style="margin-left:auto; font-size:12px; background:#24226a; color:#fff; border:none; border-radius:7px; padding:7px 12px; font-weight:600; cursor:pointer;">Appliquer</button>
+              </div>
+            </div>
+            <p style="font-size: 11px; color: #6e6e74; margin: 14px 0 0;">Enregistrement automatique — aucun bouton « enregistrer ». Deux champs séparés à dessein : un fourre-tout unique ne se relit pas.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  state = { mainTests: false, mainNotes: false };
+  renderVals() {
+    return {
+      mainTests: this.state.mainTests,
+      notMainTests: !this.state.mainTests,
+      mainNotes: this.state.mainNotes,
+      notMainNotes: !this.state.mainNotes,
+      toggleTests: () => this.setState(s => ({ mainTests: !s.mainTests })),
+      toggleNotes: () => this.setState(s => ({ mainNotes: !s.mainNotes })),
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,19 @@
+{
+  "algorithme": "sha256",
+  "fichiers": {
+    "CLAUDE.md": "3ea47d7cacfe0d64cf36c422c94926760056e8906424d17997d4935eef5d4a04",
+    "data/source/rgaa/4.1.2/criteres.json": "25f71c18150d15514253badd883d0c62e329bc3928814779dc4b41497002a13a",
+    "data/source/rgaa/4.1.2/glossaire.json": "6855035e03fd9c47aee743976897f9958539e5b2be88996a41a1b273e29e01a4",
+    "data/source/rgaa/4.1.2/methodologies.json": "199dcd99b3c9783465c74936e721f2d905bfbd286ff6a3197358912e2ba1b84d",
+    "docs/ARCHITECTURE.md": "f1a00af2fb2a82508acd7fb07b7078c547df1f73281eb9eba8d487b8a9b2c7b0",
+    "docs/AUDIT_FLOW.md": "f5d667a658ca0760132957504980c802fb601dcf23001e7e71e08c1f75e07567",
+    "docs/DATA_MODEL.md": "b184858c13bc02ac26085358800da21fdd3333cab46d81fe9eff7c27732874ab",
+    "docs/DECISIONS.md": "bbfb885c8034bf8e33fc8ba789685e89618051810b06fb5026a7eaf0d3a66ab2",
+    "docs/DESIGN_SYSTEM.md": "7660a536166e71206ddfb02dc5e95ac4bf8d4839882aa33a87ccf69256affe2d",
+    "docs/DOMAIN.md": "947027d3808339f0d073cba1d455aab0d3634f72d8b362129655aa32006ae2b0",
+    "docs/PRODUCT.md": "000b70faa3bc82c0f08bacf4e427d75a4642ce2c3f2e3c78ccb86fda8a255a02",
+    "docs/REFERENTIELS.md": "6d5f5f5aeb8679ad97d41f27b0b7a0c88240b5c92816010b736004e0e04e4a98",
+    "docs/ROADMAP.md": "8f9d5e55c03c53c68ae402203cae19d8f5ec413104472e640ac99c3f2dc59eeb",
+    "docs/SCORING.md": "555975bcb6c33b5f595fcc08e18df02d24d3c20d520fc2d50a56cb92b1279c1c"
+  }
+}

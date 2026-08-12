@@ -1,0 +1,27 @@
+# Déploiement — ARCHITECTURE.md §9
+#
+# Netlify ne construit rien : il publie des fichiers. `data/derived/**` est commité,
+# aucun bundler n'est employé, l'application n'a aucune dépendance d'exécution.
+# Ni Node ni Python ne sont requis au déploiement.
+
+[build]
+  publish = "."
+  command = ""
+
+# Politique de sécurité de contenu stricte (§9). Sans dépendance ni CDN, elle est
+# tenable sans exception : ni `unsafe-inline`, ni source distante, ni télémétrie.
+[[headers]]
+  for = "/*"
+  [headers.values]
+    Content-Security-Policy = "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'"
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "no-referrer"
+    Permissions-Policy = "camera=(), microphone=(), geolocation=(), interest-cohort=()"
+    Cross-Origin-Opener-Policy = "same-origin"
+
+# Le corpus dérivé est versionné par répertoire (REFERENTIELS.md §6) : une version
+# publiée ne change jamais de contenu.
+[[headers]]
+  for = "/data/derived/*"
+  [headers.values]
+    Cache-Control = "public, max-age=86400"
