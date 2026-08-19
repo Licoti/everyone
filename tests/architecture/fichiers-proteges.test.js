@@ -29,13 +29,14 @@ const RACINE = join(fileURLToPath(new URL(".", import.meta.url)), "..", "..");
 /** Arborescence minimale reproduisant le périmètre protégé. */
 function arborescenceTemoin() {
   const racine = mkdtempSync(join(tmpdir(), "manifeste-"));
-  mkdirSync(join(racine, "docs"), { recursive: true });
+  mkdirSync(join(racine, "docs", "suivi"), { recursive: true });
   mkdirSync(join(racine, "data", "source", "rgaa", "4.1.2"), { recursive: true });
   writeFileSync(join(racine, "CLAUDE.md"), "# Instructions\n");
   writeFileSync(join(racine, "docs", "DOMAIN.md"), "# Modèle de domaine\n");
   writeFileSync(join(racine, "docs", "JOURNAL.md"), "# Journal\n");
   writeFileSync(join(racine, "docs", "notes.txt"), "hors périmètre\n");
   writeFileSync(join(racine, "docs", ".DS_Store"), "\0\0\0");
+  writeFileSync(join(racine, "docs", "suivi", "ETAT.md"), "# Avancement\n");
   writeFileSync(join(racine, "data", "source", "rgaa", "4.1.2", "criteres.json"), "{}\n");
   return racine;
 }
@@ -48,6 +49,17 @@ test("le périmètre couvre CLAUDE.md, docs/*.md et data/source/**", () => {
       "data/source/rgaa/4.1.2/criteres.json",
       "docs/DOMAIN.md",
     ]);
+  } finally {
+    rmSync(racine, { recursive: true, force: true });
+  }
+});
+
+test("docs/suivi/ est exclu — la règle docs/ n'est pas récursive", () => {
+  // ETAT.md et les fiches chantier changent à chaque ticket clos : les protéger
+  // imposerait de régénérer le manifeste à chaque fois, et banaliserait le geste.
+  const racine = arborescenceTemoin();
+  try {
+    assert.ok(!listerFichiersProteges(racine).includes("docs/suivi/ETAT.md"));
   } finally {
     rmSync(racine, { recursive: true, force: true });
   }

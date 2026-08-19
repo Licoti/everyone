@@ -1,179 +1,118 @@
 # CLAUDE.md
 
-## Le projet
-
-Outil d'audit d'accessibilité RGAA, local, sans backend. L'auditeur parcourt les 106 critères
-du RGAA sur les pages d'un échantillon, statue sur chacun, et obtient un taux de conformité
-calculé selon la méthode officielle.
-
-**L'outil n'accède jamais au site audité.** C'est un outil de saisie : l'auditeur teste,
-l'outil structure, calcule et restitue.
-
-Vanilla JS · modules ES natifs · **aucune dépendance d'exécution** · IndexedDB · Netlify.
-
----
+Outil d'audit d'accessibilité RGAA, local, sans backend. L'auditeur parcourt les 106 critères sur
+les pages d'un échantillon, statue sur chacun, et obtient un taux de conformité calculé selon la
+méthode officielle. **L'outil n'accède jamais au site audité** : l'auditeur teste, l'outil
+structure, calcule et restitue. Vanilla JS · modules ES natifs · **aucune dépendance
+d'exécution** · IndexedDB · Netlify.
 
 ## Règle n°1 — Ne pas inventer
 
-Si une information manque, **signale-le, n'invente pas**. En particulier : jamais une formule
-de calcul, une règle du RGAA, un seuil, une règle de conformité.
+Si une information manque, **signale-le, n'invente pas** : jamais une formule, une règle du RGAA,
+un seuil, une règle de conformité. Ne modifie pas le modèle métier pour résoudre silencieusement
+un problème. Devant une contradiction : identifie-la, cite le document, consigne-la au journal,
+attends un arbitrage.
 
-Ne modifie pas le modèle métier pour résoudre silencieusement un problème. Devant une
-contradiction : identifie-la, cite le document concerné, consigne-la dans `docs/JOURNAL.md`,
-et attends un arbitrage.
+## Règle n°2 — Qui écrit quoi
 
----
+| Fichier | Qui écrit | Comment |
+|---|---|---|
+| `CLAUDE.md`, `docs/*.md` sauf `JOURNAL.md`, `data/source/**` | **L'humain** | Jamais toi, sauf instruction explicite |
+| `docs/JOURNAL.md` | **Généré** | `npm run journal -- --ecrire` |
+| `docs/suivi/ETAT.md` | **Généré** | `npm run etat -- --ecrire` |
+| `data/derived/**` | **Généré** | `npm run build:referentiel` |
+| `docs/suivi/journal/lot-N.md` | **Toi** | En ajout seul |
+| `docs/suivi/chantiers/*.md` | **Toi** | Fiche après validation du plan |
 
-## Règle n°2 — Fichiers protégés
+Les fichiers protégés sont couverts par `tests/architecture/manifeste.json` : les modifier fait
+échouer `npm test` jusqu'à `npm run manifeste:maj` — une modification doit être délibérée et
+visible, jamais un effet de bord. `docs/suivi/**` en est exclu (la règle `docs/` n'est pas
+récursive) : le suivi change à chaque ticket.
 
-**Ne modifie jamais, sans instruction explicite :**
-
-| Chemin | Nature |
-|---|---|
-| `CLAUDE.md` | Ce fichier |
-| `docs/*.md` sauf `JOURNAL.md` | Sources de vérité |
-| `data/source/**` | Fichiers officiels DINUM, verbatim |
-
-Ces fichiers sont couverts par `tests/architecture/manifeste.json`. Toute modification fait
-échouer `npm test` tant que le manifeste n'est pas mis à jour — c'est voulu : une modification
-doit être un acte délibéré et visible, jamais un effet de bord.
-
+**Un fichier généré ne s'édite jamais à la main : il se régénère.** Corriger sa sortie à la main
+déplace le défaut d'un cran sans le traiter.
 **Si le code contredit un document, c'est le code qui est en erreur.**
 
-`data/derived/**` est généré. Ne l'édite jamais à la main : régénère-le.
+## Les documents
 
-**Le seul fichier de `docs/` que tu peux écrire est `JOURNAL.md`**, en ajout uniquement.
+Lis-les **en entier** avant de coder, pas en diagonale.
 
----
+| Fichier | Autorité sur | Lire quand |
+|---|---|---|
+| `PRODUCT.md` | Positionnement, périmètre | |
+| `DOMAIN.md` | Vocabulaire, entités, statuts, agrégation | Taux, statut agrégé, applicabilité |
+| `SCORING.md` | **Tout calcul de conformité** | Idem — et toujours avec `DOMAIN.md` |
+| `AUDIT_FLOW.md` | Parcours, états, règles d'affichage | Écran, état, message |
+| `REFERENTIELS.md` | Données de référentiel, versionnement | Corpus RGAA, transformation |
+| `DESIGN_SYSTEM.md` | Couleurs, typographie, composants, a11y | Couleur, composant, ARIA, focus |
+| `ARCHITECTURE.md` | Couches, flux, persistance, build | Structure, dépendances |
+| `DATA_MODEL.md` | Entités persistées, formats, invariants | Stockage, export, import |
+| `DECISIONS.md` | Décisions arbitrées et alternatives écartées | « Pourquoi c'est comme ça ? » |
+| `ROADMAP.md` | Découpage en lots | Ouverture d'un chantier |
 
-## Autorité des documents
+**Avant de proposer un changement contraire à une décision, lis son entrée dans `DECISIONS.md`** :
+plusieurs décisions apparemment illogiques corrigent une erreur antérieure, documentée sur place ;
+les entrées « remplacée » sont conservées exprès. `design/` est une **illustration**, pas une
+source de vérité — ses couleurs sont périmées. `docs/suivi/PROTOCOLE.md` décrit le déroulé
+pratique et n'a **aucune autorité**.
 
-| Fichier | Autorité sur |
-|---|---|
-| `docs/PRODUCT.md` | Positionnement, périmètre |
-| `docs/DOMAIN.md` | Vocabulaire, entités, statuts, règles d'agrégation |
-| `docs/SCORING.md` | **Tout calcul de conformité** |
-| `docs/AUDIT_FLOW.md` | Parcours, états, règles d'affichage |
-| `docs/REFERENTIELS.md` | Données de référentiel, versionnement |
-| `docs/DESIGN_SYSTEM.md` | Couleurs, typographie, composants, accessibilité |
-| `docs/ARCHITECTURE.md` | Couches, flux, persistance, build |
-| `docs/DATA_MODEL.md` | Entités persistées, formats d'échange, invariants |
-| `docs/DECISIONS.md` | Décisions arbitrées et alternatives écartées |
-| `docs/ROADMAP.md` | Découpage en lots |
-| `docs/JOURNAL.md` | **Tes constats** — seul fichier de `docs/` que tu écris |
+## Les disciplines de vérification
 
-**Avant de proposer un changement contraire à une décision, lis son entrée dans
-`DECISIONS.md`.** Plusieurs décisions apparemment illogiques corrigent une erreur antérieure,
-documentée sur place. Les entrées marquées « remplacée » sont conservées exprès.
+**Un critère se constate sur une sortie réelle. Il ne s'affirme jamais.** « J'ai vérifié que »
+n'est pas une vérification : c'est ce qu'on dit quand on n'a rien regardé.
 
-`design/` contient une maquette de référence. C'est une **illustration**, pas une source de
-vérité : en cas d'écart avec `DESIGN_SYSTEM.md`, c'est le document qui prime. Ses couleurs
-notamment sont périmées.
+- **Le résultat se lit dans la sortie** — `npm test`, le fichier produit, l'écran rendu. Cite-la.
+- **Les tests se mettent en défaut avant d'être crus.** Neutralise la règle, vois tomber
+  **exactement** les tests attendus et rien d'autre, rétablis, dis-le. Un test qui ne tombe pas ne
+  garantit rien ; un test qui en fait tomber d'autres ne dit pas ce qu'on croit.
+- **Un taux ne se lit jamais à l'œil** : il se compare à un jeu de `SCORING.md` §9.
+- **Le contraste se mesure** (`DESIGN_SYSTEM.md` §2.2, `npm run test:contrast`).
+- **Le parcours se joue au clavier**, sans souris (`ROADMAP.md` 6f).
 
----
+La deuxième est la seule qui coûte quelque chose, et la seule qui attrape un test creux. Elle
+n'est exigée que des tickets dont la colonne `Règle` nomme ce qu'il faut neutraliser.
 
-## Quel document lire
+## Protocole
 
-Lis le document **en entier** avant de coder, pas en diagonale.
+**Déclencheur : `/decoupe`, `/ticket`, `/cloture`, ou un message « Lot 2 ».** Le déroulé complet
+est dans ces commandes — applique-les sans qu'on ait à te le rappeler. Ce qui ne se négocie pas :
 
-| Tâche | Document |
-|---|---|
-| Taux, statut agrégé, fourchette, applicabilité | `SCORING.md` + `DOMAIN.md` |
-| Écran, parcours, état, message | `AUDIT_FLOW.md` |
-| Couleur, composant, ARIA, focus | `DESIGN_SYSTEM.md` |
-| Stockage, export, import, migration | `DATA_MODEL.md` |
-| Corpus RGAA, transformation, versions | `REFERENTIELS.md` |
-| Structure, couches, build | `ARCHITECTURE.md` |
-| « Pourquoi c'est comme ça ? » | `DECISIONS.md` |
+- **Un chantier est un lot de `ROADMAP.md`**, ou l'un de ses sous-lots quand il en a. Un lot
+  subdivisé est un regroupement : c'est le sous-lot qui porte le critère.
+- **La découpe se mène en plan mode. Aucun fichier écrit avant validation.** Le plan validé *est*
+  la liste des tickets.
+- **Étape 0 : rien n'est découpé** tant que les constats visant le lot ne sont pas tranchés ou
+  reportés avec leur raison. Les laisser ouverts, c'est découper sur une base qui bougera.
+- **Un ticket à la fois.** Sa colonne `Lire` est tout le contexte à charger. Sa colonne `Règle`
+  dit ce qu'il faut neutraliser pour l'éprouver, ou `—`.
+- **Les tests de `domain/` s'écrivent avant le code.** Une tâche ne traverse pas deux couches :
+  si tu touches `domain/` et `ui/`, signale-le plutôt que de continuer.
+- **`npm test` en entier** à chaque ticket, puis un message de commit préfixé de l'identifiant
+  (`1-3 — libellé`). **Le commit et le vidage de contexte sont faits par l'humain.**
+- **`Critère vérifié : oui`** seulement quand le critère de `ROADMAP.md` est constaté au vert.
 
----
+## Le journal
 
-## Protocole de lot
+Tu écris dans `docs/suivi/journal/lot-N.md`, **en ajout uniquement**. `docs/JOURNAL.md` en est
+l'index généré, et porte le gabarit d'une entrée. Six types : `PIEGE`, `CONTOURNEMENT`, `DETTE`,
+`INCOHERENCE`, `MANQUE`, `DESACCORD`.
 
-**Déclencheur : un message de la forme « Lot 6a » ou « Lot 2 ».** Applique alors ce protocole
-intégralement, sans qu'il soit nécessaire de te le rappeler.
-
-### Phase 1 — Lecture et plan (aucune écriture)
-
-1. Lis l'entrée du lot dans `docs/ROADMAP.md`, puis **en entier** les documents qu'elle
-   référence, ainsi que les entrées pertinentes de `DECISIONS.md`.
-2. Lis `docs/JOURNAL.md` : il contient les constats des lots précédents.
-3. Propose ton plan : fichiers créés ou modifiés, ordre, tests écrits en premier. Pour chaque
-   décision d'implémentation non triviale, **cite le document et la section qui la fonde**.
-4. Liste ce qui manque, ce qui est ambigu, ce qui contredit un autre document. Si le lot exige
-   un arbitrage que la documentation ne tranche pas, **arrête-toi et demande**.
-
-**N'écris aucun fichier avant validation explicite du plan.**
-
-### Phase 2 — Exécution
-
-- Reste dans le périmètre du lot. Aucune anticipation, aucune fonctionnalité ajoutée, aucune
-  refactorisation opportuniste, aucun fichier hors périmètre.
-- Les tests de `domain/` sont écrits **avant** le code.
-- Une tâche ne traverse pas plusieurs couches. Si ton plan touche `domain/` et `ui/`, quelque
-  chose ne va pas : signale-le plutôt que de continuer.
-
-### Phase 3 — Clôture
-
-1. Lance `npm test` **en entier**, pas seulement les tests du lot.
-2. Vérifie le critère de vérification du lot tel que `ROADMAP.md` l'énonce, et dis
-   explicitement s'il est atteint ou non.
-3. **Consigne dans `docs/JOURNAL.md`** toute entrée relevant des catégories ci-dessous. S'il
-   n'y a rien à consigner, dis-le explicitement.
-4. Résume en dix lignes : ce qui a été fait, ce qui reste ouvert, ce que tu as dû interpréter.
-5. **Propose un message de commit** — ne commite pas toi-même.
-
----
-
-## `docs/JOURNAL.md`
-
-Le seul fichier de `docs/` que tu écris. **En ajout uniquement** : ne modifie ni ne supprime
-une entrée existante.
-
-**Consigne systématiquement :**
-
-| Type | Quand |
-|---|---|
-| `PIEGE` | Un comportement correct qui paraît être un bug, ou l'inverse |
-| `CONTOURNEMENT` | Une solution non idéale retenue faute de mieux |
-| `DETTE` | Un raccourci assumé, à reprendre plus tard |
-| `INCOHERENCE` | Deux documents qui se contredisent |
-| `MANQUE` | Une information absente de la documentation |
-| `DESACCORD` | Une décision que tu appliques mais juges discutable |
-
-**Format d'une entrée :**
-
-```markdown
-## [TYPE] Titre court
-**Lot :** 6b · **Date :** 2026-08-11 · **Statut :** ouvert
-
-**Constat.** Ce qui a été observé, factuellement.
-**Document concerné.** `SCORING.md` §7.2, ou « aucun ».
-**Ce que j'ai fait.** La décision effectivement prise dans le code.
-**Ce qu'il faudrait.** Ce qui résoudrait durablement le point.
-```
-
-**Règles.**
+- **Nomme la destination** — `· **Concerne le lot N**`. C'est le *seul* mécanisme qui fera
+  remonter le constat, à l'étape 0 de ce lot. Sans mention il est **sans destination** : compté à
+  part, mais réveillé par personne. Le lot de naissance ne compte pas — quand il se clôt, son
+  étape 0 a déjà eu lieu.
 - `DESACCORD` ne t'autorise pas à dévier : tu appliques la décision **et** tu la consignes.
-- Ne consigne pas ce qui est déjà écrit dans un document — seulement ce qui s'en écarte ou lui
-  manque.
-- `Statut` ne prend que la valeur `ouvert` sous ta plume. Le passage à `traité` ou `accepté`
-  relève d'une instruction explicite.
-
----
+- Ne consigne pas ce qui est déjà dans un document — seulement ce qui s'en écarte ou lui manque.
+- `Statut` ne prend que `ouvert` sous ta plume. **Le statut et une ligne finale `Arbitrage.` sont
+  les seuls champs modifiables** d'une entrée, et seulement quand l'humain tranche.
+- L'index ne dépasse pas **200 lignes**. S'il déborde, il y a trop de constats non arbitrés : on
+  les traite, **on ne relève pas le plafond**.
 
 ## Commandes
 
-```bash
-npm test                    # tous les tests
-npm run test:domain         # moteur de conformité
-npm run test:arch           # dépendances, vocabulaire, fichiers protégés
-npm run test:contrast       # contrastes recalculés depuis les jetons
-npm run build:referentiel   # data/source → data/derived
-npm run dev                 # serveur statique local
-```
-
----
+`npm test` · `test:domain` · `test:arch` · `test:contrast` · `build:referentiel` · `dev`
+`npm run etat` et `npm run journal` vérifient les index — `-- --ecrire` régénère.
+`npm run manifeste:maj` après modification délibérée d'un fichier protégé.
 
 ## Interdictions
 
@@ -184,7 +123,7 @@ est dans le document cité.
 - Pondérer un critère ou une page — aucune pondération n'existe dans le RGAA
 - Faire entrer les **tests** dans un calcul — ils sont informatifs (ADR-9)
 - Compter un « non testé » comme conforme ou non applicable
-- Retourner `0`, `100`, `null` ou `NaN` en cas de division par zéro — la valeur est « non calculable »
+- Retourner `0`, `100`, `null` ou `NaN` en cas de division par zéro — c'est « non calculable »
 - Arrondir avant une comparaison de seuil
 - Afficher un taux sur un audit incomplet — fourchette uniquement
 - Afficher le taux moyen aussi visiblement que le taux global
@@ -206,6 +145,16 @@ est dans le document cité.
 - Un rendu qui détruit le focus
 - Le mot « score », ou « note » **au sens d'une notation** (`noter`, `notation`, `noteGlobale`) — c'est « taux de conformité ». Les emplois documentaires restent légitimes : `Page.notes`, `notesTechniques`, « Notes techniques »
 
+**Suivi**
+- Éditer à la main `docs/JOURNAL.md` ou `docs/suivi/ETAT.md` — ils sont générés
+- Modifier ou supprimer une entrée de `docs/suivi/journal/`, hors statut et ligne `Arbitrage.`
+- Relever le plafond de 200 lignes plutôt que d'arbitrer des constats
+- Déclarer un chantier `fait` sans son critère de vérification au vert
+- Créer une fiche de chantier avant validation du plan
+- Proposer des tickets avant que les constats visant le lot soient tranchés ou reportés
+- Affirmer qu'un critère est atteint sans montrer la sortie qui l'établit
+- Croire un test qu'on n'a pas mis en défaut, quand le ticket nomme une règle
+
 **Interface**
 - Un quatrième bouton radio pour « non testé » — c'est un bouton distinct, hors du groupe
 - Le statut porté par la seule couleur
@@ -218,21 +167,26 @@ est dans le document cité.
 
 ## Pièges connus
 
-- **Les deux taux du RGAA sont différents et divergent fortement.** Taux moyen 90 % et taux
-  global 0 % sur le même audit est un résultat correct. Le test T1 de `SCORING.md` §9 le
-  vérifie : s'il échoue, l'implémentation confond les deux formules.
-- **L'agrégation processus s'applique avant le calcul du taux de page.** Inverser produit des
-  taux faux et plausibles.
+- **Les deux taux du RGAA sont différents et divergent fortement.** Taux moyen 90 % et taux global
+  0 % sur le même audit est un résultat correct. Test T1 de `SCORING.md` §9 : s'il échoue,
+  l'implémentation confond les deux formules.
+- **L'agrégation processus s'applique avant le calcul du taux de page.** Inverser produit des taux
+  faux et plausibles.
 - **Les tests sont saisis mais jamais calculés.** Ce n'est pas une incohérence à corriger.
-- **Les deux axes de parcours sont deux projections d'une même table**, pas deux modes. Ne
-  jamais dupliquer les résultats par axe.
-- **Un `NA` est le seul levier de falsification du taux.** Tout ce qui le rend plus facile ou
-  moins visible est une régression. Un `NA` n'est jamais reportable sur plusieurs pages.
-- **Dans un processus, une page `NA` garde son `NA`.** L'agrégation ne porte que sur les pages
-  où le critère est applicable.
-- **L'ordre des gardes de `SCORING.md` §8.0 est impératif.** Un échantillon vide ne produit
-  jamais de fourchette. Et la garde « tous `NA` » se teste sur les statuts, **jamais** sur
-  `applicables_échantillon = 0` : sur un audit en cours ce dénominateur vaut zéro alors que
-  rien n'est décidé. Test T12.
-- **Le drapeau de représentativité ne couvre que les 7 pages obligatoires.** Les autres règles
-  de composition ne sont pas calculables et ne doivent pas être devinées.
+- **Les deux axes de parcours sont deux projections d'une même table**, pas deux modes. Ne jamais
+  dupliquer les résultats par axe.
+- **Un `NA` est le seul levier de falsification du taux.** Tout ce qui le rend plus facile ou moins
+  visible est une régression. Un `NA` n'est jamais reportable sur plusieurs pages.
+- **Dans un processus, une page `NA` garde son `NA`.** L'agrégation ne porte que sur les pages où
+  le critère est applicable.
+- **L'ordre des gardes de `SCORING.md` §8.0 est impératif.** Un échantillon vide ne produit jamais
+  de fourchette. La garde « tous `NA` » se teste sur les statuts, **jamais** sur
+  `applicables_échantillon = 0` : sur un audit en cours ce dénominateur vaut zéro alors que rien
+  n'est décidé. Test T12.
+- **Le drapeau de représentativité ne couvre que les 7 pages obligatoires.** Les autres règles de
+  composition ne sont pas calculables et ne doivent pas être devinées.
+- **`à vérifier` n'est pas `fait`.** Tous les tickets peuvent être faits sans que le lot soit
+  livré : c'est le critère de `ROADMAP.md` qui tranche. Seul endroit du suivi où une ligne verte
+  peut mentir.
+- **Un constat sans `Concerne le lot N` n'est rattaché à aucun lot** — surtout pas à celui où il
+  est né, dont l'étape 0 a déjà eu lieu. Rien ne le fera remonter.

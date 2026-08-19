@@ -32,6 +32,11 @@ const estCache = (nom) => nom.startsWith(".");
  * Le périmètre est déclaré, jamais deviné : trois règles explicites.
  * Une quatrième source de vérité ajoutée dans docs/ entre automatiquement
  * dans le périmètre ; c'est voulu.
+ *
+ * La règle docs/ n'est pas récursive, et c'est également voulu : docs/suivi/
+ * — ETAT.md et les fiches chantier — change à chaque ticket clos. Le protéger
+ * imposerait de régénérer ce manifeste à chaque fois, ce qui banaliserait le
+ * geste et viderait le dispositif de son sens. Cette exclusion est testée.
  */
 const PERIMETRE = [
   { type: "fichier", chemin: "CLAUDE.md" },

@@ -1,0 +1,104 @@
+{
+  "repo": "/Users/rzourane/Sites/everyone",
+  "etatFile": "docs/suivi/ETAT.md",
+  "chantiersDir": "docs/suivi/chantiers",
+  "journalDir": "docs/suivi/journal",
+  "journalIndex": "docs/JOURNAL.md",
+  "logDir": ".ticket-logs",
+  "claudeConfigDir": "~/.claude-pro",
+  "claudeOauthTokenFile": null,
+  "claudeBin": "claude",
+  "executionMode": "bypassPermissions",
+  "freshExecSession": true,
+  "maxTurns": 250,
+  "preventSleep": true,
+  "autoArbitrate": true,
+  "arbiterModel": "sonnet",
+  "verifierTests": true,
+  "stopAtChantierEnd": false,
+  "maxActionsPerRun": 0,
+  "maxRateLimitRetries": 16,
+  "maxTransientRetries": 5,
+  "rejouerActionEchouee": 2,
+  "fallbackWaitMinutes": 30,
+  "journalSeuilAlerte": 170,
+  "politiqueConstats": "traiter-en-tickets",
+  "disallowedTools": [
+    "Bash(git push *)",
+    "Bash(git reset --hard *)",
+    "Bash(git rebase *)",
+    "Bash(rm -rf *)"
+  ],
+  "dependances": {
+    "0": [],
+    "1": [
+      "0"
+    ],
+    "2": [
+      "1"
+    ],
+    "3": [
+      "2"
+    ],
+    "4": [
+      "0"
+    ],
+    "8": [
+      "7c"
+    ],
+    "9": [
+      "8"
+    ],
+    "5a": [
+      "3",
+      "4"
+    ],
+    "5b": [
+      "5a"
+    ],
+    "5c": [
+      "5b"
+    ],
+    "5d": [
+      "5c"
+    ],
+    "6a": [
+      "5d"
+    ],
+    "6b": [
+      "6a"
+    ],
+    "6c": [
+      "6b"
+    ],
+    "6d": [
+      "6c"
+    ],
+    "6e": [
+      "6d"
+    ],
+    "6f": [
+      "6e"
+    ],
+    "7a": [
+      "6f"
+    ],
+    "7b": [
+      "7a"
+    ],
+    "7c": [
+      "7b"
+    ]
+  },
+  "politiqueEtape0": {
+    "reporter": "Politique de cette exécution : **report par défaut**. Pour chaque constat ci-dessus, écris\nune raison de report, et rien d'autre. Ne modifie aucune entrée du journal — ni son statut,\nni son texte. Les reports iront dans la section `## Constats reportés` de la fiche.",
+    "traiter-en-tickets": "Politique de cette exécution : **traiter en tickets ce qui peut l'être**, pour que la dette\nne s'accumule pas de chantier en chantier. Pour chaque constat ci-dessus :\n- s'il est **purement technique** et que sa résolution tient dans le périmètre de ce lot :\n  fais-en un **ticket** de ce chantier, et cite le constat dans la colonne `Remarque` ;\n- s'il déborde du lot, ou s'il exige une règle, une formule ou un seuil absents de la\n  documentation : **reporte-le** avec sa raison, dans `## Constats reportés` ;\n- s'il exige une telle règle **pour que le lot soit découpable** : ne découpe pas, termine\n  par `CHANTIER BLOQUÉ : <raison>`.\n\nDans tous les cas : **ne modifie aucune entrée du journal**, pas même son statut. Un constat\ntraité par un ticket reste `ouvert` — seul l'humain le clôt. Note simplement dans la fiche\nquel ticket l'adresse."
+  },
+  "decoupePlanTemplate": "Chantier {{CHANTIER}} — {{TITRE}}. Applique le protocole `/decoupe` de `docs/suivi/PROTOCOLE.md` §4, en **mode agent** (§1 et §5). Pour l'instant : jusqu'au point de décision D2 seulement. Tu n'écris AUCUN fichier.\n\nÉtat du projet :\n{{ETAT}}\n\nDéroulé attendu :\n1. Annonce la cible avant toute autre lecture.\n2. **Étape 0** — les constats `ouvert` dont `Concerne` cite le lot {{CHANTIER}}. Le script en a relevé la liste ; vérifie-la dans `{{JOURNAL_INDEX}}` et `docs/suivi/journal/`, elle peut être incomplète.\n\n{{CONSTATS}}\n\n{{POLITIQUE_CONSTATS}}\n\nAucun ticket n'est proposé avant que chaque constat ait reçu une issue : les laisser ouverts sans rien en dire, c'est découper sur une base qui bougera.\n3. Lis l'entrée du lot dans `ROADMAP.md` §2, puis **en entier** les documents de sa ligne `Référence`, puis les ADR concernés de `DECISIONS.md`.\n4. Produis, en texte, dans ta réponse finale — pas dans un fichier :\n   - le **critère de vérification** recopié mot pour mot depuis `ROADMAP.md` §2 ;\n   - le **tableau de tickets** complet, au format de `PROTOCOLE.md` §3 : `| # | Ticket | Lire | Règle | État | Remarque |`, tous les tickets à `à faire` ;\n   - la section `## Constats reportés` s'il y a eu des reports, avec pour chacun sa raison.\n\nContraintes de découpe :\n- `Lire` et `Règle` ne sont **jamais vides** — `—` est une réponse, le vide n'en est pas une.\n- La colonne `Lire` est tout le contexte que le ticket chargera : elle doit suffire seule.\n- Un ticket ne traverse pas deux couches (`domain/` et `ui/` dans le même ticket : à découper).\n- Les tests de `domain/` s'écrivent avant le code : fais-les apparaître dans les tickets concernés.\n- 4 à 8 tickets par chantier est l'ordre de grandeur observé.\n\nRappels non négociables (CLAUDE.md) :\n- Règle n°1 : jamais inventer une formule, un seuil, une règle du RGAA, une règle de conformité. Si une information manque : signale-le, consigne-le, n'invente pas.\n- `docs/suivi/ETAT.md` et `{{JOURNAL_INDEX}}` sont GÉNÉRÉS : jamais édités à la main, seulement régénérés (`npm run etat -- --ecrire`, `npm run journal -- --ecrire`).\n- Fichiers protégés (CLAUDE.md, docs/*.md hors JOURNAL.md, data/source/**) : tu n'y écris pas. Si tu crois devoir le faire, arrête-toi et dis-le, ne lance pas `npm run manifeste:maj` de toi-même.\n- Le journal est en ajout seul : une entrée ne se modifie ni ne se supprime (hors statut et ligne `**Arbitrage.**`, réservés à l'humain).\n\nN'appelle pas ExitPlanMode : c'est le script appelant qui valide. N'écris aucun fichier à ce stade.",
+  "decoupeExecTemplate": "Écris la fiche du chantier {{CHANTIER}} — {{TITRE}}, puis régénère les index et commite. Protocole `/decoupe` §4, points 5 et suivants.\n\nLe plan ci-dessous a été validé. Mode agent, D2 : **la fiche EST ce plan**, tu ne le refais pas et tu ne le rediscutes pas.\n\n--- PLAN VALIDÉ ---\n{{PLAN}}\n--- FIN DU PLAN ---\n\n{{ARBITRAGES}}\n\n1. Crée `docs/suivi/chantiers/lot-{{CHANTIER}}-<slug>.md`, exactement à la grammaire de `PROTOCOLE.md` §3 : titre, ligne `**Chantier :** {{CHANTIER}} · **Critère vérifié :** non`, le critère recopié, le tableau `## Tickets`, et `## Constats reportés` si le plan en a. **Un seul fichier pour ce chantier** — vérifie qu'aucune autre fiche `lot-{{CHANTIER}}-*.md` n'existe.\n2. Si l'étape 0 a changé le statut d'un constat, mets-le à jour dans `docs/suivi/journal/` — statut et ligne `**Arbitrage.**` uniquement, rien d'autre.\n3. `npm run etat -- --ecrire`, puis `npm run journal -- --ecrire` si un statut a changé. Vérifie ensuite que `npm run etat` et `npm run journal` sortent à 0.\n4. `npm test` en entier.\n5. Supprime les fichiers temporaires que tu aurais créés : l'arbre git ne doit contenir que le périmètre.\n6. Commit : `git add` des seuls fichiers du périmètre (la fiche, les index générés, le journal), **jamais `git add -A`**. Message : `{{CHANTIER}} — découpe (<n> tickets)`. Ne pousse pas, ne crée pas de branche, ne modifie pas l'historique.\n\nRappels non négociables (CLAUDE.md) :\n- Règle n°1 : jamais inventer une formule, un seuil, une règle du RGAA, une règle de conformité. Si une information manque : signale-le, consigne-le, n'invente pas.\n- `docs/suivi/ETAT.md` et `{{JOURNAL_INDEX}}` sont GÉNÉRÉS : jamais édités à la main, seulement régénérés (`npm run etat -- --ecrire`, `npm run journal -- --ecrire`).\n- Fichiers protégés (CLAUDE.md, docs/*.md hors JOURNAL.md, data/source/**) : tu n'y écris pas. Si tu crois devoir le faire, arrête-toi et dis-le, ne lance pas `npm run manifeste:maj` de toi-même.\n- Le journal est en ajout seul : une entrée ne se modifie ni ne se supprime (hors statut et ligne `**Arbitrage.**`, réservés à l'humain).",
+  "ticketPlanTemplate": "Ticket {{TICKET}} du chantier {{CHANTIER}} — {{TITRE}}. Protocole `/ticket` de `docs/suivi/PROTOCOLE.md` §4, **phase de plan uniquement**. Tu n'écris aucun fichier.\n\nFiche du chantier : `{{FICHE}}`\nLigne du ticket :\n{{LIGNE_TICKET}}\n\n{{REPRISE}}\n\nÉtat du projet :\n{{ETAT}}\n\nDéroulé attendu :\n1. **Ne lis que la colonne `Lire`** de ce ticket : {{LIRE}} — plus le code et les tests directement concernés. C'est tout l'intérêt du découpage ; ne relis pas le reste de la documentation.\n2. Présente ton plan en texte dans ta réponse finale, applicable sans relire ce que tu viens d'explorer : fichiers touchés, modifications précises, et l'ordre — les tests de `domain/` avant le code.\n3. Colonne `Règle` = {{REGLE}}. Si ce n'est pas `—`, dis **comment** tu neutraliseras la règle et **quels tests exactement** doivent tomber. Un test qui ne tombe pas ne garantit rien ; un test qui en fait tomber d'autres ne dit pas ce qu'on croit.\n\nArbitrages : dès qu'un choix d'implémentation, un écart de périmètre ou une ambiguïté de la fiche te ferait hésiter, pose-le explicitement avec des options dont l'une porte la mention « recommandé ». **Mais si l'arbitrage exige une règle, une formule ou un seuil absents de la documentation, ne l'invente pas et ne le proposes pas en option** : termine ta réponse par une ligne `TICKET BLOQUÉ : <raison>`.\n\nRappels non négociables (CLAUDE.md) :\n- Règle n°1 : jamais inventer une formule, un seuil, une règle du RGAA, une règle de conformité. Si une information manque : signale-le, consigne-le, n'invente pas.\n- `docs/suivi/ETAT.md` et `{{JOURNAL_INDEX}}` sont GÉNÉRÉS : jamais édités à la main, seulement régénérés (`npm run etat -- --ecrire`, `npm run journal -- --ecrire`).\n- Fichiers protégés (CLAUDE.md, docs/*.md hors JOURNAL.md, data/source/**) : tu n'y écris pas. Si tu crois devoir le faire, arrête-toi et dis-le, ne lance pas `npm run manifeste:maj` de toi-même.\n- Le journal est en ajout seul : une entrée ne se modifie ni ne se supprime (hors statut et ligne `**Arbitrage.**`, réservés à l'humain).\n\nN'appelle pas ExitPlanMode. N'écris aucun fichier à ce stade.",
+  "ticketExecTemplate": "Implémente le ticket {{TICKET}} — {{LIBELLE}} (chantier {{CHANTIER}}), protocole `/ticket` §4.\n\nFiche : `{{FICHE}}`\nLigne du ticket :\n{{LIGNE_TICKET}}\n\n{{REPRISE}}\n\nLe plan suivant a déjà été étudié et validé : applique-le sans le refaire.\n\n--- PLAN VALIDÉ ---\n{{PLAN}}\n--- FIN DU PLAN ---\n\n{{ARBITRAGES}}\n\nDéroulé :\n1. Passe le ticket à `en cours` dans la fiche. La fiche est le **seul** endroit où un état de ticket s'écrit.\n2. Les tests de `domain/` avant le code. Aucun fichier hors du périmètre du ticket ; si le travail te fait toucher `domain/` **et** `ui/`, arrête-toi et signale-le plutôt que de continuer.\n3. `npm test` en entier.\n4. Colonne `Règle` = {{REGLE}}. Si ce n'est pas `—`, la mise en défaut est **obligatoire** : neutralise la règle, montre que **exactement** les tests attendus tombent et rien d'autre, rétablis, et rapporte-le dans ta réponse avec la sortie qui l'établit. Ne l'affirme pas : montre-la.\n5. Passe le ticket à `fait` — ou à `bloqué`, avec son motif écrit en `Remarque`, si tu n'as pas pu conclure sans inventer.\n6. Constat éventuel : en ajout seul dans `docs/suivi/journal/lot-{{CHANTIER}}.md`, à la grammaire de `PROTOCOLE.md` §3, **avec sa destination** `· **Concerne le lot N**`. Le lot de naissance ne vaut pas destination : sans mention d'un autre lot, personne ne le réveillera. Ne consigne pas ce qui est déjà dans un document.\n7. `npm run etat -- --ecrire` et `npm run journal -- --ecrire`, puis vérifie que `npm run etat` et `npm run journal` sortent à 0.\n8. Supprime tous les fichiers temporaires créés pour vérifier (harnais, sondes, scripts de rejeu, données de test).\n9. Commit : `git add` des seuls fichiers du périmètre plus la fiche et les index générés — **jamais `git add -A`**. Message : `{{TICKET}} — {{LIBELLE}}`. Un commit par ticket. Ne pousse jamais, ne crée pas de branche, ne modifie pas l'historique.\n\nRappels non négociables (CLAUDE.md) :\n- Règle n°1 : jamais inventer une formule, un seuil, une règle du RGAA, une règle de conformité. Si une information manque : signale-le, consigne-le, n'invente pas.\n- `docs/suivi/ETAT.md` et `{{JOURNAL_INDEX}}` sont GÉNÉRÉS : jamais édités à la main, seulement régénérés (`npm run etat -- --ecrire`, `npm run journal -- --ecrire`).\n- Fichiers protégés (CLAUDE.md, docs/*.md hors JOURNAL.md, data/source/**) : tu n'y écris pas. Si tu crois devoir le faire, arrête-toi et dis-le, ne lance pas `npm run manifeste:maj` de toi-même.\n- Le journal est en ajout seul : une entrée ne se modifie ni ne se supprime (hors statut et ligne `**Arbitrage.**`, réservés à l'humain).",
+  "clotureTemplate": "Clôture du chantier {{CHANTIER}} — {{TITRE}}. Protocole `/cloture` de `docs/suivi/PROTOCOLE.md` §4. Tous les tickets de `{{FICHE}}` sont `fait` ; le critère n'est pas encore constaté.\n\nÉtat du projet :\n{{ETAT}}\n\nDéroulé :\n1. `npm test` en entier.\n2. **Constate** le critère de vérification de `ROADMAP.md` §2 : recopie-le mot pour mot, puis **montre la sortie qui l'établit** (commande et sortie réelle). Ne l'affirme pas. « J'ai vérifié que » n'est pas une vérification.\n3. Nomme les constats de ce chantier restés **sans destination**. Cite-les dans ton résumé — ne modifie pas leurs entrées : le journal est en ajout seul, donner une destination après coup est une décision humaine.\n4. `Critère vérifié : oui` dans la fiche **si et seulement si** le point 2 est au vert. Si la sortie ne l'établit pas : laisse `non`, écris pourquoi, et termine ta réponse par une ligne `CLOTURE REFUSÉE : <raison>` — puis ne commite que ce qui documente le refus.\n5. `npm run etat -- --ecrire` et `npm run journal -- --ecrire`, puis vérifie que les deux sortent à 0.\n6. Résumé en dix lignes : ce qui a été livré, ce qui reste ouvert, les constats sans destination.\n7. Commit : `git add` des seuls fichiers concernés (fiche, index générés). Message : `{{CHANTIER}} — clôture`. Pas de push.\n\nRappels non négociables (CLAUDE.md) :\n- Règle n°1 : jamais inventer une formule, un seuil, une règle du RGAA, une règle de conformité. Si une information manque : signale-le, consigne-le, n'invente pas.\n- `docs/suivi/ETAT.md` et `{{JOURNAL_INDEX}}` sont GÉNÉRÉS : jamais édités à la main, seulement régénérés (`npm run etat -- --ecrire`, `npm run journal -- --ecrire`).\n- Fichiers protégés (CLAUDE.md, docs/*.md hors JOURNAL.md, data/source/**) : tu n'y écris pas. Si tu crois devoir le faire, arrête-toi et dis-le, ne lance pas `npm run manifeste:maj` de toi-même.\n- Le journal est en ajout seul : une entrée ne se modifie ni ne se supprime (hors statut et ligne `**Arbitrage.**`, réservés à l'humain).",
+  "blocageTemplate": "Le chantier {{CHANTIER}} — {{TITRE}} ne peut pas avancer sans une décision qui n'est pas dans la documentation. Raison relevée :\n\n{{RAISON}}\n\nTu ne tranches pas — c'est la règle n°1. Tu consignes, proprement, et c'est tout :\n1. Dans `{{FICHE}}`, passe le ticket {{TICKET}} à `bloqué` et écris le motif en `Remarque`, en une phrase factuelle. Si aucun ticket n'est concerné (blocage à l'étape 0), n'écris pas de fiche : dis-le et arrête-toi là.\n2. Ajoute un constat dans `docs/suivi/journal/lot-{{CHANTIER}}.md`, en ajout seul, type `MANQUE` ou `INCOHERENCE` selon le cas, à la grammaire de `PROTOCOLE.md` §3 : ce qui manque, le document concerné, ce que tu as fait, ce qu'il faudrait. Statut `ouvert`. **Avec sa destination** `· **Concerne le lot N**` — le lot où la décision devra avoir été prise, jamais {{CHANTIER}} seul.\n3. N'implémente rien, ne contourne rien, ne modifie pas le modèle métier pour résoudre silencieusement le problème.\n4. `npm run etat -- --ecrire` et `npm run journal -- --ecrire`.\n5. Commit : message `{{CHANTIER}} — blocage : <résumé en quelques mots>`. Pas de push.\n\nRappels non négociables (CLAUDE.md) :\n- Règle n°1 : jamais inventer une formule, un seuil, une règle du RGAA, une règle de conformité. Si une information manque : signale-le, consigne-le, n'invente pas.\n- `docs/suivi/ETAT.md` et `{{JOURNAL_INDEX}}` sont GÉNÉRÉS : jamais édités à la main, seulement régénérés (`npm run etat -- --ecrire`, `npm run journal -- --ecrire`).\n- Fichiers protégés (CLAUDE.md, docs/*.md hors JOURNAL.md, data/source/**) : tu n'y écris pas. Si tu crois devoir le faire, arrête-toi et dis-le, ne lance pas `npm run manifeste:maj` de toi-même.\n- Le journal est en ajout seul : une entrée ne se modifie ni ne se supprime (hors statut et ligne `**Arbitrage.**`, réservés à l'humain).",
+  "resumeTemplate": "Reprends {{CIBLE}} là où tu t'étais arrêté : la session précédente a été coupée par une limite d'usage, pas par une erreur.\nCommence par `git status` et `git diff` pour voir ce qui est déjà fait, ne refais pas ce qui est déjà réalisé, et termine le protocole — mise à jour de la fiche, `npm run etat -- --ecrire`, `npm run journal -- --ecrire`, et commit compris.\nN'édite jamais `docs/suivi/ETAT.md` ni `{{JOURNAL_INDEX}}` à la main : ils se régénèrent."
+}

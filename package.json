@@ -14,6 +14,8 @@
     "test:arch": "node --test \"tests/architecture/**/*.test.js\"",
     "test:contrast": "node --test tests/architecture/contrastes.test.js",
     "build:referentiel": "node scripts/build-referentiel.mjs",
+    "etat": "node scripts/etat.mjs",
+    "journal": "node scripts/journal.mjs",
     "manifeste:maj": "node tests/architecture/manifeste.mjs --ecrire",
     "dev": "node scripts/serveur-dev.mjs"
   }
