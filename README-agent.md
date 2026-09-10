@@ -134,6 +134,11 @@ cherche à empêcher.
 - `node run-cycle.mjs config.json --dette` donne l'inventaire complet : constats ouverts groupés par
   lot de destination, ceux sans destination, remplissage de l'index. Lecture directe des fichiers,
   aucun appel au modèle. Clore un lot de constats devient une revue de deux minutes.
+- **Le rendez-vous manqué.** Un constat ne remonte qu'à l'étape 0 de son lot de destination. S'il
+  vise un lot **déjà découpé**, cette étape a eu lieu : il est aussi mort qu'un constat sans
+  destination, alors que l'index le montre rattaché. C'est le trou de `PROTOCOLE.md` §8 sous une
+  autre forme — le dépôt en comptait douze la première fois. Le runner le détecte après chaque
+  action et le liste dans `--dette`.
 - Le runner s'arrête à `journalSeuilAlerte` (170 lignes sur 200) **avant** de toucher le plafond,
   plutôt que de le découvrir au milieu d'un chantier. La simulation de `PROTOCOLE.md` §8 donne le
   plafond pour tenu jusqu'à 5 constats non arbitrés par chantier ; au-delà, c'est un signal.
@@ -171,22 +176,24 @@ sans le modèle l'est sans le modèle.
 
 ---
 
-## Le point à relire : les dépendances
+## Les dépendances entre chantiers
 
 `PROTOCOLE.md` §8 le dit lui-même : l'ordre des chantiers se lit dans un diagramme ASCII, **aucun
-test ne le vérifie**, un script pourrait démarrer 6a avant 2. C'est le seul endroit du dispositif qui
-repose sur ma lecture et non sur une garde du dépôt.
+test ne le vérifie**, un script pourrait démarrer 6a avant 2. C'est le seul endroit du dispositif
+qui repose sur une lecture et non sur une garde du dépôt — d'où `dependances` dans `config.json`.
 
-```
-0 ─→ 1 ─→ 2 ─→ 3 ─┐
-                   ├─→ 5a→5b→5c→5d ─→ 6a→…→6f ─→ 7a→7b→7c ─→ 8 ─→ 9
-              4 ───┘
-```
+Le diagramme de `ROADMAP.md` §3 montre le lot 4 comme une branche sans arrivée, ce qui laisserait
+croire qu'il démarre dès le socle. Deux phrases de la même section l'interdisent :
 
-J'ai transcrit `"4": ["0"]` et `"5a": ["3", "4"]`, le reste séquentiel. Le diagramme ne dit pas de
-quoi dépend le lot 4 — il le montre comme une branche parallèle — et j'ai supposé le socle.
-**Vérifie cette ligne contre `ROADMAP.md` §3**, ainsi que la règle « le lot 2 précède toute
-interface ». `--deps` affiche le graphe résolu.
+- *« Les lots 3 et 4 sont indépendants et peuvent être menés dans un ordre quelconque »* — le lot 3
+  vient après 2 ; 4 lui étant interchangeable, il en vient aussi.
+- *« **[Règle] Le lot 2 précède toute interface, sans exception.** »* — et le lot 4 s'appelle
+  « Socle d'interface ».
+
+D'où `"4": ["2"]`. Une fois le lot 2 fait, 3 et 4 deviennent éligibles ensemble et le runner prend
+le premier dans l'ordre d'`ETAT.md` : c'est bien « un ordre quelconque ».
+
+`node run-cycle.mjs config.json --deps` affiche le graphe résolu et ce qui attend quoi.
 
 ---
 

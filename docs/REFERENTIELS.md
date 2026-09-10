@@ -237,6 +237,11 @@ Le script s'y conforme ; s'il en diverge, c'est le script qui est en erreur.
 | 6 | Aucune balise hors liste blanche dans un champ de contenu |
 | 7 | `ancresExternes` est **explicitement énuméré**, jamais alimenté par défaut |
 
+**[P] L'invariant 4 se vérifie à zéro renvoi.** Le schéma ne porte aucun champ de renvoi de
+critère à critère, et le corpus 4.1.2 n'en contient aucun : les renvois entre critères y sont
+du texte. Le script vérifie donc qu'aucun renvoi n'est produit ; l'invariant est satisfait, et
+le resterait si une version ultérieure du RGAA en introduisait.
+
 **[P] L'invariant 7 corrige un défaut du script.** Reclasser silencieusement toute ancre non
 résolue en « externe » ferait passer une ancre mal orthographiée pour un lien légitime. La
 liste des ancres externes attendues est **déclarée** dans le script ; toute ancre non résolue

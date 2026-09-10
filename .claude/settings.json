@@ -17,6 +17,7 @@
   },
   "permissions": {
     "deny": [
+      "Bash(git push)",
       "Bash(git push *)",
       "Bash(git reset --hard *)",
       "Bash(git rebase *)",
