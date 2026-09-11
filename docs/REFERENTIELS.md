@@ -159,7 +159,8 @@ Conséquences (détail dans `ARCHITECTURE.md` §5.2) :
 - **aucune dépendance d'exécution** dans l'application ;
 - le convertisseur ne gère que le sous-ensemble Markdown réellement employé et **échoue** sur
   toute autre syntaxe, au lieu de l'ignorer ;
-- liste blanche de balises stricte ; toute balise ou attribut hors liste fait échouer le build.
+- liste blanche portant sur le **HTML produit** : toute balise hors liste fait échouer le
+  build, tout attribut hors liste est retiré à l'assainissement (`ARCHITECTURE.md` §5.2).
 
 Le champ `formatContenu` du schéma indique donc `html` pour les deux corpus une fois
 transformés.
@@ -494,7 +495,6 @@ de l'implémentation.
 |---|---|
 | Structure des huit catégories de contenus exemptés | Aide à la saisie du motif `EXEMPTE` |
 | Forme de l'attribution Licence Ouverte dans l'interface | Mention obligatoire |
-| Assainissement HTML : liste blanche de balises à arrêter | Sécurité du rendu de glossaire |
 
 ---
 
@@ -509,3 +509,4 @@ de l'implémentation.
 | — | Conversion Markdown → HTML déplacée à la transformation (§4.1). L'application n'a plus aucune dépendance d'exécution. |
 | — | Revue préalable : table de suggestions d'applicabilité spécifiée comme contenu éditorial versionné (§5.1, ADR-31), écart 119 termes / 116 ancres expliqué (§4.1). |
 | — | Deuxième revue : schéma de `derived/referentiel.json` rendu opposable avec sept invariants (§4.3, ADR-37) ; explications accessibles spécifiées (§5.2, ADR-36) ; contrôles du script alignés (§3). |
+| — | Invariant 4 précisé : il se vérifie à zéro renvoi (§4.3). Assainissement HTML tranché dans `ARCHITECTURE.md` §5.2 et retiré des points ouverts (§11) ; puce de §4.1 alignée. |

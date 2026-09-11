@@ -173,15 +173,43 @@ referentiel.json (HTML assaini, ancres résolues)
 rendu. Supprime toute dépendance d'exécution. Permet de faire échouer le build sur une syntaxe
 inattendue plutôt que de la rendre silencieusement.
 
-**[Règle] Le convertisseur est restreint et strict.** Le corpus n'emploie qu'un
-sous-ensemble : liens vers le glossaire, code en ligne, gras, listes ordonnées et non
-ordonnées. Le convertisseur ne gère que ce sous-ensemble et **échoue sur toute autre syntaxe**
-plutôt que de l'ignorer. Une bibliothèque Markdown généraliste accepterait silencieusement des
-constructions non prévues.
+**[Règle] La liste blanche porte sur le HTML produit**, jamais sur le texte source. Le corpus
+mêle deux formes, mesurées sur `data/source/rgaa/4.1.2/` : `criteres.json` et
+`methodologies.json` sont du Markdown, avec quelques îlots de HTML brut (6 `<span lang>`, un
+`<a>`) ; `glossaire.json` est **déjà du HTML** (622 `<p>`, 1202 `<code>`, 712 `<li>`, 156
+`<ul>`, 130 `<a>`, 44 `<span>`, 8 `<abbr>`), comme l'énonce `REFERENTIELS.md` §4.1. Le
+convertisseur ne s'applique donc qu'au texte Markdown ; le HTML déjà présent traverse
+l'assainisseur comme le reste. Une seule passe de contrôle, sur ce qui atteindra le DOM.
+
+**[Règle] Le convertisseur Markdown est restreint et strict.** Il ne gère que le sous-ensemble
+réellement employé — liens vers le glossaire, code en ligne, gras, listes ordonnées et non
+ordonnées — et **échoue sur toute autre syntaxe** plutôt que de l'ignorer. Une bibliothèque
+Markdown généraliste accepterait silencieusement des constructions non prévues. Le HTML brut
+rencontré dans un champ Markdown n'est pas une syntaxe inattendue : il est remis à
+l'assainisseur, qui seul décide de son sort.
 
 **[Règle] Liste blanche de balises** : `p`, `ul`, `ol`, `li`, `strong`, `em`, `code`, `br`,
-`a`, `span`. Aucun attribut sauf `href` (restreint aux ancres internes et à `https:`) et
-`class` (valeurs contrôlées). Toute balise ou attribut hors liste fait échouer le build.
+`a`, `span`, `abbr`. **Toute balise hors liste fait échouer le build** — le corpus officiel
+n'en contient aucune, et une balise nouvelle signale un changement de corpus à examiner.
+
+**[Règle] Liste blanche d'attributs** : `href` (ancres internes et `https:`), `class` (valeurs
+contrôlées), `lang`, `title`. `lang` et `title` sont conservés parce qu'ils **portent
+l'accessibilité du contenu servi** : `lang` sur un terme étranger est ce qu'exigent les
+critères RGAA 8.7 et 8.8, `title` porte l'expansion des abréviations. Tout autre attribut est
+**retiré à l'assainissement**, sans faire échouer le build, et le retrait est consigné dans le
+rapport du script. C'est le cas de `rel` et `target` sur l'unique lien de la méthodologie
+11.13.1 : les retirer ne perd rien du corpus, et `target="_blank"` ouvrirait un onglet sans
+prévenir.
+
+**[Règle] Les `href` en `http:` sont élevés en `https:` à la transformation**, et l'élévation
+est consignée. Le glossaire en compte 4, toutes vers `www.w3.org`, qui sert en `https`. La
+source reste verbatim — seul `derived/` change. Un `href` qui, après élévation, n'est ni une
+ancre interne ni `https:` fait échouer le build : la politique de sécurité de §9 ne tolère
+aucune source distante en clair.
+
+**[Règle] Ces règles sont opposables au build.** `REFERENTIELS.md` §4.3 en fait l'invariant 6
+du corpus produit ; elles ne figurent donc plus parmi les points ouverts de `REFERENTIELS.md`
+§11. Une liste blanche ne peut pas être à la fois opposable et déclarée ouverte.
 
 **[Conséquence sur `REFERENTIELS.md`]** Le format de sortie de `derived/` est du HTML assaini,
 non du Markdown. Le champ `formatContenu` est mis à jour en conséquence.
@@ -408,3 +436,4 @@ servies avec l'application. Cohérent avec le local-first et avec la politique d
 | — | Création. Socle aligné sur le projet Ergonome : JavaScript vanilla, IndexedDB, sans backend, Netlify. Conversion et assainissement déplacés à la transformation, supprimant toute dépendance d'exécution. |
 | — | Revue préalable : chaîne d'outillage documentée (§9.1, ADR-34), arborescence complétée (`package.json`, `JOURNAL.md`, `design/`, `data/editorial/`, manifeste). |
 | — | Deuxième revue : §6.2 aligné sur `DATA_MODEL.md` §3 (pas de `resultatId`, magasin `meta` ajouté) ; compteurs de tests et de paires remplacés par « toutes les lignes ». |
+| — | Assainissement HTML tranché (§5.2) : liste blanche portant sur le HTML produit, `abbr`/`lang`/`title` admis, attributs hors liste retirés, `http:` élevé en `https:`. Retiré des points ouverts de `REFERENTIELS.md` §11. |
