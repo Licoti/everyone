@@ -12,10 +12,10 @@
 > `ouvert` est le seul statut que Claude Code pose. Le passage à `traité` ou
 > `accepté` relève d'un arbitrage humain.
 
-**25 constats · 25 ouverts.**
+**26 constats · 26 ouverts.**
 
 Ouverts par lot visé : 1 (3) · 2 (3) · 3 (1) · 4 (2) · 5a (1) · 5d (1) · 6d (1).
-**Sans destination : 13** — aucun chantier ne les fera remonter.
+**Sans destination : 14** — aucun chantier ne les fera remonter.
 
 
 ---
@@ -82,6 +82,7 @@ Un constat clos n'y figure plus : il reste dans son fichier de lot, définitivem
 | DETTE | [Quatre fichiers hors de l'arborescence documentée](suivi/journal/lot-0.md#dette-quatre-fichiers-hors-de-larborescence-documentée) | 0 | _sans destination_ | ouvert |
 | INCOHERENCE | [`ARCHITECTURE.md` §7 annonce 11 jeux de tests, `SCORING.md` §9 en compte 12](suivi/journal/lot-0.md#incoherence-architecturemd-7-annonce-11-jeux-de-tests-scoringmd-9-en-compte-12) | 0 | _sans destination_ | ouvert |
 | INCOHERENCE | [`CLAUDE.md` décrit un `JOURNAL.md` en ajout, désormais généré](suivi/journal/hors-lot.md#incoherence-claudemd-décrit-un-journalmd-en-ajout-désormais-généré) | hors lot | _sans destination_ | ouvert |
+| INCOHERENCE | [Les tests du lot 1 exécutent Python, que §9.1 réserve au build](suivi/journal/lot-1.md#incoherence-les-tests-du-lot-1-exécutent-python-que-91-réserve-au-build) | 1 | _sans destination_ | ouvert |
 | INCOHERENCE | [Portée du contrôle de vocabulaire : le code seul, jamais les documents](suivi/journal/lot-0.md#incoherence-portée-du-contrôle-de-vocabulaire--le-code-seul-jamais-les-documents) | 0 | _sans destination_ | ouvert |
 | MANQUE | [Aucun document ne nomme le fournisseur d'intégration continue](suivi/journal/lot-0.md#manque-aucun-document-ne-nomme-le-fournisseur-dintégration-continue) | 0 | _sans destination_ | ouvert |
 | MANQUE | [La politique de sécurité devra accueillir `blob:` pour les preuves](suivi/journal/lot-0.md#manque-la-politique-de-sécurité-devra-accueillir-blob-pour-les-preuves) | 0 | _sans destination_ | ouvert |

@@ -66,3 +66,29 @@ test("invariant 1 — 13 thématiques, 106 critères, 258 tests", () => {
     "somme de criteresParThematique",
   );
 });
+
+test("invariant 3 — tout `termesGlossaire[]` référence une entrée du glossaire", () => {
+  const ref = lire("referentiel.json");
+  const termes = new Set(ref.glossaire.map((g) => g.id));
+
+  const inconnus = new Set();
+  for (const t of ref.thematiques) {
+    for (const c of t.criteres) {
+      for (const id of c.termesGlossaire) {
+        if (!termes.has(id)) inconnus.add(`${c.id} → ${id}`);
+      }
+    }
+  }
+
+  assert.deepEqual([...inconnus], [], "termesGlossaire hors du glossaire");
+});
+
+test("invariant 7 — `ancresExternes` n'absorbe aucune ancre du glossaire", () => {
+  const ref = lire("referentiel.json");
+  const termes = new Set(ref.glossaire.map((g) => g.id));
+
+  assert.ok(Array.isArray(ref.ancresExternes), "ancresExternes est une liste");
+  for (const ancre of ref.ancresExternes) {
+    assert.ok(!termes.has(ancre), `${ancre} est une entrée du glossaire, pas une ancre externe`);
+  }
+});

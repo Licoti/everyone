@@ -64,3 +64,32 @@ les autres, mais aucun document ne le mentionne.
 **Ce qu'il faudrait.** Ajouter `tests/referentiel/` à l'arborescence de `ARCHITECTURE.md` §7, en
 regard de la portée « Référentiel » déjà présente en §8. Le document est protégé par le
 manifeste : l'arbitrage appartient à l'humain.
+
+## [INCOHERENCE] Les tests du lot 1 exécutent Python, que §9.1 réserve au build
+**Lot :** 1 · **Date :** 2026-09-11 · **Statut :** ouvert
+
+**Constat.** `ARCHITECTURE.md` §9.1 range en deux lignes disjointes de son tableau d'outillage
+« Build du référentiel : **Python 3.10+** — nécessaire au développeur régénérant
+`data/derived/` » et « Tests : **Node 20+**, exécuteur natif — nécessaire au développeur, à
+l'intégration continue », puis énonce que Python « n'est nécessaire ni au déploiement, ni aux
+tests, ni à l'application ». Or le critère de vérification du lot 1 (`ROADMAP.md` §2) exige que
+l'échec du build « sur une donnée altérée et sur une ancre non résolue non déclarée » soit
+« démontré par deux tests qui corrompent volontairement l'entrée » : ces deux tests ne peuvent
+constater l'échec du script qu'en l'exécutant, donc en exigeant `python3`. Les deux énoncés ne
+peuvent pas être vrais ensemble. Depuis ce ticket, `npm test` échoue sur une machine sans
+Python 3.10+, ce que §9.1 promet l'inverse.
+
+**Document concerné.** `ARCHITECTURE.md` §9.1 (tableau de la chaîne d'outillage et [Règle]
+« `data/derived/**` est commité ») ; `ROADMAP.md` §2 lot 1 (Vérification).
+**Ce que j'ai fait.** Suivi `ROADMAP.md`, qui a autorité sur le critère du lot, conformément à
+l'arbitrage rendu à la découpe. `tests/referentiel/harnais.mjs` détecte `python3` par
+`scripts/python3.mjs` — seuil 3.10 énoncé au même endroit que pour `npm run build:referentiel` —
+et **lance une exception explicite** si l'interpréteur manque ou est trop ancien. Aucun `skip` :
+un test ignoré en silence viderait de sa substance le critère du lot. Le harnais rejoue le
+script dans un arbre temporaire, sans étendre son interface ni écrire dans le dépôt.
+**Ce qu'il faudrait.** Trancher §9.1 : soit la ligne « Tests » y mentionne Python 3.10+ comme
+requis pour la portée « Référentiel » de §8, soit le critère du lot 1 renonce à démontrer
+l'échec du build par des tests. Le document est protégé par le manifeste : l'arbitrage
+appartient à l'humain. **Aucun lot de `ROADMAP.md` §2 ne porte la chaîne d'outillage** — le lot 9
+couvre l'accessibilité et la stabilisation. Ce constat naît donc sans destination, et rien ne le
+réveillera tant qu'aucune ne lui est donnée.

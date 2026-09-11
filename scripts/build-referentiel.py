@@ -28,6 +28,13 @@ ATTENDU_TESTS = 258
 # Criteres du jeu reduit destine a la conception (REFERENTIELS.md §9)
 ECHANTILLON = ["2.1", "1.1", "1.3", "3.2", "4.1", "7.1"]
 
+# Ancres pointant hors du glossaire : liens vers le site officiel (REFERENTIELS.md §4.1).
+# Enumeration explicite, jamais alimentee par defaut — invariant 7 de §4.3 : reclasser
+# silencieusement une ancre non resolue en « externe » ferait passer une ancre mal
+# orthographiee pour un lien legitime. Toute ancre non resolue absente d'ici fait echouer
+# le build.
+ANCRES_EXTERNES = ("table-descriptions-techniques",)
+
 ANCRE_RE = re.compile(r"\[([^\]]+)\]\(#([a-z0-9-]+)\)")
 WCAG_RE = re.compile(r"^(?P<critere>[\d.]+)\s+(?P<intitule>.+?)\s+\((?P<niveau>A{1,3})\)$")
 
@@ -171,7 +178,9 @@ def transformer(src):
                 textes += textes_du_bloc(bloc)
             trouvees = set().union(*(ancres(t) for t in textes)) if textes else set()
             ancres_referencees |= trouvees
-            critere["termesGlossaire"] = sorted(trouvees & vus)
+            # Construction, non filtrage : les ancres non resolues sont rejetees par
+            # le controle d'integrite ci-dessous, jamais absorbees en silence.
+            critere["termesGlossaire"] = sorted(trouvees - set(ANCRES_EXTERNES))
 
             criteres.append(critere)
 
@@ -195,11 +204,14 @@ def transformer(src):
     orphelines = set(methodo_src) - methodo_utilisees
     if orphelines:
         erreurs.append(f"methodologies orphelines : {sorted(orphelines)}")
+    non_resolues = ancres_referencees - vus - set(ANCRES_EXTERNES)
+    if non_resolues:
+        erreurs.append(f"ancres non resolues non declarees : {sorted(non_resolues)}")
     if erreurs:
         raise ErreurTransformation("; ".join(erreurs))
 
-    # Ancres non resolues : liens vers le site officiel, pas des termes de glossaire.
-    externes = sorted(ancres_referencees - vus)
+    # La sortie porte la liste declaree, pas une liste deduite du corpus (invariant 7).
+    externes = sorted(ANCRES_EXTERNES)
 
     return {
         "id": "rgaa",
