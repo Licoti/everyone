@@ -93,3 +93,76 @@ l'échec du build par des tests. Le document est protégé par le manifeste : l'
 appartient à l'humain. **Aucun lot de `ROADMAP.md` §2 ne porte la chaîne d'outillage** — le lot 9
 couvre l'accessibilité et la stabilisation. Ce constat naît donc sans destination, et rien ne le
 réveillera tant qu'aucune ne lui est donnée.
+
+## [MANQUE] Aucun document ne dit si un champ de contenu mono-ligne ressort enveloppé dans un `<p>`
+**Lot :** 1 · **Date :** 2026-09-12 · **Statut :** ouvert · **Concerne le lot 6a**
+
+**Constat.** `ARCHITECTURE.md` §5.2 fixe l'ordre des passes du convertisseur et la liste blanche
+du HTML produit, mais ne dit rien de l'enveloppe de bloc. Le schéma de `REFERENTIELS.md` §4.3
+donne les champs (`intitule`, `enonce`, `conditions[]`, `texte` et `items[]` des blocs de
+`casParticuliers` / `notesTechniques`) et les annote « HTML assaini », sans préciser si ce HTML
+est un fragment en ligne ou un bloc. Mesure sur `data/source/rgaa/4.1.2/` : sur les 1 222 textes
+du corpus Markdown, **seules les 258 méthodologies portent un saut de ligne** — tous les autres
+champs sont mono-ligne. Deux sorties étaient donc possibles pour eux, et rien ne les départage
+dans les documents : conversion en ligne sans balise, ou enveloppe systématique en `<p>`.
+
+**Document concerné.** `ARCHITECTURE.md` §5.2 ; `REFERENTIELS.md` §4.3 (schéma).
+**Ce que j'ai fait.** Appliqué l'arbitrage rendu au ticket 1-3 : `convertir_inline()` rend un
+fragment **sans `<p>`**, `convertir_bloc()` — réservé aux méthodologies — rend des `<ol>`,
+`<ul>` et `<p>`. Motif retenu : le schéma §4.3 porte déjà le type du bloc (`paragraphe` /
+`liste`), qu'un `<p>` dupliquerait, et un `<p>` dans un intitulé rendu en titre serait gênant.
+**Ce qu'il faudrait.** Que le schéma de `REFERENTIELS.md` §4.3 dise, champ par champ, si son
+contenu est un fragment en ligne ou un bloc. Le lot 6a rend ces champs : c'est lui qui butera
+sur l'absence de réponse s'il attend une enveloppe que le corpus ne porte pas.
+
+## [MANQUE] La place d'une liste à puces non indentée entre deux étapes n'est réglée nulle part
+**Lot :** 1 · **Date :** 2026-09-12 · **Statut :** ouvert · **Concerne le lot 6a**
+
+**Constat.** La méthodologie du test 10.14.2 intercale une liste à puces **non indentée** entre
+ses étapes 2 et 3 — c'est le seul cas du corpus : 21 puces non indentées y figurent, les 18
+autres suivent un paragraphe, qui a fermé la liste ordonnée. Deux lectures s'affrontent et
+aucun document ne tranche. En lecture littérale de l'indentation, conforme à CommonMark, les
+puces forment une liste sœur et l'étape 3 **rouvre** un `<ol>` : elle s'affiche « 1. », soit un
+contenu normatif altéré en silence. En imbriquant les puces dans l'étape 2, la numérotation
+1-2-3 est préservée. L'attribut `start` aurait offert une troisième voie, mais il n'est pas sur
+la liste blanche d'attributs de `ARCHITECTURE.md` §5.2 (`href`, `class`, `lang`, `title`).
+
+**Document concerné.** `ARCHITECTURE.md` §5.2 (convertisseur restreint, liste blanche
+d'attributs) ; `REFERENTIELS.md` §4.1.
+**Ce que j'ai fait.** Appliqué l'arbitrage rendu au ticket 1-3 : une puce non indentée
+rencontrée alors qu'une liste ordonnée est ouverte prolonge l'étape courante ; un paragraphe
+ferme la liste et rend les puces suivantes à leur statut de liste sœur. Le choix est verrouillé
+par un contrôle opposable au build — **toute liste ordonnée produite suit 1, 2, 3…**, sinon
+échec — ce qui rend la lecture littérale immédiatement détectable plutôt qu'arbitrairement
+écartée. Vérifié sur le corpus : les 258 méthodologies ont une numérotation séquentielle.
+**Ce qu'il faudrait.** Que `ARCHITECTURE.md` §5.2 dise ce que devient une liste à puces non
+indentée qui s'intercale dans une liste ordonnée. Le lot 6a affiche la méthodologie sans
+navigation (`ROADMAP.md` §2, 6a) : c'est là que la numérotation se lira.
+
+## [PIEGE] L'inversion des passes 2 et 3 n'abîme qu'un seul champ du corpus, pas 586
+**Lot :** 1 · **Date :** 2026-09-12 · **Statut :** ouvert
+
+**Constat.** `ARCHITECTURE.md` §5.2 motive l'ordre des passes ainsi : « Échapper avant
+d'extraire le code produirait `&lt;script&gt;` affiché en clair à 586 endroits ». Le décompte de
+586 chevrons intérieurs à un code en ligne est exact — recompté ici. Mais la conséquence
+annoncée ne se produit pas à cette échelle, et c'est une autre règle de §5.2 qui l'empêche : le
+HTML brut traverse le convertisseur intact, donc la passe d'échappement laisse passer tout ce
+qui a **la forme d'une balise**. Or 585 des 586 chevrons sont dans un code en ligne qui a la
+forme d'une balise (`` `<img>` ``, `` `<canvas>` ``, `` `</canvas>` ``…). Mesure : **un seul**
+ne l'a pas, `` `<!DOCTYPE html>` `` dans la méthodologie du test 8.1.1. Inverser les passes 2 et
+3 et régénérer n'altère donc qu'un champ sur 1 222 — le référentiel est bien abîmé en silence,
+comme §5.2 l'annonce, mais un test d'échappement écrit sur `` `<script>` `` reste **vert** et ne
+démontre rien.
+
+**Document concerné.** `ARCHITECTURE.md` §5.2 ([Règle] ordre des passes, et [Règle] périmètre de
+la liste blanche).
+**Ce que j'ai fait.** Écrit le test d'échappement du code en ligne sur `` `<!DOCTYPE html>` ``
+plutôt que sur `` `<script>` ``, et consigné le motif dans
+`tests/referentiel/conversion.test.js`. La mise en défaut exigée par le ticket 1-3 a été rejouée
+sur cette base : passes 2 et 3 inversées puis corpus régénéré, **deux tests tombent et deux
+seulement**, tous deux des tests d'échappement du code en ligne.
+**Ce qu'il faudrait.** Que §5.2 dise que l'ordre des passes est protégé, sur ce corpus, par un
+seul cas de code en ligne, et lequel. Sans cela, la prochaine mise en défaut de cet ordre sera
+écrite sur un nom de balise, restera verte, et fera croire que l'ordre est indifférent. **Aucun
+lot de `ROADMAP.md` §2 ne porte l'ordre des passes** hors du lot 1, où ce constat est né : il
+est donc sans destination, et rien ne le réveillera tant qu'aucune ne lui est donnée.

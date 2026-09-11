@@ -17,7 +17,7 @@ Son état est dérivé de ses tickets, jamais saisi.
 | Chantier | Tickets | État | Fiche |
 |---|---|---|---|
 | 0 — Socle | 11/11 | fait | [fiche](chantiers/lot-0-socle.md) |
-| 1 — Données de référentiel | 2/6 | en cours | [fiche](chantiers/lot-1-donnees-de-referentiel.md) |
+| 1 — Données de référentiel | 3/6 | en cours | [fiche](chantiers/lot-1-donnees-de-referentiel.md) |
 | 2 — Moteur de conformité | — | à faire | — |
 | 3 — Persistance | — | à faire | — |
 | 4 — Socle d'interface | — | à faire | — |

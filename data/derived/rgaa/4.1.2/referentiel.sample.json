@@ -43,80 +43,80 @@
           "id": "1.1",
           "numero": "1.1",
           "thematiqueId": "1",
-          "intitule": "Chaque [image porteuse d’information](#image-porteuse-d-information) a-t-elle une [alternative textuelle](#alternative-textuelle-image) ?",
+          "intitule": "Chaque <a href=\"#image-porteuse-d-information\">image porteuse d’information</a> a-t-elle une <a href=\"#alternative-textuelle-image\">alternative textuelle</a> ?",
           "horsCasParticuliers": false,
           "tests": [
             {
               "id": "1.1.1",
               "numero": "1.1.1",
-              "enonce": "Chaque image (balise `<img>` ou balise possédant l’attribut WAI-ARIA `role=\"img\"`) [porteuse d’information](#image-porteuse-d-information) a-t-elle une [alternative textuelle](#alternative-textuelle-image) ?",
+              "enonce": "Chaque image (balise <code>&lt;img&gt;</code> ou balise possédant l’attribut WAI-ARIA <code>role=\"img\"</code>) <a href=\"#image-porteuse-d-information\">porteuse d’information</a> a-t-elle une <a href=\"#alternative-textuelle-image\">alternative textuelle</a> ?",
               "conditions": [],
-              "methodologie": "1. Retrouver dans le document les images structurées au moyen d’un élément `<img>` ou d’un élément possédant l’attribut WAI-ARIA `role=\"img\"` ;\n2. Pour chaque image, déterminer si l’image est porteuse d’information ;\n3. Dans le cas où il s’agit d’un élément `<img>`, vérifier que l’image est pourvue au moins d’une alternative textuelle parmi les suivantes :\n   - Passage de texte associé via l’attribut WAI-ARIA `aria-labelledby` ;\n   - Contenu de l’attribut WAI-ARIA `aria-label` ;\n   - Contenu de l’attribut `alt` ;\n   - Contenu de l’attribut `title`.\n4. Dans le cas où il s’agit d’un élément possédant l’attribut WAI-ARIA `role=\"img\"`, vérifier que l’image est pourvue au moins d’une alternative textuelle parmi les suivantes :\n   - Passage de texte associé via l’attribut WAI-ARIA `aria-labelledby` ;\n   - Contenu de l’attribut WAI-ARIA `aria-label`.\n5. Si au moins une alternative textuelle est trouvée, **le test est validé**.\n"
+              "methodologie": "<ol><li>Retrouver dans le document les images structurées au moyen d’un élément <code>&lt;img&gt;</code> ou d’un élément possédant l’attribut WAI-ARIA <code>role=\"img\"</code> ;</li><li>Pour chaque image, déterminer si l’image est porteuse d’information ;</li><li>Dans le cas où il s’agit d’un élément <code>&lt;img&gt;</code>, vérifier que l’image est pourvue au moins d’une alternative textuelle parmi les suivantes :<ul><li>Passage de texte associé via l’attribut WAI-ARIA <code>aria-labelledby</code> ;</li><li>Contenu de l’attribut WAI-ARIA <code>aria-label</code> ;</li><li>Contenu de l’attribut <code>alt</code> ;</li><li>Contenu de l’attribut <code>title</code>.</li></ul></li><li>Dans le cas où il s’agit d’un élément possédant l’attribut WAI-ARIA <code>role=\"img\"</code>, vérifier que l’image est pourvue au moins d’une alternative textuelle parmi les suivantes :<ul><li>Passage de texte associé via l’attribut WAI-ARIA <code>aria-labelledby</code> ;</li><li>Contenu de l’attribut WAI-ARIA <code>aria-label</code>.</li></ul></li><li>Si au moins une alternative textuelle est trouvée, <strong>le test est validé</strong>.</li></ol>"
             },
             {
               "id": "1.1.2",
               "numero": "1.1.2",
-              "enonce": "Chaque [zone](#zone-d-une-image-reactive) d’une [image réactive](#image-reactive) (balise `<area>`) [porteuse d’information](#image-porteuse-d-information) a-t-elle une [alternative textuelle](#alternative-textuelle-image) ?",
+              "enonce": "Chaque <a href=\"#zone-d-une-image-reactive\">zone</a> d’une <a href=\"#image-reactive\">image réactive</a> (balise <code>&lt;area&gt;</code>) <a href=\"#image-porteuse-d-information\">porteuse d’information</a> a-t-elle une <a href=\"#alternative-textuelle-image\">alternative textuelle</a> ?",
               "conditions": [],
-              "methodologie": "1. Retrouver dans le document les éléments `<area>` ;\n2. Pour chaque élément `<area>`, déterminer si la zone réactive est porteuse d’information ;\n3. Vérifier que la zone réactive est pourvue au moins d’une alternative textuelle parmi les suivantes :\n   - Contenu de l’attribut WAI-ARIA `aria-label` ;\n   - Contenu de l’attribut `alt` ;\n4. Si au moins une alternative textuelle est trouvée, **le test est validé**.\n"
+              "methodologie": "<ol><li>Retrouver dans le document les éléments <code>&lt;area&gt;</code> ;</li><li>Pour chaque élément <code>&lt;area&gt;</code>, déterminer si la zone réactive est porteuse d’information ;</li><li>Vérifier que la zone réactive est pourvue au moins d’une alternative textuelle parmi les suivantes :<ul><li>Contenu de l’attribut WAI-ARIA <code>aria-label</code> ;</li><li>Contenu de l’attribut <code>alt</code> ;</li></ul></li><li>Si au moins une alternative textuelle est trouvée, <strong>le test est validé</strong>.</li></ol>"
             },
             {
               "id": "1.1.3",
               "numero": "1.1.3",
-              "enonce": "Chaque bouton de type `image` (balise `<input>` avec l’attribut `type=\"image\"`) a-t-il une [alternative textuelle](#alternative-textuelle-image) ?",
+              "enonce": "Chaque bouton de type <code>image</code> (balise <code>&lt;input&gt;</code> avec l’attribut <code>type=\"image\"</code>) a-t-il une <a href=\"#alternative-textuelle-image\">alternative textuelle</a> ?",
               "conditions": [],
-              "methodologie": "1. Retrouver dans le document les éléments `<input>` pourvus de l’attribut `type=\"image\"` ;\n2. Pour chaque élément `<input>` pourvu de l’attribut type=\"image\", déterminer si l’image utilisée est porteuse d’information ;\n3. Vérifier que l’élément `<input>` est pourvu au moins d’une alternative textuelle parmi les suivantes :\n   - Passage de texte associé via l’attribut WAI-ARIA `aria-labelledby` ;\n   - Contenu de l’attribut WAI-ARIA `aria-label` ;\n   - Contenu de l’attribut `alt` ;\n   - Contenu de l’attribut `title`.\n4. Si au moins une alternative textuelle est trouvée, **le test est validé**.\n"
+              "methodologie": "<ol><li>Retrouver dans le document les éléments <code>&lt;input&gt;</code> pourvus de l’attribut <code>type=\"image\"</code> ;</li><li>Pour chaque élément <code>&lt;input&gt;</code> pourvu de l’attribut type=\"image\", déterminer si l’image utilisée est porteuse d’information ;</li><li>Vérifier que l’élément <code>&lt;input&gt;</code> est pourvu au moins d’une alternative textuelle parmi les suivantes :<ul><li>Passage de texte associé via l’attribut WAI-ARIA <code>aria-labelledby</code> ;</li><li>Contenu de l’attribut WAI-ARIA <code>aria-label</code> ;</li><li>Contenu de l’attribut <code>alt</code> ;</li><li>Contenu de l’attribut <code>title</code>.</li></ul></li><li>Si au moins une alternative textuelle est trouvée, <strong>le test est validé</strong>.</li></ol>"
             },
             {
               "id": "1.1.4",
               "numero": "1.1.4",
-              "enonce": "Chaque [zone cliquable](#zone-cliquable) d’une image réactive côté serveur est-elle doublée d’un mécanisme utilisable quel que soit le dispositif de pointage utilisé et permettant d’accéder à la même destination ?",
+              "enonce": "Chaque <a href=\"#zone-cliquable\">zone cliquable</a> d’une image réactive côté serveur est-elle doublée d’un mécanisme utilisable quel que soit le dispositif de pointage utilisé et permettant d’accéder à la même destination ?",
               "conditions": [],
-              "methodologie": "1. Retrouver dans le document les éléments `<img>` pourvus de l’attribut `ismap` ;\n2. Pour chaque élément `<img>` pourvu de l’attribut `ismap`, vérifier la présence d’un lien ou d’un ensemble de liens (ou bien d’un autre type de composant d’interface qui jouerait un rôle similaire comme une liste de sélection, par exemple) permettant d’accéder aux mêmes ressources que lorsque l’image fait l’objet d’un clic.\n3. Si c’est le cas, **le test est validé**.\n"
+              "methodologie": "<ol><li>Retrouver dans le document les éléments <code>&lt;img&gt;</code> pourvus de l’attribut <code>ismap</code> ;</li><li>Pour chaque élément <code>&lt;img&gt;</code> pourvu de l’attribut <code>ismap</code>, vérifier la présence d’un lien ou d’un ensemble de liens (ou bien d’un autre type de composant d’interface qui jouerait un rôle similaire comme une liste de sélection, par exemple) permettant d’accéder aux mêmes ressources que lorsque l’image fait l’objet d’un clic.</li><li>Si c’est le cas, <strong>le test est validé</strong>.</li></ol>"
             },
             {
               "id": "1.1.5",
               "numero": "1.1.5",
-              "enonce": "Chaque image vectorielle (balise `<svg>`) [porteuse d’information](#image-porteuse-d-information), vérifie-t-elle ces conditions ?",
+              "enonce": "Chaque image vectorielle (balise <code>&lt;svg&gt;</code>) <a href=\"#image-porteuse-d-information\">porteuse d’information</a>, vérifie-t-elle ces conditions ?",
               "conditions": [
-                "La balise `<svg>` possède un attribut WAI-ARIA `role=\"img\"` ;",
-                "La balise `<svg>` a une [alternative textuelle](#alternative-textuelle-image)."
+                "La balise <code>&lt;svg&gt;</code> possède un attribut WAI-ARIA <code>role=\"img\"</code> ;",
+                "La balise <code>&lt;svg&gt;</code> a une <a href=\"#alternative-textuelle-image\">alternative textuelle</a>."
               ],
-              "methodologie": "1. Retrouver dans le document les éléments `<svg>` ;\n2. Pour chaque élément `<svg>`, déterminer si l’image est porteuse d’information ;\n3. S’assurer que l’élément `<svg>` est pourvu d’un attribut WAI-ARIA `role=\"img\"` ;\n4. Si ce n’est pas le cas, le test est invalidé.\n5. Le cas échéant, vérifier que l’élément `<svg>` est pourvu au moins d’une alternative textuelle parmi les suivantes :\n   - Contenu de l’élément `<title>` ;\n   - Passage de texte associé via l’attribut WAI-ARIA `aria-labelledby` ;\n   - Contenu de l’attribut WAI-ARIA `aria-label` ;\n6. Si au moins une alternative textuelle est trouvée, **le test est validé**.\n"
+              "methodologie": "<ol><li>Retrouver dans le document les éléments <code>&lt;svg&gt;</code> ;</li><li>Pour chaque élément <code>&lt;svg&gt;</code>, déterminer si l’image est porteuse d’information ;</li><li>S’assurer que l’élément <code>&lt;svg&gt;</code> est pourvu d’un attribut WAI-ARIA <code>role=\"img\"</code> ;</li><li>Si ce n’est pas le cas, le test est invalidé.</li><li>Le cas échéant, vérifier que l’élément <code>&lt;svg&gt;</code> est pourvu au moins d’une alternative textuelle parmi les suivantes :<ul><li>Contenu de l’élément <code>&lt;title&gt;</code> ;</li><li>Passage de texte associé via l’attribut WAI-ARIA <code>aria-labelledby</code> ;</li><li>Contenu de l’attribut WAI-ARIA <code>aria-label</code> ;</li></ul></li><li>Si au moins une alternative textuelle est trouvée, <strong>le test est validé</strong>.</li></ol>"
             },
             {
               "id": "1.1.6",
               "numero": "1.1.6",
-              "enonce": "Chaque [image objet](#image-objet) (balise `<object>` avec l’attribut `type=\"image/…\"`) [porteuse d’information](#image-porteuse-d-information), vérifie-t-elle une de ces conditions ?",
+              "enonce": "Chaque <a href=\"#image-objet\">image objet</a> (balise <code>&lt;object&gt;</code> avec l’attribut <code>type=\"image/…\"</code>) <a href=\"#image-porteuse-d-information\">porteuse d’information</a>, vérifie-t-elle une de ces conditions ?",
               "conditions": [
-                "La balise `<object>` possède une [alternative textuelle](#alternative-textuelle-image) et un attribut `role=\"img\"` ;",
-                "L’élément `<object>` est immédiatement suivi d’un [lien ou bouton adjacent](#lien-ou-bouton-adjacent) permettant d’accéder à un [contenu alternatif](#contenu-alternatif) ;",
-                "Un mécanisme permet à l’utilisateur de remplacer l’élément `<object>` par un [contenu alternatif](#contenu-alternatif)."
+                "La balise <code>&lt;object&gt;</code> possède une <a href=\"#alternative-textuelle-image\">alternative textuelle</a> et un attribut <code>role=\"img\"</code> ;",
+                "L’élément <code>&lt;object&gt;</code> est immédiatement suivi d’un <a href=\"#lien-ou-bouton-adjacent\">lien ou bouton adjacent</a> permettant d’accéder à un <a href=\"#contenu-alternatif\">contenu alternatif</a> ;",
+                "Un mécanisme permet à l’utilisateur de remplacer l’élément <code>&lt;object&gt;</code> par un <a href=\"#contenu-alternatif\">contenu alternatif</a>."
               ],
-              "methodologie": "1. Retrouver dans le document les balises ouvrantes `<object>` pourvues de l'attribut `type=\"image/…\"` ;\n2. Pour chaque balise ouvrante `<object>` pourvue de l'attribut `type=\"image/…\"`, déterminer si l’image utilisée est porteuse d'information ;\n3. Vérifier que l’élément `<object>` est pourvu d’un attribut WAI-ARIA `role=\"img\"` ;\n4. Vérifier que l’élément `<object>` est pourvu au moins d’une alternative textuelle parmi les suivantes :\n   - Passage de texte associé via l’attribut WAI-ARIA `aria-labelledby` ;\n   - Contenu de l’attribut WAI-ARIA `aria-label` ;\n   - Contenu de l’attribut `title`.\n5. Si au moins une alternative textuelle est trouvée, **le test est validé** ;\n6. Sinon, vérifier que l'élément `<object>` est :\n   - Soit immédiatement suivi d'un lien ou bouton adjacent permettant d'accéder à un contenu alternatif ;\n   - Soit un mécanisme permet à l'utilisateur de remplacer l'élément `<object>` par un contenu alternatif.\n7. Si c'est le cas, **le test est validé**.\n"
+              "methodologie": "<ol><li>Retrouver dans le document les balises ouvrantes <code>&lt;object&gt;</code> pourvues de l'attribut <code>type=\"image/…\"</code> ;</li><li>Pour chaque balise ouvrante <code>&lt;object&gt;</code> pourvue de l'attribut <code>type=\"image/…\"</code>, déterminer si l’image utilisée est porteuse d'information ;</li><li>Vérifier que l’élément <code>&lt;object&gt;</code> est pourvu d’un attribut WAI-ARIA <code>role=\"img\"</code> ;</li><li>Vérifier que l’élément <code>&lt;object&gt;</code> est pourvu au moins d’une alternative textuelle parmi les suivantes :<ul><li>Passage de texte associé via l’attribut WAI-ARIA <code>aria-labelledby</code> ;</li><li>Contenu de l’attribut WAI-ARIA <code>aria-label</code> ;</li><li>Contenu de l’attribut <code>title</code>.</li></ul></li><li>Si au moins une alternative textuelle est trouvée, <strong>le test est validé</strong> ;</li><li>Sinon, vérifier que l'élément <code>&lt;object&gt;</code> est :<ul><li>Soit immédiatement suivi d'un lien ou bouton adjacent permettant d'accéder à un contenu alternatif ;</li><li>Soit un mécanisme permet à l'utilisateur de remplacer l'élément <code>&lt;object&gt;</code> par un contenu alternatif.</li></ul></li><li>Si c'est le cas, <strong>le test est validé</strong>.</li></ol>"
             },
             {
               "id": "1.1.7",
               "numero": "1.1.7",
-              "enonce": "Chaque image embarquée (balise `<embed>` avec l’attribut `type=\"image/…\"`) [porteuse d’information](#image-porteuse-d-information), vérifie-t-elle une de ces conditions ?",
+              "enonce": "Chaque image embarquée (balise <code>&lt;embed&gt;</code> avec l’attribut <code>type=\"image/…\"</code>) <a href=\"#image-porteuse-d-information\">porteuse d’information</a>, vérifie-t-elle une de ces conditions ?",
               "conditions": [
-                "La balise `<embed>` possède une [alternative textuelle](#alternative-textuelle-image) et un attribut `role=\"img\"` ;",
-                "L’élément `<embed>` est immédiatement suivi d’un [lien ou bouton adjacent](#lien-ou-bouton-adjacent) permettant d’accéder à un [contenu alternatif](#contenu-alternatif) ;",
-                "Un mécanisme permet à l’utilisateur de remplacer l’élément `<embed>` par un [contenu alternatif](#contenu-alternatif)."
+                "La balise <code>&lt;embed&gt;</code> possède une <a href=\"#alternative-textuelle-image\">alternative textuelle</a> et un attribut <code>role=\"img\"</code> ;",
+                "L’élément <code>&lt;embed&gt;</code> est immédiatement suivi d’un <a href=\"#lien-ou-bouton-adjacent\">lien ou bouton adjacent</a> permettant d’accéder à un <a href=\"#contenu-alternatif\">contenu alternatif</a> ;",
+                "Un mécanisme permet à l’utilisateur de remplacer l’élément <code>&lt;embed&gt;</code> par un <a href=\"#contenu-alternatif\">contenu alternatif</a>."
               ],
-              "methodologie": "1. Pour chaque élément `<embed>` pourvu de l’attribut `type=\"image/…\"`, déterminer si l’image utilisée est porteuse d’information ;\n2. Vérifier que l’élément `<embed>` est pourvu d’un attribut WAI-ARIA `role=\"img\"` ;\n3. Vérifier que l’élément `<embed>` est pourvu au moins d’une alternative textuelle parmi les suivantes :\n   - Passage de texte associé via l’attribut WAI-ARIA `aria-labelledby` ;\n   - Contenu de l’attribut WAI-ARIA `aria-label` ;\n   - Contenu de l’attribut `title`.\n4. Si au moins une alternative textuelle est trouvée, **le test est validé** ;\n5. Sinon, vérifier que l’élément `<embed>` est :\n   - Soit immédiatement suivi d’un lien ou bouton adjacent permettant d’accéder à un contenu alternatif ;\n   - Soit un mécanisme permet à l’utilisateur de remplacer l’élément `<embed>` par un contenu alternatif.\n6. Si c’est le cas, **le test est validé**.\n"
+              "methodologie": "<ol><li>Pour chaque élément <code>&lt;embed&gt;</code> pourvu de l’attribut <code>type=\"image/…\"</code>, déterminer si l’image utilisée est porteuse d’information ;</li><li>Vérifier que l’élément <code>&lt;embed&gt;</code> est pourvu d’un attribut WAI-ARIA <code>role=\"img\"</code> ;</li><li>Vérifier que l’élément <code>&lt;embed&gt;</code> est pourvu au moins d’une alternative textuelle parmi les suivantes :<ul><li>Passage de texte associé via l’attribut WAI-ARIA <code>aria-labelledby</code> ;</li><li>Contenu de l’attribut WAI-ARIA <code>aria-label</code> ;</li><li>Contenu de l’attribut <code>title</code>.</li></ul></li><li>Si au moins une alternative textuelle est trouvée, <strong>le test est validé</strong> ;</li><li>Sinon, vérifier que l’élément <code>&lt;embed&gt;</code> est :<ul><li>Soit immédiatement suivi d’un lien ou bouton adjacent permettant d’accéder à un contenu alternatif ;</li><li>Soit un mécanisme permet à l’utilisateur de remplacer l’élément <code>&lt;embed&gt;</code> par un contenu alternatif.</li></ul></li><li>Si c’est le cas, <strong>le test est validé</strong>.</li></ol>"
             },
             {
               "id": "1.1.8",
               "numero": "1.1.8",
-              "enonce": "Chaque image bitmap (balise `<canvas>`) [porteuse d’information](#image-porteuse-d-information), vérifie-t-elle une de ces conditions ?",
+              "enonce": "Chaque image bitmap (balise <code>&lt;canvas&gt;</code>) <a href=\"#image-porteuse-d-information\">porteuse d’information</a>, vérifie-t-elle une de ces conditions ?",
               "conditions": [
-                "La balise `<canvas>` possède une [alternative textuelle](#alternative-textuelle-image) et un attribut `role=\"img\"` ;",
-                "Un [contenu alternatif](#contenu-alternatif) est présent entre les balises `<canvas>` et `</canvas>` ;",
-                "L’élément `<canvas>` est immédiatement suivi d’un [lien ou bouton adjacent](#lien-ou-bouton-adjacent) permettant d’accéder à un [contenu alternatif](#contenu-alternatif) ;",
-                "Un mécanisme permet à l’utilisateur de remplacer l’élément `<canvas>` par un [contenu alternatif](#contenu-alternatif)."
+                "La balise <code>&lt;canvas&gt;</code> possède une <a href=\"#alternative-textuelle-image\">alternative textuelle</a> et un attribut <code>role=\"img\"</code> ;",
+                "Un <a href=\"#contenu-alternatif\">contenu alternatif</a> est présent entre les balises <code>&lt;canvas&gt;</code> et <code>&lt;/canvas&gt;</code> ;",
+                "L’élément <code>&lt;canvas&gt;</code> est immédiatement suivi d’un <a href=\"#lien-ou-bouton-adjacent\">lien ou bouton adjacent</a> permettant d’accéder à un <a href=\"#contenu-alternatif\">contenu alternatif</a> ;",
+                "Un mécanisme permet à l’utilisateur de remplacer l’élément <code>&lt;canvas&gt;</code> par un <a href=\"#contenu-alternatif\">contenu alternatif</a>."
               ],
-              "methodologie": "1. Retrouver dans le document les éléments `<canvas>` ;\n2. Pour chaque élément `<canvas>`, déterminer si l’image utilisée est porteuse d’information ;\n3. Vérifier que l’élément `<canvas>` est pourvu d’un attribut WAI-ARIA `role=\"img\"` ;\n4. Vérifier que la balise ouvrante `<canvas>` est pourvue au moins d’une alternative textuelle parmi les suivantes :\n   - Passage de texte associé via l’attribut WAI-ARIA `aria-labelledby` ;\n   - Contenu de l’attribut WAI-ARIA `aria-label`.\n5. Si au moins une alternative textuelle est trouvée, **le test est validé**.\n6. Si les étapes 3 et 4 ne sont pas satisfaites, vérifier que l’élément `<canvas>` est :\n   - Soit pourvu d’un contenu alternatif présent entre les balises `<canvas>` et `</canvas>` ;\n   - Soit immédiatement suivi d’un lien ou bouton adjacent permettant d’accéder à un contenu alternatif ;\n   - Soit un mécanisme permet à l’utilisateur de remplacer l’élément `<canvas>` par un contenu alternatif.\n7. Si c’est le cas, **le test est validé**.\n\nNote : si l'élément `<canvas>` dispose d'un rôle `img`, son alternative ne peut  être fournie que par les techniques listées à l'étape 4.\n"
+              "methodologie": "<ol><li>Retrouver dans le document les éléments <code>&lt;canvas&gt;</code> ;</li><li>Pour chaque élément <code>&lt;canvas&gt;</code>, déterminer si l’image utilisée est porteuse d’information ;</li><li>Vérifier que l’élément <code>&lt;canvas&gt;</code> est pourvu d’un attribut WAI-ARIA <code>role=\"img\"</code> ;</li><li>Vérifier que la balise ouvrante <code>&lt;canvas&gt;</code> est pourvue au moins d’une alternative textuelle parmi les suivantes :<ul><li>Passage de texte associé via l’attribut WAI-ARIA <code>aria-labelledby</code> ;</li><li>Contenu de l’attribut WAI-ARIA <code>aria-label</code>.</li></ul></li><li>Si au moins une alternative textuelle est trouvée, <strong>le test est validé</strong>.</li><li>Si les étapes 3 et 4 ne sont pas satisfaites, vérifier que l’élément <code>&lt;canvas&gt;</code> est :<ul><li>Soit pourvu d’un contenu alternatif présent entre les balises <code>&lt;canvas&gt;</code> et <code>&lt;/canvas&gt;</code> ;</li><li>Soit immédiatement suivi d’un lien ou bouton adjacent permettant d’accéder à un contenu alternatif ;</li><li>Soit un mécanisme permet à l’utilisateur de remplacer l’élément <code>&lt;canvas&gt;</code> par un contenu alternatif.</li></ul></li><li>Si c’est le cas, <strong>le test est validé</strong>.</li></ol><p>Note : si l'élément <code>&lt;canvas&gt;</code> dispose d'un rôle <code>img</code>, son alternative ne peut  être fournie que par les techniques listées à l'étape 4.</p>"
             }
           ],
           "casParticuliers": [],
@@ -152,112 +152,112 @@
           "id": "1.3",
           "numero": "1.3",
           "thematiqueId": "1",
-          "intitule": "Pour chaque image [porteuse d’information](#image-porteuse-d-information) ayant une [alternative textuelle](#alternative-textuelle-image), cette alternative est-elle pertinente (hors cas particuliers) ?",
+          "intitule": "Pour chaque image <a href=\"#image-porteuse-d-information\">porteuse d’information</a> ayant une <a href=\"#alternative-textuelle-image\">alternative textuelle</a>, cette alternative est-elle pertinente (hors cas particuliers) ?",
           "horsCasParticuliers": true,
           "tests": [
             {
               "id": "1.3.1",
               "numero": "1.3.1",
-              "enonce": "Chaque image (balise `<img>` ou balise possédant l’attribut WAI-ARIA `role=\"img\"`) [porteuse d’information](#image-porteuse-d-information), ayant une [alternative textuelle](#alternative-textuelle-image), cette alternative est-elle pertinente (hors cas particuliers) ?",
+              "enonce": "Chaque image (balise <code>&lt;img&gt;</code> ou balise possédant l’attribut WAI-ARIA <code>role=\"img\"</code>) <a href=\"#image-porteuse-d-information\">porteuse d’information</a>, ayant une <a href=\"#alternative-textuelle-image\">alternative textuelle</a>, cette alternative est-elle pertinente (hors cas particuliers) ?",
               "conditions": [
-                "S’il est présent, le contenu de l’attribut `alt` est pertinent ;",
-                "S’il est présent, le contenu de l’attribut `title` est pertinent ;",
-                "S’il est présent, le contenu de l’attribut WAI-ARIA `aria-label` est pertinent ;",
-                "S’il est présent, le [passage de texte](#passage-de-texte-lie-par-aria-labelledby-ou-aria-describedby) associé via l’attribut WAI-ARIA `aria-labelledby` est pertinent."
+                "S’il est présent, le contenu de l’attribut <code>alt</code> est pertinent ;",
+                "S’il est présent, le contenu de l’attribut <code>title</code> est pertinent ;",
+                "S’il est présent, le contenu de l’attribut WAI-ARIA <code>aria-label</code> est pertinent ;",
+                "S’il est présent, le <a href=\"#passage-de-texte-lie-par-aria-labelledby-ou-aria-describedby\">passage de texte</a> associé via l’attribut WAI-ARIA <code>aria-labelledby</code> est pertinent."
               ],
-              "methodologie": "1. Retrouver dans le document les images structurées au moyen d’un élément `<img>` (ou d’un élément possédant l’attribut WAI-ARIA `role=\"img\"`) pourvues d’une alternative textuelle ;\n2. Pour chaque image, vérifier que l’alternative textuelle est pertinente ;\n3. Si c’est le cas pour chaque image, **le test est validé**.\n"
+              "methodologie": "<ol><li>Retrouver dans le document les images structurées au moyen d’un élément <code>&lt;img&gt;</code> (ou d’un élément possédant l’attribut WAI-ARIA <code>role=\"img\"</code>) pourvues d’une alternative textuelle ;</li><li>Pour chaque image, vérifier que l’alternative textuelle est pertinente ;</li><li>Si c’est le cas pour chaque image, <strong>le test est validé</strong>.</li></ol>"
             },
             {
               "id": "1.3.2",
               "numero": "1.3.2",
-              "enonce": "Pour chaque [zone](#zone-d-une-image-reactive) (balise `<area>`) d’une [image réactive](#image-reactive) [porteuse d’information](#image-porteuse-d-information), ayant une [alternative textuelle](#alternative-textuelle-image), cette alternative est-elle pertinente (hors cas particuliers) ?",
+              "enonce": "Pour chaque <a href=\"#zone-d-une-image-reactive\">zone</a> (balise <code>&lt;area&gt;</code>) d’une <a href=\"#image-reactive\">image réactive</a> <a href=\"#image-porteuse-d-information\">porteuse d’information</a>, ayant une <a href=\"#alternative-textuelle-image\">alternative textuelle</a>, cette alternative est-elle pertinente (hors cas particuliers) ?",
               "conditions": [
-                "S’il est présent, le contenu de l’attribut `alt` est pertinent ;",
-                "S’il est présent, le contenu de l’attribut `title` est pertinent ;",
-                "S’il est présent, le contenu de l’attribut WAI-ARIA `aria-label` est pertinent ;",
-                "S’il est présent, le [passage de texte](#passage-de-texte-lie-par-aria-labelledby-ou-aria-describedby) associé via l’attribut WAI-ARIA `aria-labelledby` est pertinent."
+                "S’il est présent, le contenu de l’attribut <code>alt</code> est pertinent ;",
+                "S’il est présent, le contenu de l’attribut <code>title</code> est pertinent ;",
+                "S’il est présent, le contenu de l’attribut WAI-ARIA <code>aria-label</code> est pertinent ;",
+                "S’il est présent, le <a href=\"#passage-de-texte-lie-par-aria-labelledby-ou-aria-describedby\">passage de texte</a> associé via l’attribut WAI-ARIA <code>aria-labelledby</code> est pertinent."
               ],
-              "methodologie": "1. Retrouver dans le document les éléments `<area>` pourvus d’une alternative textuelle ;\n2. Pour chaque élément `<area>`, vérifier que l’alternative textuelle est pertinente ;\n3. Si c’est le cas pour chaque image, **le test est validé**.\n"
+              "methodologie": "<ol><li>Retrouver dans le document les éléments <code>&lt;area&gt;</code> pourvus d’une alternative textuelle ;</li><li>Pour chaque élément <code>&lt;area&gt;</code>, vérifier que l’alternative textuelle est pertinente ;</li><li>Si c’est le cas pour chaque image, <strong>le test est validé</strong>.</li></ol>"
             },
             {
               "id": "1.3.3",
               "numero": "1.3.3",
-              "enonce": "Pour chaque [bouton](#bouton-formulaire) de type `image` (balise `<input>` avec l’attribut `type=\"image\"`), ayant une [alternative textuelle](#alternative-textuelle-image), cette alternative est-elle pertinente (hors cas particuliers) ?",
+              "enonce": "Pour chaque <a href=\"#bouton-formulaire\">bouton</a> de type <code>image</code> (balise <code>&lt;input&gt;</code> avec l’attribut <code>type=\"image\"</code>), ayant une <a href=\"#alternative-textuelle-image\">alternative textuelle</a>, cette alternative est-elle pertinente (hors cas particuliers) ?",
               "conditions": [
-                "S’il est présent, le contenu de l’attribut `alt` est pertinent ;",
-                "S’il est présent, le contenu de l’attribut `title` est pertinent ;",
-                "S’il est présent, le contenu de l’attribut WAI-ARIA `aria-label` est pertinent ;",
-                "S’il est présent, le [passage de texte](#passage-de-texte-lie-par-aria-labelledby-ou-aria-describedby) associé via l’attribut WAI-ARIA `aria-labelledby` est pertinent."
+                "S’il est présent, le contenu de l’attribut <code>alt</code> est pertinent ;",
+                "S’il est présent, le contenu de l’attribut <code>title</code> est pertinent ;",
+                "S’il est présent, le contenu de l’attribut WAI-ARIA <code>aria-label</code> est pertinent ;",
+                "S’il est présent, le <a href=\"#passage-de-texte-lie-par-aria-labelledby-ou-aria-describedby\">passage de texte</a> associé via l’attribut WAI-ARIA <code>aria-labelledby</code> est pertinent."
               ],
-              "methodologie": "1. Retrouver dans le document les éléments `<input>` pourvus de l’attribut `type=\"image\"` et d’une alternative textuelle ;\n2. Pour chaque élément `<input>` pourvu de l’attribut `type=\"image\"`, vérifier que l’alternative textuelle est pertinente ;\n3. Si c’est le cas pour chaque image, **le test est validé**.\n"
+              "methodologie": "<ol><li>Retrouver dans le document les éléments <code>&lt;input&gt;</code> pourvus de l’attribut <code>type=\"image\"</code> et d’une alternative textuelle ;</li><li>Pour chaque élément <code>&lt;input&gt;</code> pourvu de l’attribut <code>type=\"image\"</code>, vérifier que l’alternative textuelle est pertinente ;</li><li>Si c’est le cas pour chaque image, <strong>le test est validé</strong>.</li></ol>"
             },
             {
               "id": "1.3.4",
               "numero": "1.3.4",
-              "enonce": "Pour chaque [image objet](#image-objet) (balise `<object>` avec l’attribut `type=\"image/…\"`) [porteuse d’information](#image-porteuse-d-information), ayant une [alternative textuelle](#alternative-textuelle-image) ou un [contenu alternatif](#contenu-alternatif), cette alternative est-elle pertinente (hors cas particuliers) ?",
+              "enonce": "Pour chaque <a href=\"#image-objet\">image objet</a> (balise <code>&lt;object&gt;</code> avec l’attribut <code>type=\"image/…\"</code>) <a href=\"#image-porteuse-d-information\">porteuse d’information</a>, ayant une <a href=\"#alternative-textuelle-image\">alternative textuelle</a> ou un <a href=\"#contenu-alternatif\">contenu alternatif</a>, cette alternative est-elle pertinente (hors cas particuliers) ?",
               "conditions": [
-                "S’il est présent, le contenu de l’attribut `title` est pertinent ;",
-                "S’il est présent, le contenu de l’attribut WAI-ARIA `aria-label` est pertinent ;",
-                "S’il est présent, le [passage de texte](#passage-de-texte-lie-par-aria-labelledby-ou-aria-describedby) associé via l’attribut WAI-ARIA `aria-labelledby` est pertinent ;",
-                "S’il est présent le [contenu alternatif](#contenu-alternatif) est pertinent."
+                "S’il est présent, le contenu de l’attribut <code>title</code> est pertinent ;",
+                "S’il est présent, le contenu de l’attribut WAI-ARIA <code>aria-label</code> est pertinent ;",
+                "S’il est présent, le <a href=\"#passage-de-texte-lie-par-aria-labelledby-ou-aria-describedby\">passage de texte</a> associé via l’attribut WAI-ARIA <code>aria-labelledby</code> est pertinent ;",
+                "S’il est présent le <a href=\"#contenu-alternatif\">contenu alternatif</a> est pertinent."
               ],
-              "methodologie": "1. Retrouver dans le document les éléments `<object>` pourvus de l’attribut `type=\"image/…\"` et d’une alternative textuelle ;\n2. Pour chaque élément `<object>` pourvu de l’attribut `type=\"image/…\"`, vérifier que l’alternative textuelle est pertinente ;\n3. Si c’est le cas pour chaque image, **le test est validé**.\n"
+              "methodologie": "<ol><li>Retrouver dans le document les éléments <code>&lt;object&gt;</code> pourvus de l’attribut <code>type=\"image/…\"</code> et d’une alternative textuelle ;</li><li>Pour chaque élément <code>&lt;object&gt;</code> pourvu de l’attribut <code>type=\"image/…\"</code>, vérifier que l’alternative textuelle est pertinente ;</li><li>Si c’est le cas pour chaque image, <strong>le test est validé</strong>.</li></ol>"
             },
             {
               "id": "1.3.5",
               "numero": "1.3.5",
-              "enonce": "Pour chaque image embarquée (balise `<embed>` avec l’attribut `type=\"image/…\"`) [porteuse d’information](#image-porteuse-d-information), ayant une [alternative textuelle](#alternative-textuelle-image) ou un [contenu alternatif](#contenu-alternatif), cette alternative est-elle pertinente (hors cas particuliers) ?",
+              "enonce": "Pour chaque image embarquée (balise <code>&lt;embed&gt;</code> avec l’attribut <code>type=\"image/…\"</code>) <a href=\"#image-porteuse-d-information\">porteuse d’information</a>, ayant une <a href=\"#alternative-textuelle-image\">alternative textuelle</a> ou un <a href=\"#contenu-alternatif\">contenu alternatif</a>, cette alternative est-elle pertinente (hors cas particuliers) ?",
               "conditions": [
-                "S’il est présent, le contenu de l’attribut `title` est pertinent ;",
-                "S’il est présent, le contenu de l’attribut WAI-ARIA `aria-label` est pertinent ;",
-                "S’il est présent, le [passage de texte](#passage-de-texte-lie-par-aria-labelledby-ou-aria-describedby) associé via l’attribut WAI-ARIA `aria-labelledby` est pertinent ;",
-                "S’il est présent le [contenu alternatif](#contenu-alternatif) est pertinent."
+                "S’il est présent, le contenu de l’attribut <code>title</code> est pertinent ;",
+                "S’il est présent, le contenu de l’attribut WAI-ARIA <code>aria-label</code> est pertinent ;",
+                "S’il est présent, le <a href=\"#passage-de-texte-lie-par-aria-labelledby-ou-aria-describedby\">passage de texte</a> associé via l’attribut WAI-ARIA <code>aria-labelledby</code> est pertinent ;",
+                "S’il est présent le <a href=\"#contenu-alternatif\">contenu alternatif</a> est pertinent."
               ],
-              "methodologie": "1. Retrouver dans le document les éléments `<embed>` pourvus de l’attribut `type=\"image/…\"` et d’une alternative textuelle ;\n2. Pour chaque élément `<embed>` pourvu de l’attribut `type=\"image/…\"`, vérifier que l’alternative textuelle est pertinente ;\n3. Si c’est le cas pour chaque image, **le test est validé**.\n"
+              "methodologie": "<ol><li>Retrouver dans le document les éléments <code>&lt;embed&gt;</code> pourvus de l’attribut <code>type=\"image/…\"</code> et d’une alternative textuelle ;</li><li>Pour chaque élément <code>&lt;embed&gt;</code> pourvu de l’attribut <code>type=\"image/…\"</code>, vérifier que l’alternative textuelle est pertinente ;</li><li>Si c’est le cas pour chaque image, <strong>le test est validé</strong>.</li></ol>"
             },
             {
               "id": "1.3.6",
               "numero": "1.3.6",
-              "enonce": "Pour chaque image vectorielle (balise `<svg>`) [porteuse d’information](#image-porteuse-d-information), ayant une [alternative textuelle](#alternative-textuelle-image), cette alternative est-elle pertinente (hors cas particuliers) ?",
+              "enonce": "Pour chaque image vectorielle (balise <code>&lt;svg&gt;</code>) <a href=\"#image-porteuse-d-information\">porteuse d’information</a>, ayant une <a href=\"#alternative-textuelle-image\">alternative textuelle</a>, cette alternative est-elle pertinente (hors cas particuliers) ?",
               "conditions": [
-                "S’il est présent, le contenu de l'élément `<title>` est pertinent ;",
-                "S’il est présent, le contenu de l’attribut WAI-ARIA `aria-label` est pertinent ;",
-                "S’il est présent, le [passage de texte](#passage-de-texte-lie-par-aria-labelledby-ou-aria-describedby) associé via l’attribut WAI-ARIA `aria-labelledby` est pertinent."
+                "S’il est présent, le contenu de l'élément <code>&lt;title&gt;</code> est pertinent ;",
+                "S’il est présent, le contenu de l’attribut WAI-ARIA <code>aria-label</code> est pertinent ;",
+                "S’il est présent, le <a href=\"#passage-de-texte-lie-par-aria-labelledby-ou-aria-describedby\">passage de texte</a> associé via l’attribut WAI-ARIA <code>aria-labelledby</code> est pertinent."
               ],
-              "methodologie": "1. Retrouver dans le document les éléments `<svg>` pourvus d’une alternative textuelle ;\n2. Pour chaque élément `<svg>`, vérifier que l’alternative textuelle est pertinente ;\n3. Si c’est le cas pour chaque image, **le test est validé**.\n"
+              "methodologie": "<ol><li>Retrouver dans le document les éléments <code>&lt;svg&gt;</code> pourvus d’une alternative textuelle ;</li><li>Pour chaque élément <code>&lt;svg&gt;</code>, vérifier que l’alternative textuelle est pertinente ;</li><li>Si c’est le cas pour chaque image, <strong>le test est validé</strong>.</li></ol>"
             },
             {
               "id": "1.3.7",
               "numero": "1.3.7",
-              "enonce": "Pour chaque image bitmap (balise `<canvas>`) [porteuse d’information](#image-porteuse-d-information), ayant une [alternative textuelle](#alternative-textuelle-image) ou un [contenu alternatif](#contenu-alternatif), cette alternative est-elle pertinente (hors cas particuliers) ?",
+              "enonce": "Pour chaque image bitmap (balise <code>&lt;canvas&gt;</code>) <a href=\"#image-porteuse-d-information\">porteuse d’information</a>, ayant une <a href=\"#alternative-textuelle-image\">alternative textuelle</a> ou un <a href=\"#contenu-alternatif\">contenu alternatif</a>, cette alternative est-elle pertinente (hors cas particuliers) ?",
               "conditions": [
-                "S’il est présent, le contenu de l’attribut `title` est pertinent ;",
-                "S’il est présent, le contenu de l’attribut WAI-ARIA `aria-label` est pertinent ;",
-                "S’il est présent, le [passage de texte](#passage-de-texte-lie-par-aria-labelledby-ou-aria-describedby) associé via l’attribut WAI-ARIA `aria-labelledby` est pertinent ;",
-                "S’il est présent le [contenu alternatif](#contenu-alternatif) est pertinent."
+                "S’il est présent, le contenu de l’attribut <code>title</code> est pertinent ;",
+                "S’il est présent, le contenu de l’attribut WAI-ARIA <code>aria-label</code> est pertinent ;",
+                "S’il est présent, le <a href=\"#passage-de-texte-lie-par-aria-labelledby-ou-aria-describedby\">passage de texte</a> associé via l’attribut WAI-ARIA <code>aria-labelledby</code> est pertinent ;",
+                "S’il est présent le <a href=\"#contenu-alternatif\">contenu alternatif</a> est pertinent."
               ],
-              "methodologie": "1. Retrouver dans le document les éléments `<canvas>` pourvus d’une alternative textuelle ;\n2. Pour chaque élément `<canvas>`, vérifier que l’alternative textuelle est pertinente ;\n3. Si c’est le cas pour chaque image, **le test est validé**.\n"
+              "methodologie": "<ol><li>Retrouver dans le document les éléments <code>&lt;canvas&gt;</code> pourvus d’une alternative textuelle ;</li><li>Pour chaque élément <code>&lt;canvas&gt;</code>, vérifier que l’alternative textuelle est pertinente ;</li><li>Si c’est le cas pour chaque image, <strong>le test est validé</strong>.</li></ol>"
             },
             {
               "id": "1.3.8",
               "numero": "1.3.8",
-              "enonce": "Pour chaque image bitmap (balise `<canvas>`) [porteuse d’information](#image-porteuse-d-information) et ayant  un [contenu alternatif](#contenu-alternatif) entre `<canvas>` et `</canvas>`, ce [contenu alternatif](#contenu-alternatif) est-il [correctement restitué par les technologies d’assistance](#correctement-restitue-par-les-technologies-d-assistance) ?",
+              "enonce": "Pour chaque image bitmap (balise <code>&lt;canvas&gt;</code>) <a href=\"#image-porteuse-d-information\">porteuse d’information</a> et ayant  un <a href=\"#contenu-alternatif\">contenu alternatif</a> entre <code>&lt;canvas&gt;</code> et <code>&lt;/canvas&gt;</code>, ce <a href=\"#contenu-alternatif\">contenu alternatif</a> est-il <a href=\"#correctement-restitue-par-les-technologies-d-assistance\">correctement restitué par les technologies d’assistance</a> ?",
               "conditions": [],
-              "methodologie": "1. Retrouver dans le document les éléments `<canvas>` pourvus d’un contenu alternatif entre les balises `<canvas>` et `</canvas>` ;\n2. Pour chaque élément `<canvas>`, vérifier que le contenu alternatif est correctement restitué par les technologies d’assistance ;\n3. Si c’est le cas pour chaque image, **le test est validé**.\n"
+              "methodologie": "<ol><li>Retrouver dans le document les éléments <code>&lt;canvas&gt;</code> pourvus d’un contenu alternatif entre les balises <code>&lt;canvas&gt;</code> et <code>&lt;/canvas&gt;</code> ;</li><li>Pour chaque élément <code>&lt;canvas&gt;</code>, vérifier que le contenu alternatif est correctement restitué par les technologies d’assistance ;</li><li>Si c’est le cas pour chaque image, <strong>le test est validé</strong>.</li></ol>"
             },
             {
               "id": "1.3.9",
               "numero": "1.3.9",
-              "enonce": "Pour chaque image [porteuse d’information](#image-porteuse-d-information) et ayant une [alternative textuelle](#alternative-textuelle-image), l’[alternative textuelle](#alternative-textuelle-image) est-elle [courte et concise](#alternative-courte-et-concise) (hors cas particuliers) ?",
+              "enonce": "Pour chaque image <a href=\"#image-porteuse-d-information\">porteuse d’information</a> et ayant une <a href=\"#alternative-textuelle-image\">alternative textuelle</a>, l’<a href=\"#alternative-textuelle-image\">alternative textuelle</a> est-elle <a href=\"#alternative-courte-et-concise\">courte et concise</a> (hors cas particuliers) ?",
               "conditions": [],
-              "methodologie": "1. Retrouver dans le document les images pourvues d’une alternative textuelle ;\n2. Pour chaque image, vérifier l’alternative textuelle est courte et concise ;\n3. Si c’est le cas pour chaque image, **le test est validé**.\n"
+              "methodologie": "<ol><li>Retrouver dans le document les images pourvues d’une alternative textuelle ;</li><li>Pour chaque image, vérifier l’alternative textuelle est courte et concise ;</li><li>Si c’est le cas pour chaque image, <strong>le test est validé</strong>.</li></ol>"
             }
           ],
           "casParticuliers": [
             {
               "id": "1.3.cp1",
               "type": "paragraphe",
-              "texte": "Il existe une gestion de cas particuliers lorsque l’image est utilisée comme [CAPTCHA](#captcha) ou comme [image-test](#image-test). Dans cette situation, où il n’est pas possible de donner une alternative pertinente sans détruire l’objet du CAPTCHA ou du test, le critère est non applicable."
+              "texte": "Il existe une gestion de cas particuliers lorsque l’image est utilisée comme <a href=\"#captcha\">CAPTCHA</a> ou comme <a href=\"#image-test\">image-test</a>. Dans cette situation, où il n’est pas possible de donner une alternative pertinente sans détruire l’objet du CAPTCHA ou du test, le critère est non applicable."
             },
             {
               "id": "1.3.cp2",
@@ -316,15 +316,15 @@
           "id": "2.1",
           "numero": "2.1",
           "thematiqueId": "2",
-          "intitule": "Chaque [cadre](#cadre) a-t-il un [titre de cadre](#titre-de-cadre) ?",
+          "intitule": "Chaque <a href=\"#cadre\">cadre</a> a-t-il un <a href=\"#titre-de-cadre\">titre de cadre</a> ?",
           "horsCasParticuliers": false,
           "tests": [
             {
               "id": "2.1.1",
               "numero": "2.1.1",
-              "enonce": "Chaque cadre (balise `<iframe>` ou `<frame>`) a-t-il un attribut `title` ?",
+              "enonce": "Chaque cadre (balise <code>&lt;iframe&gt;</code> ou <code>&lt;frame&gt;</code>) a-t-il un attribut <code>title</code> ?",
               "conditions": [],
-              "methodologie": "1. Retrouver dans le document les cadres (élément `<iframe>` ou `<frame>`) ;\n2. Pour chaque cadre, vérifier qu’il possède un attribut `title `;\n3. Si c’est le cas pour chaque cadre, **le test est validé**.\n"
+              "methodologie": "<ol><li>Retrouver dans le document les cadres (élément <code>&lt;iframe&gt;</code> ou <code>&lt;frame&gt;</code>) ;</li><li>Pour chaque cadre, vérifier qu’il possède un attribut <code>title </code>;</li><li>Si c’est le cas pour chaque cadre, <strong>le test est validé</strong>.</li></ol>"
             }
           ],
           "casParticuliers": [],
@@ -357,7 +357,7 @@
           "id": "3.2",
           "numero": "3.2",
           "thematiqueId": "3",
-          "intitule": "Dans chaque page web, le [contraste](#contraste) entre la couleur du texte et la couleur de son arrière-plan est-il suffisamment élevé (hors cas particuliers) ?",
+          "intitule": "Dans chaque page web, le <a href=\"#contraste\">contraste</a> entre la couleur du texte et la couleur de son arrière-plan est-il suffisamment élevé (hors cas particuliers) ?",
           "horsCasParticuliers": true,
           "tests": [
             {
@@ -365,47 +365,47 @@
               "numero": "3.2.1",
               "enonce": "Dans chaque page web, le texte et le texte en image sans effet de graisse d’une taille restituée inférieure à 24px vérifient-ils une de ces conditions (hors cas particuliers) ?",
               "conditions": [
-                "Le rapport de [contraste](#contraste) entre le texte et son arrière-plan est de 4.5:1, au moins ;",
-                "Un mécanisme permet à l’utilisateur d’afficher le texte avec un rapport de [contraste](#contraste) de 4.5:1, au moins."
+                "Le rapport de <a href=\"#contraste\">contraste</a> entre le texte et son arrière-plan est de 4.5:1, au moins ;",
+                "Un mécanisme permet à l’utilisateur d’afficher le texte avec un rapport de <a href=\"#contraste\">contraste</a> de 4.5:1, au moins."
               ],
-              "methodologie": "1. Retrouver dans le document les textes et les textes en image sans effet de graisse d’une taille restituée inférieure à 24px qui pourraient poser des problèmes de contraste ;\n2. Pour chacun de ces textes, vérifier que :\n   - Soit le rapport de contraste entre le texte et son arrière-plan est de 4.5:1, au moins ;\n   - Soit un mécanisme permet à l’utilisateur d’afficher le texte avec un rapport de contraste de 4.5:1, au moins.\n3. Si c’est le cas pour chaque texte, **le test est validé**.\n"
+              "methodologie": "<ol><li>Retrouver dans le document les textes et les textes en image sans effet de graisse d’une taille restituée inférieure à 24px qui pourraient poser des problèmes de contraste ;</li><li>Pour chacun de ces textes, vérifier que :<ul><li>Soit le rapport de contraste entre le texte et son arrière-plan est de 4.5:1, au moins ;</li><li>Soit un mécanisme permet à l’utilisateur d’afficher le texte avec un rapport de contraste de 4.5:1, au moins.</li></ul></li><li>Si c’est le cas pour chaque texte, <strong>le test est validé</strong>.</li></ol>"
             },
             {
               "id": "3.2.2",
               "numero": "3.2.2",
               "enonce": "Dans chaque page web, le texte et le texte en image en gras d’une taille restituée inférieure à 18,5px vérifient-ils une de ces conditions (hors cas particuliers) ?",
               "conditions": [
-                "Le rapport de [contraste](#contraste) entre le texte et son arrière-plan est de 4.5:1, au moins ;",
-                "Un mécanisme permet à l’utilisateur d’afficher le texte avec un rapport de [contraste](#contraste) de 4.5:1, au moins."
+                "Le rapport de <a href=\"#contraste\">contraste</a> entre le texte et son arrière-plan est de 4.5:1, au moins ;",
+                "Un mécanisme permet à l’utilisateur d’afficher le texte avec un rapport de <a href=\"#contraste\">contraste</a> de 4.5:1, au moins."
               ],
-              "methodologie": "1. Retrouver dans le document les textes et les textes en image en gras d’une taille restituée inférieure à 18,5px qui pourraient poser des problèmes de contraste ;\n2. Pour chacun de ces textes, vérifier que :\n   - Soit le rapport de contraste entre le texte et son arrière-plan est de 4.5:1, au moins ;\n   - Soit un mécanisme permet à l’utilisateur d’afficher le texte avec un rapport de contraste de 4.5:1, au moins.\n3. Si c’est le cas pour chaque texte, **le test est validé**.\n"
+              "methodologie": "<ol><li>Retrouver dans le document les textes et les textes en image en gras d’une taille restituée inférieure à 18,5px qui pourraient poser des problèmes de contraste ;</li><li>Pour chacun de ces textes, vérifier que :<ul><li>Soit le rapport de contraste entre le texte et son arrière-plan est de 4.5:1, au moins ;</li><li>Soit un mécanisme permet à l’utilisateur d’afficher le texte avec un rapport de contraste de 4.5:1, au moins.</li></ul></li><li>Si c’est le cas pour chaque texte, <strong>le test est validé</strong>.</li></ol>"
             },
             {
               "id": "3.2.3",
               "numero": "3.2.3",
               "enonce": "Dans chaque page web, le texte et le texte en image sans effet de graisse d’une taille restituée supérieure ou égale à 24px vérifient-ils une de ces conditions (hors cas particuliers) ?",
               "conditions": [
-                "Le rapport de [contraste](#contraste) entre le texte et son arrière-plan est de 3:1, au moins ;",
-                "Un mécanisme permet à l’utilisateur d’afficher le texte avec un rapport de [contraste](#contraste) de 3:1, au moins."
+                "Le rapport de <a href=\"#contraste\">contraste</a> entre le texte et son arrière-plan est de 3:1, au moins ;",
+                "Un mécanisme permet à l’utilisateur d’afficher le texte avec un rapport de <a href=\"#contraste\">contraste</a> de 3:1, au moins."
               ],
-              "methodologie": "1. Retrouver dans le document les textes et les textes en image sans effet de graisse d’une taille restituée supérieure ou égale à 24px qui pourraient poser des problèmes de contraste ;\n2. Pour chacun de ces textes, vérifier que :\n   - Soit le rapport de contraste entre le texte et son arrière-plan est de 3:1, au moins ;\n   - Soit un mécanisme permet à l’utilisateur d’afficher le texte avec un rapport de contraste de 3:1, au moins.\n3. Si c’est le cas pour chaque texte, **le test est validé**.\n"
+              "methodologie": "<ol><li>Retrouver dans le document les textes et les textes en image sans effet de graisse d’une taille restituée supérieure ou égale à 24px qui pourraient poser des problèmes de contraste ;</li><li>Pour chacun de ces textes, vérifier que :<ul><li>Soit le rapport de contraste entre le texte et son arrière-plan est de 3:1, au moins ;</li><li>Soit un mécanisme permet à l’utilisateur d’afficher le texte avec un rapport de contraste de 3:1, au moins.</li></ul></li><li>Si c’est le cas pour chaque texte, <strong>le test est validé</strong>.</li></ol>"
             },
             {
               "id": "3.2.4",
               "numero": "3.2.4",
               "enonce": "Dans chaque page web, le texte et le texte en image en gras d’une taille restituée supérieure ou égale à 18,5px vérifient-ils une de ces conditions (hors cas particuliers) ?",
               "conditions": [
-                "Le rapport de [contraste](#contraste) entre le texte et son arrière-plan est de 3:1, au moins ;",
-                "Un mécanisme permet à l’utilisateur d’afficher le texte avec un rapport de [contraste](#contraste) de 3:1, au moins."
+                "Le rapport de <a href=\"#contraste\">contraste</a> entre le texte et son arrière-plan est de 3:1, au moins ;",
+                "Un mécanisme permet à l’utilisateur d’afficher le texte avec un rapport de <a href=\"#contraste\">contraste</a> de 3:1, au moins."
               ],
-              "methodologie": "1. Retrouver dans le document les textes et les textes en image en gras d’une taille restituée supérieure ou égale à 18,5px qui pourraient poser des problèmes de contraste ;\n2. Pour chacun de ces textes, vérifier que :\n   - Soit le rapport de contraste entre le texte et son arrière-plan est de 3:1, au moins ;\n   - Soit un mécanisme permet à l’utilisateur d’afficher le texte avec un rapport de contraste de 3:1, au moins.\n3. Si c’est le cas pour chaque texte, **le test est validé**.\n"
+              "methodologie": "<ol><li>Retrouver dans le document les textes et les textes en image en gras d’une taille restituée supérieure ou égale à 18,5px qui pourraient poser des problèmes de contraste ;</li><li>Pour chacun de ces textes, vérifier que :<ul><li>Soit le rapport de contraste entre le texte et son arrière-plan est de 3:1, au moins ;</li><li>Soit un mécanisme permet à l’utilisateur d’afficher le texte avec un rapport de contraste de 3:1, au moins.</li></ul></li><li>Si c’est le cas pour chaque texte, <strong>le test est validé</strong>.</li></ol>"
             },
             {
               "id": "3.2.5",
               "numero": "3.2.5",
-              "enonce": "Dans le [mécanisme qui permet d’afficher un rapport de contraste](#mecanisme-qui-permet-d-afficher-un-rapport-de-contraste-conforme) conforme, le rapport de contraste entre le texte et la couleur d’arrière-plan est-il suffisamment élevé ?",
+              "enonce": "Dans le <a href=\"#mecanisme-qui-permet-d-afficher-un-rapport-de-contraste-conforme\">mécanisme qui permet d’afficher un rapport de contraste</a> conforme, le rapport de contraste entre le texte et la couleur d’arrière-plan est-il suffisamment élevé ?",
               "conditions": [],
-              "methodologie": "1. Retrouver dans le document les mécanismes qui permettent d’afficher un rapport de contraste conforme ;\n2. Pour chacun de ces mécanismes, vérifier que le rapport de contraste entre le texte et la couleur d’arrière-plan est suffisamment élevé ;\n3. Si c’est le cas pour chaque mécanisme, **le test est validé**.\n"
+              "methodologie": "<ol><li>Retrouver dans le document les mécanismes qui permettent d’afficher un rapport de contraste conforme ;</li><li>Pour chacun de ces mécanismes, vérifier que le rapport de contraste entre le texte et la couleur d’arrière-plan est suffisamment élevé ;</li><li>Si c’est le cas pour chaque mécanisme, <strong>le test est validé</strong>.</li></ol>"
             }
           ],
           "casParticuliers": [
@@ -421,7 +421,7 @@
                 "Le texte fait partie d’un logo ou d’un nom de marque d’un organisme ou d’une société ;",
                 "Le texte ou l’image de texte est purement décoratif ;",
                 "Le texte fait partie d’une image véhiculant une information mais le texte lui-même n’apporte aucune information essentielle ;",
-                "Le texte ou l’image de texte fait partie d’un élément d’interface sur lequel aucune action n’est possible (par exemple un bouton avec l’attribut `disabled`)."
+                "Le texte ou l’image de texte fait partie d’un élément d’interface sur lequel aucune action n’est possible (par exemple un bouton avec l’attribut <code>disabled</code>)."
               ]
             }
           ],
@@ -459,44 +459,44 @@
           "id": "4.1",
           "numero": "4.1",
           "thematiqueId": "4",
-          "intitule": "Chaque [média temporel](#media-temporel-type-son-video-et-synchronise) pré-enregistré a-t-il, si nécessaire, une [transcription textuelle](#transcription-textuelle-media-temporel) ou une [audiodescription](#audiodescription-synchronisee-media-temporel) (hors cas particuliers) ?",
+          "intitule": "Chaque <a href=\"#media-temporel-type-son-video-et-synchronise\">média temporel</a> pré-enregistré a-t-il, si nécessaire, une <a href=\"#transcription-textuelle-media-temporel\">transcription textuelle</a> ou une <a href=\"#audiodescription-synchronisee-media-temporel\">audiodescription</a> (hors cas particuliers) ?",
           "horsCasParticuliers": true,
           "tests": [
             {
               "id": "4.1.1",
               "numero": "4.1.1",
-              "enonce": "Chaque [média temporel](#media-temporel-type-son-video-et-synchronise) pré-enregistré seulement audio, vérifie-t-il, si nécessaire, l’une de ces conditions (hors cas particuliers) ?",
+              "enonce": "Chaque <a href=\"#media-temporel-type-son-video-et-synchronise\">média temporel</a> pré-enregistré seulement audio, vérifie-t-il, si nécessaire, l’une de ces conditions (hors cas particuliers) ?",
               "conditions": [
-                "Il existe une [transcription textuelle](#transcription-textuelle-media-temporel) accessible via un [lien ou bouton adjacent](#lien-ou-bouton-adjacent) ;",
-                "Il existe une [transcription textuelle](#transcription-textuelle-media-temporel) adjacente clairement identifiable."
+                "Il existe une <a href=\"#transcription-textuelle-media-temporel\">transcription textuelle</a> accessible via un <a href=\"#lien-ou-bouton-adjacent\">lien ou bouton adjacent</a> ;",
+                "Il existe une <a href=\"#transcription-textuelle-media-temporel\">transcription textuelle</a> adjacente clairement identifiable."
               ],
-              "methodologie": "1. Retrouver dans le document les médias temporels (éléments `<audio>`, `<video>` ou `<object>`) seulement audio qui nécessitent une transcription textuelle ;\n2. Pour chaque média temporel seulement audio, vérifier la présence d’une transcription textuelle :\n   - Soit accessible au moyen d’un bouton ou d’un lien adjacent (une URL ou une ancre) ;\n   - Soit adjacente clairement identifiable.\n3. Si c’est le cas pour chaque média temporel, **le test est validé**.\n"
+              "methodologie": "<ol><li>Retrouver dans le document les médias temporels (éléments <code>&lt;audio&gt;</code>, <code>&lt;video&gt;</code> ou <code>&lt;object&gt;</code>) seulement audio qui nécessitent une transcription textuelle ;</li><li>Pour chaque média temporel seulement audio, vérifier la présence d’une transcription textuelle :<ul><li>Soit accessible au moyen d’un bouton ou d’un lien adjacent (une URL ou une ancre) ;</li><li>Soit adjacente clairement identifiable.</li></ul></li><li>Si c’est le cas pour chaque média temporel, <strong>le test est validé</strong>.</li></ol>"
             },
             {
               "id": "4.1.2",
               "numero": "4.1.2",
-              "enonce": "Chaque [média temporel](#media-temporel-type-son-video-et-synchronise) pré-enregistré seulement vidéo vérifie-t-il, si nécessaire, l’une de ces conditions (hors cas particuliers) ?",
+              "enonce": "Chaque <a href=\"#media-temporel-type-son-video-et-synchronise\">média temporel</a> pré-enregistré seulement vidéo vérifie-t-il, si nécessaire, l’une de ces conditions (hors cas particuliers) ?",
               "conditions": [
-                "Il existe une [version alternative « audio seulement »](#version-alternative-audio-seulement) accessible via un [lien ou bouton adjacent](#lien-ou-bouton-adjacent) ;",
-                "Il existe une [version alternative « audio seulement »](#version-alternative-audio-seulement) adjacente clairement identifiable ;",
-                "Il existe une [transcription textuelle](#transcription-textuelle-media-temporel) accessible via un [lien ou bouton adjacent](#lien-ou-bouton-adjacent) ;",
-                "Il existe une [transcription textuelle](#transcription-textuelle-media-temporel) adjacente clairement identifiable ;",
-                "Il existe une [audiodescription](#audiodescription-synchronisee-media-temporel) synchronisée ;",
-                "Il existe une version alternative avec une [audiodescription](#audiodescription-synchronisee-media-temporel) synchronisée accessible via un [lien ou bouton adjacent](#lien-ou-bouton-adjacent)."
+                "Il existe une <a href=\"#version-alternative-audio-seulement\">version alternative « audio seulement »</a> accessible via un <a href=\"#lien-ou-bouton-adjacent\">lien ou bouton adjacent</a> ;",
+                "Il existe une <a href=\"#version-alternative-audio-seulement\">version alternative « audio seulement »</a> adjacente clairement identifiable ;",
+                "Il existe une <a href=\"#transcription-textuelle-media-temporel\">transcription textuelle</a> accessible via un <a href=\"#lien-ou-bouton-adjacent\">lien ou bouton adjacent</a> ;",
+                "Il existe une <a href=\"#transcription-textuelle-media-temporel\">transcription textuelle</a> adjacente clairement identifiable ;",
+                "Il existe une <a href=\"#audiodescription-synchronisee-media-temporel\">audiodescription</a> synchronisée ;",
+                "Il existe une version alternative avec une <a href=\"#audiodescription-synchronisee-media-temporel\">audiodescription</a> synchronisée accessible via un <a href=\"#lien-ou-bouton-adjacent\">lien ou bouton adjacent</a>."
               ],
-              "methodologie": "1. Retrouver dans le document les médias temporels (éléments `<video>` ou `<object>`) seulement vidéo qui nécessitent une transcription textuelle ;\n2. Pour chaque média temporel seulement vidéo, vérifier la présence :\n   - Soit d’une version alternative audio seulement accessible au moyen d’un lien ou bouton adjacent (une URL ou une ancre) ;\n   - Soit d’une version alternative audio seulement adjacente ;\n   - Soit d’une transcription textuelle accessible au moyen d’un bouton ou d’un lien adjacent (une URL ou une ancre) ;\n   - Soit d’une transcription textuelle adjacente clairement identifiable ;\n   - Soit d’une audiodescription synchronisée ;\n   - Soit d’une version alternative avec une audiodescription synchronisée accessible au moyen d’un bouton ou d'un lien adjacent (une URL ou une ancre).\n3. Si c’est le cas pour chaque média temporel, **le test est validé**.\n"
+              "methodologie": "<ol><li>Retrouver dans le document les médias temporels (éléments <code>&lt;video&gt;</code> ou <code>&lt;object&gt;</code>) seulement vidéo qui nécessitent une transcription textuelle ;</li><li>Pour chaque média temporel seulement vidéo, vérifier la présence :<ul><li>Soit d’une version alternative audio seulement accessible au moyen d’un lien ou bouton adjacent (une URL ou une ancre) ;</li><li>Soit d’une version alternative audio seulement adjacente ;</li><li>Soit d’une transcription textuelle accessible au moyen d’un bouton ou d’un lien adjacent (une URL ou une ancre) ;</li><li>Soit d’une transcription textuelle adjacente clairement identifiable ;</li><li>Soit d’une audiodescription synchronisée ;</li><li>Soit d’une version alternative avec une audiodescription synchronisée accessible au moyen d’un bouton ou d'un lien adjacent (une URL ou une ancre).</li></ul></li><li>Si c’est le cas pour chaque média temporel, <strong>le test est validé</strong>.</li></ol>"
             },
             {
               "id": "4.1.3",
               "numero": "4.1.3",
-              "enonce": "Chaque [média temporel](#media-temporel-type-son-video-et-synchronise) synchronisé pré-enregistré vérifie-t-il, si nécessaire, une de ces conditions (hors cas particuliers) ?",
+              "enonce": "Chaque <a href=\"#media-temporel-type-son-video-et-synchronise\">média temporel</a> synchronisé pré-enregistré vérifie-t-il, si nécessaire, une de ces conditions (hors cas particuliers) ?",
               "conditions": [
-                "Il existe une [transcription textuelle](#transcription-textuelle-media-temporel) accessible via un [lien ou bouton adjacent](#lien-ou-bouton-adjacent) ;",
-                "Il existe une [transcription textuelle](#transcription-textuelle-media-temporel) adjacente clairement identifiable ;",
-                "Il existe une [audiodescription](#audiodescription-synchronisee-media-temporel) synchronisée ;",
-                "Il existe une version alternative avec une [audiodescription](#audiodescription-synchronisee-media-temporel) synchronisée accessible via un [lien ou bouton adjacent](#lien-ou-bouton-adjacent)."
+                "Il existe une <a href=\"#transcription-textuelle-media-temporel\">transcription textuelle</a> accessible via un <a href=\"#lien-ou-bouton-adjacent\">lien ou bouton adjacent</a> ;",
+                "Il existe une <a href=\"#transcription-textuelle-media-temporel\">transcription textuelle</a> adjacente clairement identifiable ;",
+                "Il existe une <a href=\"#audiodescription-synchronisee-media-temporel\">audiodescription</a> synchronisée ;",
+                "Il existe une version alternative avec une <a href=\"#audiodescription-synchronisee-media-temporel\">audiodescription</a> synchronisée accessible via un <a href=\"#lien-ou-bouton-adjacent\">lien ou bouton adjacent</a>."
               ],
-              "methodologie": "1. Retrouver dans le document les médias temporels (éléments `<video>` ou `<object>`) synchronisés qui nécessitent une transcription textuelle ;\n2. Pour chaque média temporel synchronisé, vérifier la présence :\n   - Soit d’une transcription textuelle accessible au moyen d’un lien ou bouton adjacent (une URL ou une ancre) ;\n   - Soit d’une transcription textuelle adjacente clairement identifiable ;\n   - Soit d’une audiodescription synchronisée ;\n   - Soit d’une version alternative avec une audiodescription synchronisée accessible au moyen d’un bouton ou d’un lien adjacent (une URL ou une ancre).\n3. Si c’est le cas pour chaque média temporel, **le test est validé**.\n"
+              "methodologie": "<ol><li>Retrouver dans le document les médias temporels (éléments <code>&lt;video&gt;</code> ou <code>&lt;object&gt;</code>) synchronisés qui nécessitent une transcription textuelle ;</li><li>Pour chaque média temporel synchronisé, vérifier la présence :<ul><li>Soit d’une transcription textuelle accessible au moyen d’un lien ou bouton adjacent (une URL ou une ancre) ;</li><li>Soit d’une transcription textuelle adjacente clairement identifiable ;</li><li>Soit d’une audiodescription synchronisée ;</li><li>Soit d’une version alternative avec une audiodescription synchronisée accessible au moyen d’un bouton ou d’un lien adjacent (une URL ou une ancre).</li></ul></li><li>Si c’est le cas pour chaque média temporel, <strong>le test est validé</strong>.</li></ol>"
             }
           ],
           "casParticuliers": [
@@ -509,13 +509,13 @@
               "id": "4.1.cp2",
               "type": "liste",
               "items": [
-                "Le [média temporel](#media-temporel-type-son-video-et-synchronise) est utilisé à des fins décoratives (c’est-à-dire qu’il n’apporte aucune information) ;",
-                "Le [média temporel](#media-temporel-type-son-video-et-synchronise) est lui-même une alternative à un contenu de la page (une vidéo en langue des signes ou la vocalisation d’un texte, par exemple) ;",
-                "Le [média temporel](#media-temporel-type-son-video-et-synchronise) est utilisé pour accéder à une version agrandie ;",
-                "Le [média temporel](#media-temporel-type-son-video-et-synchronise) est utilisé comme un [CAPTCHA](#captcha) ;",
-                "Le [média temporel](#media-temporel-type-son-video-et-synchronise) fait partie d’un test qui deviendrait inutile si la [transcription textuelle](#transcription-textuelle-media-temporel), les [sous-titres synchronisés](#sous-titres-synchronises-objet-multimedia) ou l’[audiodescription](#audiodescription-synchronisee-media-temporel) étaient communiqués ;",
-                "Pour les services de l’État, les collectivités territoriales et leurs établissements : si le [média temporel](#media-temporel-type-son-video-et-synchronise) a été publié entre le 23 septembre 2019 et le 23 septembre 2020 sur un site internet, intranet ou extranet créé depuis le 23 septembre 2018, il est exempté de l’obligation d’accessibilité ;",
-                "Pour les personnes de droit privé mentionnées aux 2° à 4° du I de l’article 47 de la loi du 11 février 2005 : si le [média temporel](#media-temporel-type-son-video-et-synchronise) a été publié avant le 23 septembre 2020, il est exempté de l’obligation d’accessibilité."
+                "Le <a href=\"#media-temporel-type-son-video-et-synchronise\">média temporel</a> est utilisé à des fins décoratives (c’est-à-dire qu’il n’apporte aucune information) ;",
+                "Le <a href=\"#media-temporel-type-son-video-et-synchronise\">média temporel</a> est lui-même une alternative à un contenu de la page (une vidéo en langue des signes ou la vocalisation d’un texte, par exemple) ;",
+                "Le <a href=\"#media-temporel-type-son-video-et-synchronise\">média temporel</a> est utilisé pour accéder à une version agrandie ;",
+                "Le <a href=\"#media-temporel-type-son-video-et-synchronise\">média temporel</a> est utilisé comme un <a href=\"#captcha\">CAPTCHA</a> ;",
+                "Le <a href=\"#media-temporel-type-son-video-et-synchronise\">média temporel</a> fait partie d’un test qui deviendrait inutile si la <a href=\"#transcription-textuelle-media-temporel\">transcription textuelle</a>, les <a href=\"#sous-titres-synchronises-objet-multimedia\">sous-titres synchronisés</a> ou l’<a href=\"#audiodescription-synchronisee-media-temporel\">audiodescription</a> étaient communiqués ;",
+                "Pour les services de l’État, les collectivités territoriales et leurs établissements : si le <a href=\"#media-temporel-type-son-video-et-synchronise\">média temporel</a> a été publié entre le 23 septembre 2019 et le 23 septembre 2020 sur un site internet, intranet ou extranet créé depuis le 23 septembre 2018, il est exempté de l’obligation d’accessibilité ;",
+                "Pour les personnes de droit privé mentionnées aux 2° à 4° du I de l’article 47 de la loi du 11 février 2005 : si le <a href=\"#media-temporel-type-son-video-et-synchronise\">média temporel</a> a été publié avant le 23 septembre 2020, il est exempté de l’obligation d’accessibilité."
               ]
             },
             {
@@ -578,40 +578,40 @@
           "id": "7.1",
           "numero": "7.1",
           "thematiqueId": "7",
-          "intitule": "Chaque [script](#script) est-il, si nécessaire, [compatible avec les technologies d’assistance](#compatible-avec-les-technologies-d-assistance) ?",
+          "intitule": "Chaque <a href=\"#script\">script</a> est-il, si nécessaire, <a href=\"#compatible-avec-les-technologies-d-assistance\">compatible avec les technologies d’assistance</a> ?",
           "horsCasParticuliers": false,
           "tests": [
             {
               "id": "7.1.1",
               "numero": "7.1.1",
-              "enonce": "Chaque [script](#script) qui génère ou contrôle un [composant d’interface](#composant-d-interface) vérifie-t-il, si nécessaire, une de ces conditions ?",
+              "enonce": "Chaque <a href=\"#script\">script</a> qui génère ou contrôle un <a href=\"#composant-d-interface\">composant d’interface</a> vérifie-t-il, si nécessaire, une de ces conditions ?",
               "conditions": [
-                "Le [nom, le rôle, la valeur, le paramétrage et les changements d’états](#le-nom-le-role-la-valeur-le-parametrage-et-les-changements-d-etats) sont accessibles aux technologies d’assistance via une API d’accessibilité ;",
-                "Un [composant d’interface](#composant-d-interface) accessible permettant d’accéder aux mêmes fonctionnalités est présent dans la page ;",
-                "Une [alternative](#alternative-a-script) accessible permet d’accéder aux mêmes fonctionnalités."
+                "Le <a href=\"#le-nom-le-role-la-valeur-le-parametrage-et-les-changements-d-etats\">nom, le rôle, la valeur, le paramétrage et les changements d’états</a> sont accessibles aux technologies d’assistance via une API d’accessibilité ;",
+                "Un <a href=\"#composant-d-interface\">composant d’interface</a> accessible permettant d’accéder aux mêmes fonctionnalités est présent dans la page ;",
+                "Une <a href=\"#alternative-a-script\">alternative</a> accessible permet d’accéder aux mêmes fonctionnalités."
               ],
-              "methodologie": "1. Retrouver dans le document tous les composants d’interface générés ou contrôlés au moyen de JavaScript ;\n2. Vérifier que :\n   - Le composant possède un rôle cohérent avec son usage (généralement un bouton ou un lien) ;\n   - Le composant possède un nom explicite ;\n   - Le nom du composant est cohérent avec l’état de la fonctionnalité ou des contenus contrôlés (par exemple pour une fonctionnalité permettant d’afficher ou de masquer une zone de contenu).\n3. Sinon, vérifier la présence d’un composant d’interface accessible permettant d’accéder aux mêmes fonctionnalités ;\n4. Sinon, vérifier la présence d’une alternative accessible permettant d’accéder aux mêmes fonctionnalités.\n5. Si c’est le cas, **le test est validé**.\n"
+              "methodologie": "<ol><li>Retrouver dans le document tous les composants d’interface générés ou contrôlés au moyen de JavaScript ;</li><li>Vérifier que :<ul><li>Le composant possède un rôle cohérent avec son usage (généralement un bouton ou un lien) ;</li><li>Le composant possède un nom explicite ;</li><li>Le nom du composant est cohérent avec l’état de la fonctionnalité ou des contenus contrôlés (par exemple pour une fonctionnalité permettant d’afficher ou de masquer une zone de contenu).</li></ul></li><li>Sinon, vérifier la présence d’un composant d’interface accessible permettant d’accéder aux mêmes fonctionnalités ;</li><li>Sinon, vérifier la présence d’une alternative accessible permettant d’accéder aux mêmes fonctionnalités.</li><li>Si c’est le cas, <strong>le test est validé</strong>.</li></ol>"
             },
             {
               "id": "7.1.2",
               "numero": "7.1.2",
-              "enonce": "Chaque [script](#script) qui génère ou contrôle un [composant d’interface](#composant-d-interface) respecte-t-il une de ces conditions ?",
+              "enonce": "Chaque <a href=\"#script\">script</a> qui génère ou contrôle un <a href=\"#composant-d-interface\">composant d’interface</a> respecte-t-il une de ces conditions ?",
               "conditions": [
-                "Le [composant d’interface](#composant-d-interface) est [correctement restitué](#correctement-restitue-par-les-technologies-d-assistance) par les technologies d’assistance ;",
-                "Une [alternative](#alternative-a-script) accessible permet d’accéder aux mêmes fonctionnalités."
+                "Le <a href=\"#composant-d-interface\">composant d’interface</a> est <a href=\"#correctement-restitue-par-les-technologies-d-assistance\">correctement restitué</a> par les technologies d’assistance ;",
+                "Une <a href=\"#alternative-a-script\">alternative</a> accessible permet d’accéder aux mêmes fonctionnalités."
               ],
-              "methodologie": "1. Pour chacun des composants d’interface ayant validé le test 7.1.1, vérifier que le composant d’interface est correctement restitué par les technologies d’assistance ;\n2. Sinon, vérifier qu’une alternative accessible au composant d’interface permet d’accéder aux mêmes fonctionnalités ;\n3. Si c’est le cas, **le test est validé**.\n"
+              "methodologie": "<ol><li>Pour chacun des composants d’interface ayant validé le test 7.1.1, vérifier que le composant d’interface est correctement restitué par les technologies d’assistance ;</li><li>Sinon, vérifier qu’une alternative accessible au composant d’interface permet d’accéder aux mêmes fonctionnalités ;</li><li>Si c’est le cas, <strong>le test est validé</strong>.</li></ol>"
             },
             {
               "id": "7.1.3",
               "numero": "7.1.3",
-              "enonce": "Chaque [script](#script) qui génère ou contrôle un [composant d’interface](#composant-d-interface) vérifie-t-il ces conditions (hors cas particuliers) ?",
+              "enonce": "Chaque <a href=\"#script\">script</a> qui génère ou contrôle un <a href=\"#composant-d-interface\">composant d’interface</a> vérifie-t-il ces conditions (hors cas particuliers) ?",
               "conditions": [
                 "Le composant possède un nom pertinent ;",
-                "Le nom accessible du composant contient au moins l’[intitulé visible](#intitule-visible) ;",
+                "Le nom accessible du composant contient au moins l’<a href=\"#intitule-visible\">intitulé visible</a> ;",
                 "Le composant possède un rôle pertinent."
               ],
-              "methodologie": "1. Pour chacun des composants d’interface ayant validé le test 7.1.1, vérifier que le composant d’interface possède :\n   - Un nom pertinent (intitulé visible) ;\n   - Un rôle pertinent.\n2. Si le composant d’interface possède un nom accessible, vérifier que ce nom est pertinent et contient au moins l’intitulé visible.\n3. Si c’est le cas, **le test est validé**.\n"
+              "methodologie": "<ol><li>Pour chacun des composants d’interface ayant validé le test 7.1.1, vérifier que le composant d’interface possède :<ul><li>Un nom pertinent (intitulé visible) ;</li><li>Un rôle pertinent.</li></ul></li><li>Si le composant d’interface possède un nom accessible, vérifier que ce nom est pertinent et contient au moins l’intitulé visible.</li><li>Si c’est le cas, <strong>le test est validé</strong>.</li></ol>"
             }
           ],
           "casParticuliers": [
@@ -625,13 +625,13 @@
               "type": "liste",
               "items": [
                 "La ponctuation et les lettres majuscules sont présentes dans le texte de l’intitulé visible : elles peuvent être ignorées dans le nom accessible sans porter à conséquence ;",
-                "Le texte de l’intitulé visible sert de symbole : le texte ne doit pas être interprété littéralement au niveau du nom accessible. Le nom doit exprimer la fonction véhiculée par le symbole (par exemple, “B” au niveau d’un éditeur de texte aura pour nom accessible “Mettre en gras”, le signe “>” en fonction du contexte signifiera “Suivant” ou “Lancer la vidéo”). Le cas des symboles mathématiques fait cependant exception (voir la note ci-dessous)."
+                "Le texte de l’intitulé visible sert de symbole : le texte ne doit pas être interprété littéralement au niveau du nom accessible. Le nom doit exprimer la fonction véhiculée par le symbole (par exemple, “B” au niveau d’un éditeur de texte aura pour nom accessible “Mettre en gras”, le signe “&gt;” en fonction du contexte signifiera “Suivant” ou “Lancer la vidéo”). Le cas des symboles mathématiques fait cependant exception (voir la note ci-dessous)."
               ]
             },
             {
               "id": "7.1.cp3",
               "type": "paragraphe",
-              "texte": "Note : si l’étiquette visible représente une expression mathématique, les symboles mathématiques peuvent être repris littéralement pour servir d’étiquette au nom accessible (ex. : “A>B”). Il est laissé à l’utilisateur le soin d’opérer la correspondance entre l’expression et ce qu’il doit épeler compte tenu de la connaissance qu’il a du fonctionnement de son logiciel de saisie vocale (“A plus grand que B” ou “A supérieur à B”)."
+              "texte": "Note : si l’étiquette visible représente une expression mathématique, les symboles mathématiques peuvent être repris littéralement pour servir d’étiquette au nom accessible (ex. : “A&gt;B”). Il est laissé à l’utilisateur le soin d’opérer la correspondance entre l’expression et ce qu’il doit épeler compte tenu de la connaissance qu’il a du fonctionnement de son logiciel de saisie vocale (“A plus grand que B” ou “A supérieur à B”)."
             }
           ],
           "notesTechniques": [

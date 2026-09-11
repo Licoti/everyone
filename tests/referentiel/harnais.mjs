@@ -112,3 +112,68 @@ export function executerScript({ corrompre } = {}) {
     rmSync(tmp, { recursive: true, force: true });
   }
 }
+
+/**
+ * Pilote d'appel direct du convertisseur — ARCHITECTURE.md §5.2.
+ *
+ * Le build complet ne permet d'éprouver le convertisseur que par ce que le
+ * corpus officiel contient déjà. Les passes se constatent sur des fragments
+ * choisis : ce pilote importe `build-referentiel.py` comme module et applique
+ * `convertir_inline` / `convertir_bloc` aux fragments reçus.
+ *
+ * L'interface du script n'est pas étendue pour autant : le pilote vit ici, dans
+ * un fichier temporaire supprimé au retour, et le script reste invocable comme
+ * `ARCHITECTURE.md` §9.1 le décrit. Il est lu depuis le dépôt, jamais copié :
+ * rien n'est écrit dans `data/`.
+ */
+const PILOTE = `import importlib.util
+import json
+import sys
+
+specification = importlib.util.spec_from_file_location("build_referentiel", sys.argv[1])
+module = importlib.util.module_from_spec(specification)
+specification.loader.exec_module(module)
+
+resultats = []
+for entree in json.loads(sys.stdin.read()):
+    convertir = getattr(module, "convertir_" + entree["mode"])
+    try:
+        resultats.append({"html": convertir(entree["texte"], entree["ou"])})
+    except module.ErreurTransformation as erreur:
+        resultats.append({"erreur": str(erreur)})
+
+sys.stdout.write(json.dumps(resultats, ensure_ascii=False))
+`;
+
+/**
+ * Applique le convertisseur à des fragments, en une seule exécution.
+ *
+ * @param {Array<{ texte: string, mode?: "inline"|"bloc", ou?: string }>} entrees
+ * @returns {Array<{ html: string } | { erreur: string }>} un résultat par entrée,
+ *   dans l'ordre : `html` si la conversion aboutit, `erreur` si le convertisseur
+ *   a refusé le fragment.
+ */
+export function convertir(entrees) {
+  const python = exigerPython3();
+  const tmp = mkdtempSync(join(tmpdir(), "conversion-"));
+
+  try {
+    const pilote = join(tmp, "pilote.py");
+    writeFileSync(pilote, PILOTE, "utf8");
+
+    const execution = spawnSync(python.commande, [pilote, SCRIPT], {
+      input: JSON.stringify(
+        entrees.map((e) => ({ mode: "inline", ou: "fragment de test", ...e })),
+      ),
+      encoding: "utf8",
+    });
+    if (execution.error) throw execution.error;
+    if (execution.status !== 0) {
+      throw new Error(`le pilote de conversion a échoué :\n${execution.stderr}`);
+    }
+
+    return JSON.parse(execution.stdout);
+  } finally {
+    rmSync(tmp, { recursive: true, force: true });
+  }
+}

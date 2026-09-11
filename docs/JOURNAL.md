@@ -12,10 +12,10 @@
 > `ouvert` est le seul statut que Claude Code pose. Le passage à `traité` ou
 > `accepté` relève d'un arbitrage humain.
 
-**26 constats · 26 ouverts.**
+**29 constats · 29 ouverts.**
 
-Ouverts par lot visé : 1 (3) · 2 (3) · 3 (1) · 4 (2) · 5a (1) · 5d (1) · 6d (1).
-**Sans destination : 14** — aucun chantier ne les fera remonter.
+Ouverts par lot visé : 1 (3) · 2 (3) · 3 (1) · 4 (2) · 5a (1) · 5d (1) · 6a (2) · 6d (1).
+**Sans destination : 15** — aucun chantier ne les fera remonter.
 
 
 ---
@@ -72,7 +72,10 @@ Un constat clos n'y figure plus : il reste dans son fichier de lot, définitivem
 | INCOHERENCE | [L'anneau de focus échoue sur les boutons de statut sélectionnés](suivi/journal/lot-0.md#incoherence-lanneau-de-focus-échoue-sur-les-boutons-de-statut-sélectionnés) | 0 | **4**, **6b** | ouvert |
 | MANQUE | [L'accueil affiche une conformité par audit, sans valeur dérivée persistée](suivi/journal/lot-0.md#manque-laccueil-affiche-une-conformité-par-audit-sans-valeur-dérivée-persistée) | 0 | **5a** | ouvert |
 | MANQUE | [La table de suggestions d'applicabilité n'est pas arbitrée](suivi/journal/lot-0.md#manque-la-table-de-suggestions-dapplicabilité-nest-pas-arbitrée) | 0 | **5d** | ouvert |
+| MANQUE | [Aucun document ne dit si un champ de contenu mono-ligne ressort enveloppé dans un `<p>`](suivi/journal/lot-1.md#manque-aucun-document-ne-dit-si-un-champ-de-contenu-mono-ligne-ressort-enveloppé-dans-un-p) | 1 | **6a** | ouvert |
+| MANQUE | [La place d'une liste à puces non indentée entre deux étapes n'est réglée nulle part](suivi/journal/lot-1.md#manque-la-place-dune-liste-à-puces-non-indentée-entre-deux-étapes-nest-réglée-nulle-part) | 1 | **6a** | ouvert |
 | INCOHERENCE | [Le report écrase sans confirmation ce que l'effacement protège](suivi/journal/lot-0.md#incoherence-le-report-écrase-sans-confirmation-ce-que-leffacement-protège) | 0 | **6d** | ouvert |
+| PIEGE | [L'inversion des passes 2 et 3 n'abîme qu'un seul champ du corpus, pas 586](suivi/journal/lot-1.md#piege-linversion-des-passes-2-et-3-nabîme-quun-seul-champ-du-corpus-pas-586) | 1 | _sans destination_ | ouvert |
 | PIEGE | [Le contrôle de vocabulaire signalera « à noter que » en commentaire](suivi/journal/lot-0.md#piege-le-contrôle-de-vocabulaire-signalera--à-noter-que--en-commentaire) | 0 | _sans destination_ | ouvert |
 | PIEGE | [Le nom d'un document source de vérité déclenche le contrôle de vocabulaire](suivi/journal/lot-0.md#piege-le-nom-dun-document-source-de-vérité-déclenche-le-contrôle-de-vocabulaire) | 0 | _sans destination_ | ouvert |
 | CONTOURNEMENT | [`node --test` : forme glob retenue, qui suppose Node ≥ 22](suivi/journal/lot-0.md#contournement-node---test--forme-glob-retenue-qui-suppose-node--22) | 0 | _sans destination_ | ouvert |
