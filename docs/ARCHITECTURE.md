@@ -188,6 +188,24 @@ Markdown généraliste accepterait silencieusement des constructions non prévue
 rencontré dans un champ Markdown n'est pas une syntaxe inattendue : il est remis à
 l'assainisseur, qui seul décide de son sort.
 
+**[Règle] L'ordre des passes du convertisseur est impératif.** Sur `data/source/rgaa/4.1.2/`,
+`criteres.json` et `methodologies.json` comptent 594 occurrences de `<`, dont **586 à
+l'intérieur de code en ligne** : `` `<script>` ``, `` `<canvas>` `` sont des noms de balises
+cités, pas du balisage. Hors code en ligne il n'en reste que 8, toutes sur la liste blanche.
+Échapper avant d'extraire le code produirait `&lt;script&gt;` affiché en clair à 586 endroits :
+le build ne tombe pas, le référentiel est abîmé silencieusement. L'ordre est donc :
+
+1. extraction des liens Markdown `[texte](cible)` ;
+2. code en ligne, **y compris dans un libellé de lien** — le corpus en compte 2 cas, tous deux
+   `` [… l'attribut `autocomplete`](#ancre) ``, qui produisent
+   `<a href="#ancre">… l'attribut <code>autocomplete</code></a>` ;
+3. échappement de `<`, `>` et `&` dans le texte restant ;
+4. **aucun lien n'est créé à l'intérieur d'un `<code>`** ;
+5. liste blanche appliquée au HTML produit.
+
+Cet ordre ne concerne que le Markdown. `glossaire.json`, déjà en HTML, ne passe pas par le
+convertisseur : il va directement à l'assainissement.
+
 **[Règle] Liste blanche de balises** : `p`, `ul`, `ol`, `li`, `strong`, `em`, `code`, `br`,
 `a`, `span`, `abbr`. **Toute balise hors liste fait échouer le build** — le corpus officiel
 n'en contient aucune, et une balise nouvelle signale un changement de corpus à examiner.
@@ -437,3 +455,4 @@ servies avec l'application. Cohérent avec le local-first et avec la politique d
 | — | Revue préalable : chaîne d'outillage documentée (§9.1, ADR-34), arborescence complétée (`package.json`, `JOURNAL.md`, `design/`, `data/editorial/`, manifeste). |
 | — | Deuxième revue : §6.2 aligné sur `DATA_MODEL.md` §3 (pas de `resultatId`, magasin `meta` ajouté) ; compteurs de tests et de paires remplacés par « toutes les lignes ». |
 | — | Assainissement HTML tranché (§5.2) : liste blanche portant sur le HTML produit, `abbr`/`lang`/`title` admis, attributs hors liste retirés, `http:` élevé en `https:`. Retiré des points ouverts de `REFERENTIELS.md` §11. |
+| — | Ordre des passes du convertisseur fixé (§5.2) : liens, code en ligne, échappement, aucun lien dans un `<code>`, puis liste blanche. Sans lui, 586 occurrences de code en ligne seraient échappées en clair. |
