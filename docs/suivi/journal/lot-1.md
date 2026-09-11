@@ -166,3 +166,35 @@ seul cas de code en ligne, et lequel. Sans cela, la prochaine mise en défaut de
 écrite sur un nom de balise, restera verte, et fera croire que l'ordre est indifférent. **Aucun
 lot de `ROADMAP.md` §2 ne porte l'ordre des passes** hors du lot 1, où ce constat est né : il
 est donc sans destination, et rien ne le réveillera tant qu'aucune ne lui est donnée.
+
+## [MANQUE] Les « valeurs contrôlées » de l'attribut `class` ne sont définies nulle part
+**Lot :** 1 · **Date :** 2026-09-12 · **Statut :** ouvert · **Concerne le lot 1, puis les lots 6a et 6f**
+
+**Constat.** La [Règle] « Liste blanche d'attributs » de `ARCHITECTURE.md` §5.2 retient quatre
+attributs — `href` (ancres internes et `https:`), `class` (valeurs contrôlées), `lang`, `title` —
+et motive explicitement `lang` et `title`, mais **n'énonce nulle part quelles valeurs de `class`
+sont contrôlées**, ni par quoi cet ensemble est défini, ni ce qu'il advient d'une valeur qui n'en
+fait pas partie. Les deux issues possibles sont documentées côte à côte dans la même section pour
+d'autres cas et divergent : le retrait silencieux consigné au rapport, comme pour `rel` et
+`target`, ou l'échec du build, comme pour une balise hors liste et pour un `href` ni ancre ni
+`https:`. Rien ne permet de choisir. Mesure sur `data/source/rgaa/4.1.2/` : les trois fichiers
+(`criteres.json`, `glossaire.json`, `methodologies.json`) portent **zéro occurrence de `class=`**,
+et `data/derived/rgaa/4.1.2/referentiel.json` également — sur ce corpus la mention est sans objet.
+Elle ne le reste pas : le ticket 1-4 doit rendre la liste blanche d'attributs opposable au build
+(invariant 6 de `REFERENTIELS.md` §4.3), c'est-à-dire écrire l'ensemble des attributs admis et le
+traitement de ce qui en sort. Y inscrire `class` sans savoir quelles valeurs sont contrôlées
+reviendrait à inventer la règle d'assainissement manquante ; l'en retirer reviendrait à modifier
+une liste blanche fixée par un document protégé.
+
+**Document concerné.** `ARCHITECTURE.md` §5.2 ([Règle] « Liste blanche d'attributs ») ;
+`REFERENTIELS.md` §4.3 (invariant 6).
+**Ce que j'ai fait.** Rien au code. Le ticket 1-4 est marqué `bloqué` dans
+`docs/suivi/chantiers/lot-1-donnees-de-referentiel.md`, avec ce motif en `Remarque` :
+`scripts/build-referentiel.py` n'est pas touché, aucune liste blanche d'attributs n'est écrite,
+aucune valeur de `class` n'est supposée, et le corpus dérivé n'est pas régénéré.
+**Ce qu'il faudrait.** Que `ARCHITECTURE.md` §5.2 dise quelles valeurs de `class` sont contrôlées
+et par quoi elles le sont, et ce que devient une valeur hors de cet ensemble — retrait consigné ou
+échec du build. À défaut, que la section dise que `class` n'est pas admis en 4.1.2, ce que la
+mesure autorise. Le document est protégé par le manifeste : l'arbitrage appartient à l'humain. Le
+lot 1 ne peut pas reprendre son ticket 1-4 sans cette décision ; les lots 6a et 6f rendent au DOM
+le HTML ainsi assaini, ce sont eux qui en liront les classes.

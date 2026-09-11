@@ -12,9 +12,9 @@
 > `ouvert` est le seul statut que Claude Code pose. Le passage à `traité` ou
 > `accepté` relève d'un arbitrage humain.
 
-**29 constats · 29 ouverts.**
+**30 constats · 30 ouverts.**
 
-Ouverts par lot visé : 1 (3) · 2 (3) · 3 (1) · 4 (2) · 5a (1) · 5d (1) · 6a (2) · 6d (1).
+Ouverts par lot visé : 1 (4) · 2 (3) · 3 (1) · 4 (2) · 5a (1) · 5d (1) · 6a (2) · 6d (1).
 **Sans destination : 15** — aucun chantier ne les fera remonter.
 
 
@@ -64,6 +64,7 @@ Un constat clos n'y figure plus : il reste dans son fichier de lot, définitivem
 | PIEGE | [La liste blanche de balises se heurte aux balises citées en code](suivi/journal/lot-0.md#piege-la-liste-blanche-de-balises-se-heurte-aux-balises-citées-en-code) | 0 | **1** | ouvert |
 | INCOHERENCE | [La liste blanche d'assainissement rejette des balises et attributs présents dans le corpus officiel](suivi/journal/lot-1.md#incoherence-la-liste-blanche-dassainissement-rejette-des-balises-et-attributs-présents-dans-le-corpus-officiel) | 1 | **1**, **6a**, **6f** | ouvert |
 | MANQUE | [L'invariant 4 du corpus n'est pas implémentable](suivi/journal/lot-0.md#manque-linvariant-4-du-corpus-nest-pas-implémentable) | 0 | **1** | ouvert |
+| MANQUE | [Les « valeurs contrôlées » de l'attribut `class` ne sont définies nulle part](suivi/journal/lot-1.md#manque-les--valeurs-contrôlées--de-lattribut-class-ne-sont-définies-nulle-part) | 1 | **1**, **6a**, **6f** | ouvert |
 | INCOHERENCE | [« Le taux moyen est systématiquement supérieur au taux global » est faux](suivi/journal/lot-0.md#incoherence--le-taux-moyen-est-systématiquement-supérieur-au-taux-global--est-faux) | 0 | **2** | ouvert |
 | MANQUE | [Ce qu'affichent le bandeau et le rapport dans les états `VIDE` et `BROUILLON`](suivi/journal/lot-0.md#manque-ce-quaffichent-le-bandeau-et-le-rapport-dans-les-états-vide-et-brouillon) | 0 | **2**, **7a** | ouvert |
 | MANQUE | [Type de retour de l'avertissement « aucun critère applicable »](suivi/journal/lot-0.md#manque-type-de-retour-de-lavertissement--aucun-critère-applicable) | 0 | **2** | ouvert |
