@@ -46,3 +46,21 @@ ces quatre points reviendrait à inventer une règle d'assainissement absente de
 retirer la ligne correspondante des points ouverts de `REFERENTIELS.md` §11 — la liste blanche
 ne peut pas être à la fois opposable au build et déclarée ouverte. Tant que ce n'est pas fait,
 le lot 1 ne peut pas produire un `referentiel.json` conforme à l'invariant 6 sans arbitrage.
+
+## [DETTE] `tests/referentiel/` n'existe pas dans l'arborescence du dépôt documentée
+**Lot :** 1 · **Date :** 2026-09-11 · **Statut :** ouvert
+
+**Constat.** `ARCHITECTURE.md` §8 nomme une portée de test « Référentiel — contrôles d'intégrité
+du script : 13 / 106 / 258 », mais l'arborescence de §7 n'énumère sous `tests/` que `domain/`,
+`storage/` et `architecture/`. La portée existe donc sans emplacement dans le dépôt. Le ticket
+1-1 exige ce test : il fallait lui donner un répertoire, et aucun des trois ne convient —
+`architecture/` porte le contrôle du sens des dépendances de `src/` et du vocabulaire, pas la
+vérification d'un fichier de données produit par un script.
+
+**Document concerné.** `ARCHITECTURE.md` §7 (arborescence) et §8 (portée « Référentiel »).
+**Ce que j'ai fait.** Créé `tests/referentiel/corpus.test.js`, hors de l'arborescence de §7. Le
+répertoire est couvert par le glob de `npm test` (`tests/**/*.test.js`) et s'exécute donc avec
+les autres, mais aucun document ne le mentionne.
+**Ce qu'il faudrait.** Ajouter `tests/referentiel/` à l'arborescence de `ARCHITECTURE.md` §7, en
+regard de la portée « Référentiel » déjà présente en §8. Le document est protégé par le
+manifeste : l'arbitrage appartient à l'humain.

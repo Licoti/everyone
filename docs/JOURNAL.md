@@ -12,10 +12,10 @@
 > `ouvert` est le seul statut que Claude Code pose. Le passage à `traité` ou
 > `accepté` relève d'un arbitrage humain.
 
-**24 constats · 24 ouverts.**
+**25 constats · 25 ouverts.**
 
 Ouverts par lot visé : 1 (3) · 2 (3) · 3 (1) · 4 (2) · 5a (1) · 5d (1) · 6d (1).
-**Sans destination : 12** — aucun chantier ne les fera remonter.
+**Sans destination : 13** — aucun chantier ne les fera remonter.
 
 
 ---
@@ -77,6 +77,7 @@ Un constat clos n'y figure plus : il reste dans son fichier de lot, définitivem
 | PIEGE | [Le nom d'un document source de vérité déclenche le contrôle de vocabulaire](suivi/journal/lot-0.md#piege-le-nom-dun-document-source-de-vérité-déclenche-le-contrôle-de-vocabulaire) | 0 | _sans destination_ | ouvert |
 | CONTOURNEMENT | [`node --test` : forme glob retenue, qui suppose Node ≥ 22](suivi/journal/lot-0.md#contournement-node---test--forme-glob-retenue-qui-suppose-node--22) | 0 | _sans destination_ | ouvert |
 | DETTE | [`.claude/commands/` hors de l'arborescence documentée](suivi/journal/hors-lot.md#dette-claudecommands-hors-de-larborescence-documentée) | hors lot | _sans destination_ | ouvert |
+| DETTE | [`tests/referentiel/` n'existe pas dans l'arborescence du dépôt documentée](suivi/journal/lot-1.md#dette-testsreferentiel-nexiste-pas-dans-larborescence-du-dépôt-documentée) | 1 | _sans destination_ | ouvert |
 | DETTE | [Le dispositif de suivi n'est décrit par aucun document](suivi/journal/hors-lot.md#dette-le-dispositif-de-suivi-nest-décrit-par-aucun-document) | hors lot | _sans destination_ | ouvert |
 | DETTE | [Quatre fichiers hors de l'arborescence documentée](suivi/journal/lot-0.md#dette-quatre-fichiers-hors-de-larborescence-documentée) | 0 | _sans destination_ | ouvert |
 | INCOHERENCE | [`ARCHITECTURE.md` §7 annonce 11 jeux de tests, `SCORING.md` §9 en compte 12](suivi/journal/lot-0.md#incoherence-architecturemd-7-annonce-11-jeux-de-tests-scoringmd-9-en-compte-12) | 0 | _sans destination_ | ouvert |

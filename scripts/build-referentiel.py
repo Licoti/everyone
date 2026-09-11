@@ -2,10 +2,10 @@
 """
 Transformation du RGAA officiel vers les donnees derivees de l'application.
 
-Entree  : source/rgaa/<version>/{criteres,glossaire,methodologies}.json
+Entree  : data/source/rgaa/<version>/{criteres,glossaire,methodologies}.json
           (fichiers officiels DISIC, committes verbatim, jamais modifies)
-Sortie  : derived/rgaa/<version>/referentiel.json
-          derived/rgaa/<version>/referentiel.sample.json
+Sortie  : data/derived/rgaa/<version>/referentiel.json
+          data/derived/rgaa/<version>/referentiel.sample.json
 
 Le script est deterministe et echoue bruyamment sur toute donnee inattendue.
 Voir REFERENTIELS.md §3.
@@ -249,12 +249,14 @@ def reduire(ref, ids):
 
 
 def main():
-    racine = Path(__file__).parent
-    src = racine / "source" / "rgaa" / VERSION
-    out = racine / "derived" / "rgaa" / VERSION
-    out.mkdir(parents=True, exist_ok=True)
+    racine = Path(__file__).resolve().parent.parent
+    src = racine / "data" / "source" / "rgaa" / VERSION
+    out = racine / "data" / "derived" / "rgaa" / VERSION
 
     ref = transformer(src)
+
+    # Apres la transformation : un build qui echoue ne laisse pas de repertoire vide.
+    out.mkdir(parents=True, exist_ok=True)
     (out / "referentiel.json").write_text(
         json.dumps(ref, ensure_ascii=False, indent=2), encoding="utf-8"
     )
