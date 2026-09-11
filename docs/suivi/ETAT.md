@@ -12,12 +12,12 @@ Son état est dérivé de ses tickets, jamais saisi.
   lot n'a pas encore été constaté au vert. `ROADMAP.md` §1, principe 5 : du code
   écrit ne vaut pas un lot livré.
 
-**20 chantiers :** 1 fait · 19 à faire.
+**20 chantiers :** 1 fait · 1 découpé · 18 à faire.
 
 | Chantier | Tickets | État | Fiche |
 |---|---|---|---|
 | 0 — Socle | 11/11 | fait | [fiche](chantiers/lot-0-socle.md) |
-| 1 — Données de référentiel | — | à faire | — |
+| 1 — Données de référentiel | 0/6 | découpé | [fiche](chantiers/lot-1-donnees-de-referentiel.md) |
 | 2 — Moteur de conformité | — | à faire | — |
 | 3 — Persistance | — | à faire | — |
 | 4 — Socle d'interface | — | à faire | — |
