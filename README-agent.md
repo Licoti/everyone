@@ -93,6 +93,23 @@ Un chantier **bloqué** ne l'arrête pas : il est consigné et le runner passe a
 traitable. Si le blocage survient à l'étape 0, avant qu'une fiche existe, il n'y a rien à consigner :
 le chantier est alors écarté pour la durée du run, et signalé à la fin.
 
+Mais un ticket `bloqué` gèle son chantier entier (`PROTOCOLE.md` §2) et, par le graphe de
+dépendances, tout ce qui le suit : si le lot bloqué est en tête de chaîne, le run s'arrête sur
+`⏹ Plus rien à traiter`. C'est voulu — la règle n°1 interdit de trancher à la place de la
+documentation. Le chemin de retour est `--reprendre`, une fois l'arbitrage écrit dans le document
+qui fait autorité :
+
+```bash
+node outils/agent/run-cycle.mjs outils/agent/config.json \
+  --reprendre 1-4 --motif "arbitrage ARCHITECTURE.md §5.2 : …"
+```
+
+Elle repasse le ticket à `à faire`, remplace la phrase `**Bloqué :** …` de sa `Remarque` par la
+raison de la reprise, régénère `ETAT.md`, et **ne commite pas** : le diff est relu par toi. Elle
+refuse un ticket inconnu, un ticket qui n'est pas `bloqué`, et un appel sans `--motif`. Elle ne
+débloque rien d'elle-même : le constat du journal reste `ouvert`, et seul l'arbitrage humain rend le
+ticket reprenable.
+
 ---
 
 ## Les limites d'usage
@@ -251,6 +268,7 @@ affiché par `ETAT.md` et l'état recalculé.
 | `--action decoupe` | forcer l'action (rattrapage) |
 | `--verifier [ref]` | rejouer les gardes sur un commit |
 | `--questions` | les questions auto-répondues, toutes actions |
+| `--reprendre 1-4 --motif "…"` | repasser un ticket `bloqué` à `à faire`, après arbitrage. N'appelle pas `claude`, ne commite pas. |
 | `--yes` | sans surveillance : ne demande jamais, s'arrête au premier problème |
 
 ## Réglages

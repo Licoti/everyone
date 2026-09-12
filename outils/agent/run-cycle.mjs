@@ -24,6 +24,7 @@
  *   node run-cycle.mjs [config.json] [--only 5a-3] [--chantier 5a]
  *                      [--action decoupe|ticket|cloture] [--yes] [--dry-run]
  *                      [--deps] [--etat] [--questions]
+ *                      [--reprendre 1-4 --motif "…"]
  */
 
 import { spawn, spawnSync, execSync } from "node:child_process";
@@ -41,6 +42,8 @@ const configPath = args.find((a) => !a.startsWith("--")) ?? "config.json";
 const only = val("--only"); // un ticket précis : 5a-3
 const forcedChantier = val("--chantier"); // se limiter à un chantier
 const forcedAction = val("--action"); // forcer decoupe | ticket | cloture
+const reprendre = val("--reprendre"); // repasser un ticket bloqué à « à faire »
+const motifReprise = val("--motif"); // la raison de cette reprise, obligatoire
 const autoConfirm = flag("--yes");
 const dryRun = flag("--dry-run");
 const showDeps = flag("--deps");
@@ -282,9 +285,7 @@ function lireFiche(id) {
 
   for (const line of raw.split("\n")) {
     if (!line.trim().startsWith("|")) continue;
-    const cells = line.split("|").map((s) => s.trim());
-    while (cells.length && cells[0] === "") cells.shift();
-    while (cells.length && cells[cells.length - 1] === "") cells.pop();
+    const cells = cellulesDeLigne(line);
     if (cells.length < 5) continue;
     const m = cells[0].match(/^\*{0,2}([0-9]+[a-z]*-\d+)\*{0,2}$/);
     if (!m) continue;
@@ -307,6 +308,14 @@ function lireFiche(id) {
     });
   }
   return { chemin, raw, tickets, critereVerifie, anomalies, doublons: null };
+}
+
+/** Découpage d'une ligne de tableau Markdown — partagé par la lecture et la reprise. */
+function cellulesDeLigne(line) {
+  const cells = line.split("|").map((s) => s.trim());
+  while (cells.length && cells[0] === "") cells.shift();
+  while (cells.length && cells[cells.length - 1] === "") cells.pop();
+  return cells;
 }
 
 /** PROTOCOLE.md §2 — le premier qui s'applique gagne. Jamais écrit, toujours dérivé. */
@@ -415,6 +424,102 @@ function choisirCible(s, ecartes = new Set()) {
     return { chantier: c, action: "ticket", ticket, bloques, enAttente };
   }
   return { bloques, enAttente };
+}
+
+// ------------------------------------------------- reprise d'un ticket bloqué
+
+/**
+ * Le chemin de retour d'un blocage. Un ticket `bloqué` gèle tout son chantier
+ * (`etatChantier`, PROTOCOLE.md §2) et, par le graphe de dépendances, tout ce
+ * qui le suit : c'est voulu — la règle n°1 interdit de trancher à la place de la
+ * documentation. Mais rien ne relevait le ticket une fois l'arbitrage rendu, et
+ * la fiche se corrigeait à la main.
+ *
+ * Cette commande ne débloque rien d'elle-même : elle constate qu'un humain a
+ * tranché, écrit sa raison dans la fiche, et repasse le ticket à `à faire`.
+ * Aucun appel au modèle, aucun commit — le diff est relu par celui qui l'a
+ * demandé.
+ */
+function reprendreTicket(id, s) {
+  const refus = (msg) => {
+    console.error(`\n✗ ${msg}`);
+    process.exitCode = 1;
+  };
+
+  const chantier = s.find((c) => (c.fiche?.tickets ?? []).some((t) => t.id === id));
+  if (!chantier) {
+    return refus(
+      `Ticket inconnu : ${id} — aucune fiche de ${path.relative(repo, chantiersDir)} ne le porte.`
+    );
+  }
+  const ticket = chantier.fiche.tickets.find((t) => t.id === id);
+  if (ticket.etat !== "bloqué") {
+    return refus(`${id} est « ${ticket.etat} », pas « bloqué » — rien à reprendre.`);
+  }
+  if (!motifReprise?.trim()) {
+    return refus(
+      `--motif manquant. La raison de la reprise s'écrit : c'est elle qui dira, plus tard, ce\n` +
+        `  qui a été tranché et où. Exemple :\n` +
+        `  --reprendre ${id} --motif "arbitrage ARCHITECTURE.md §5.2 : …"`
+    );
+  }
+  if (!chantier.fiche.raw.includes(ticket.ligne)) {
+    return refus(`Ligne du ticket ${id} introuvable dans ${path.relative(repo, chantier.fiche.chemin)}.`);
+  }
+  const sale = arbreSale();
+  if (sale) {
+    console.log(`⚠ arbre git non propre avant la reprise :\n${sale}`);
+  }
+
+  const d = new Date();
+  const jour = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(
+    d.getDate()
+  ).padStart(2, "0")}`;
+  const note = `**Repris le ${jour} :** ${motifReprise.trim()}`;
+
+  const cells = cellulesDeLigne(ticket.ligne);
+  cells[4] = "à faire";
+  const remarque = cells[5] ?? "";
+  // Le motif du blocage ne peut pas rester en `Remarque` : il serait faux dès la
+  // ligne suivante. Il est remplacé, pas effacé — le constat du journal, lui,
+  // reste `ouvert` : seul l'humain le clôt.
+  cells[5] = /\*\*Bloqué\s*:\*\*/.test(remarque)
+    ? remarque.replace(/\*\*Bloqué\s*:\*\*[\s\S]*$/, note)
+    : `${remarque} ${note}`.trim();
+
+  writeFileSync(
+    chantier.fiche.chemin,
+    chantier.fiche.raw.replace(ticket.ligne, `| ${cells.join(" | ")} |`),
+    "utf8"
+  );
+  console.log(`\n✓ ${id} : bloqué → à faire dans ${path.relative(repo, chantier.fiche.chemin)}`);
+  console.log(`  ${note}`);
+
+  const ecrit = sh("npm run etat -- --ecrire");
+  if (ecrit.code !== 0) {
+    return refus(`\`npm run etat -- --ecrire\` sort à ${ecrit.code} :\n${ecrit.out.slice(-1200)}`);
+  }
+  const controle = sh("npm run etat");
+  if (controle.code !== 0) {
+    return refus(`\`npm run etat\` sort à ${controle.code} :\n${controle.out.slice(-1200)}`);
+  }
+
+  const apres = etatComplet();
+  afficherEtat(apres);
+  const cible = choisirCible(apres);
+  console.log(
+    `\nProchaine action : ${
+      cible.chantier
+        ? `${cible.action} sur ${cible.chantier.id}${cible.ticket ? ` / ${cible.ticket.id}` : ""}`
+        : "aucune"
+    }`
+  );
+  console.log(`\n${git("diff --stat")}`);
+  console.log(
+    `À relire, puis à commiter toi-même :\n` +
+      `  git add ${path.relative(repo, chantier.fiche.chemin)} ${cfg.etatFile ?? "docs/suivi/ETAT.md"}\n` +
+      `  git commit -m "${chantier.id} — reprise du ticket ${id}"`
+  );
 }
 
 // ------------------------------------------------------------------ limites
@@ -1368,6 +1473,7 @@ async function main() {
   if (showDeps) return afficherDeps(s0);
   if (showDette) return afficherDette(bilanConstats());
   if (showEtat) return afficherDette(bilanConstats());
+  if (reprendre) return reprendreTicket(reprendre, s0);
 
   const c0 = choisirCible(s0);
   if (c0.erreur) throw new Error(c0.erreur);

@@ -219,6 +219,14 @@ rapport du script. C'est le cas de `rel` et `target` sur l'unique lien de la mé
 11.13.1 : les retirer ne perd rien du corpus, et `target="_blank"` ouvrirait un onglet sans
 prévenir.
 
+**[Règle] Les « valeurs contrôlées » de `class` sont énumérées, et l'ensemble est vide pour
+4.1.2.** Mesure sur `data/source/rgaa/4.1.2/` : `criteres.json`, `glossaire.json` et
+`methodologies.json` ne portent **aucune occurrence de `class=`**. L'ensemble des valeurs admises
+est donc **déclaré vide** dans le script de transformation — même mécanique que la liste d'ancres
+externes de l'invariant 7 — et **toute valeur de `class` rencontrée fait échouer le build**, au
+même titre qu'une balise hors liste. Rien n'est retiré en silence : une classe nouvelle signale un
+changement de corpus à examiner, et la présente règle à compléter.
+
 **[Règle] Les `href` en `http:` sont élevés en `https:` à la transformation**, et l'élévation
 est consignée. Le glossaire en compte 4, toutes vers `www.w3.org`, qui sert en `https`. La
 source reste verbatim — seul `derived/` change. Un `href` qui, après élévation, n'est ni une
